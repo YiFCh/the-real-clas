@@ -1,0 +1,17 @@
+# 私人资料、作答与凭据
+.private/
+answers/
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+# 本地环境
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.idea/
+*.iml
+*.log
