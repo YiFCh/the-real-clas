@@ -1,0 +1,9 @@
+{
+  "01_early.py": "3",
+  "02_after.py": "2",
+  "03_history.py": "3\n2\n1",
+  "04_typo.py": {
+    "error": "NameError"
+  },
+  "../../../solutions/lesson-01/work.py": "12\n13\n11"
+}
