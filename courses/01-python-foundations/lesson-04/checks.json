@@ -1,0 +1,7 @@
+{
+  "01_script.py": "['T1', 'T3']",
+  "02_print.py": "['T1', 'T3']\n外面收到 None",
+  "03_return.py": "['T1', 'T3']\n['T4']\n3",
+  "04_early.py": "['T1']\nNone",
+  "../../../solutions/lesson-04/work.py": "22\n25"
+}
