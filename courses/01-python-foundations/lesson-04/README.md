@@ -91,12 +91,10 @@ def show_one(number):
 
 answer = show_one(3)
 print(answer)
-print(answer == None)
 ```
 ```text
 4
 None
-True
 ```
 
 函数走到末尾没有执行带值的 return 时，默认返回 None，表示这里没有提供结果。第一行 4 来自函数内部的 print。尝试追加 `print(answer + 10)`，报 TypeError。修复时让函数返回计算值，把展示动作交给外面。
