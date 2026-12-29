@@ -41,6 +41,14 @@ result = selected("A7")
 
 **先做[微实验 D](syntax.md)**。从这里起每一步都有自己的输入，不需要先运行上一份文件。只在 answers 中改副本。一个文件能独跑，不代表它单独具备整套安全检查。
 
+|消息或字段|谁提供|在这一次做什么|
+|---|---|---|
+|role 为 user|应用记录用户输入|保留“A7 发货了吗”|
+|role 为 assistant|模型响应，本实验手写模拟|提出查询建议，尚未查询|
+|tool_calls|助手消息内的列表|装请求，每条都有自己的 id 和 function|
+|id|模型接口返回的请求编号|本次是 c17，不能用订单号替换|
+|role 为 tool|程序生成|用 tool_call_id 带回 c17 和这次处理结果|
+
 ### 05a　哪一条请求可以配对？
 
 运行 `python examples/step05a_request.py`，查看 [read_call](examples/step05a_request.py)。先不看函数体，写下为什么不能一开始就取 calls[0]。试把底部的 [item] 改成 []，再试 [item, item]。

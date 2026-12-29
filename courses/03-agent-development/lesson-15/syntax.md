@@ -148,6 +148,37 @@ print("结束")
 结束
 ```
 
+字典的长度是键的个数。我们用文本作键。列表会变，Python 不允许用列表作字典的键。先试一次报错，再看如何避开。
+
+```python
+box = {"red": 1, "blue": 2}
+print(len(box))
+try:
+    print([] in box)
+except TypeError:
+    print("列表不能作键")
+```
+```text
+2
+列表不能作键
+```
+
+沿用刚才的字典规则。先拆出类型检查，类型不对时连查找都不做。再合并，两行输出应该一致。前面的实验已说明为什么要把类型检查写在左边。
+
+```python
+box = {"red": 1}
+key = []
+valid = False
+if isinstance(key, str):
+    valid = key in box
+print(valid)
+print(isinstance(key, str) and key in box)
+```
+```text
+False
+False
+```
+
 **为什么同一个文件可以演示又可以复用？** 在课目录依次运行下面两句。先打开 [palette](labs/palette.py)，再看 [use_palette](labs/use_palette.py)。
 
 ```powershell

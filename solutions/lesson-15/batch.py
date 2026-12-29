@@ -5,7 +5,11 @@ def batch(calls, allowed_order):
     seen = []
     for call in calls:
         call_id = call.get("id")
-        if not isinstance(call_id, str) or not call_id.strip() or call_id in seen:
+        if not isinstance(call_id, str):
+            raise ValueError("调用编号缺失或重复")
+        if not call_id.strip():
+            raise ValueError("调用编号缺失或重复")
+        if call_id in seen:
             raise ValueError("调用编号缺失或重复")
         seen.append(call_id)
 

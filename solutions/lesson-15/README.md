@@ -12,7 +12,7 @@ call 是 dict，arguments 是 str，解码后的订单号也是 str。name 决�
 
 ## 独立
 
-[reference.py](reference.py) 将决定“能否查询”的 route 与“回复给哪次调用”的 respond 分开。同一函数只执行一次，返回值直接交给 content。授权检查放在查表前，避免先访问再拒绝。`try` 只包住可能出错的那一步，避免把参数错误误报成没有记录。
+[reference.py](reference.py) 将决定“能否查询”的 route 与“回复给哪次调用”的 respond 分开。字段检查的拆分形式见 [05c](../../courses/03-agent-development/lesson-15/examples/step05c_scope.py)。先判字典，再问键数量，最后问键名。合并后前一项失败就不再检查下一项。每次只执行一个选中的工具，返回值直接交给 content。授权检查放在查表前，避免先访问再拒绝。`try` 只包住可能出错的那一步，避免把参数错误误报成没有记录。
 
 ```powershell
 python practice/check.py ../../../solutions/lesson-15/reference.py
@@ -27,6 +27,8 @@ python practice/check.py ../../../solutions/lesson-15/reference.py
 ## 拓展
 
 [batch.py](batch.py) 第一轮把出现过的编号存进列表，发现错误立即停止。第二轮才执行工具，因此最后一项出错也不会查询前面那些订单。小批量先用直观列表，大批次可换集合来降低查重成本。运行 `python ../../../solutions/lesson-15/batch.py` 检查回执顺序与拒绝行为。
+
+三条检查分开写清楚后，若要合并，拒绝条件可以写成 `not isinstance(call_id, str) or not call_id.strip() or call_id in seen`。None 在第一项停止，空白文本在第二项停止，重复编号走到第三项才失败。新编号三项全假才被记下。
 
 ## 临场变更
 

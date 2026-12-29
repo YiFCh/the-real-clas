@@ -33,7 +33,7 @@ class TeachingSteps(unittest.TestCase):
         page = (ROOT / "syntax.md").read_text(encoding="utf-8")
         pairs = re.findall(r"```python\n(.*?)```\s*```text\n(.*?)\n```", page, re.S)
         self.assertEqual(len(pairs), page.count("```python"))
-        self.assertGreaterEqual(len(pairs), 14)
+        self.assertGreaterEqual(len(pairs), 17)
         for i, (code, answer) in enumerate(pairs, 1):
             with self.subTest(lab=i):
                 self.assertEqual(run("-c", code), answer)

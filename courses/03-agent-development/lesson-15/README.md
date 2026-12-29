@@ -4,24 +4,26 @@
 
 客服收到一句“A7 发货了吗？”屏幕已经显示 `query_order`。现在能告诉客户“未发货”吗？如果订单系统根本没被调用，这句话就没有查询依据。本节我们亲手找到执行查询的那一行，再让程序留下可以核对的证据。
 
-## 先动手，不用读完所有文件
+## 第一次准备
 
-1. 先做[微实验 A](syntax.md)和[进门小测](00-before.md)，再打开 [step02.py](examples/step02.py)。先别运行。找出哪些地方只是写出了工具名，哪一行真正调用了它。猜一下“收到建议”和“进入查询函数”谁先打印。看不懂就从[三分钟补课](00-before.md)开始。
-2. 在 Windows 11 的 IDEA 中打开仓库根目录（有 README.md 和 courses），在底部 Terminal 终端依次执行下面三行。没有本地仓库可以在 GitHub 选 Code → Download ZIP，解压后打开。如果只想试这一步，也可以把上面的文件保存到一个新文件夹，在该文件夹运行 `python step02.py`。
-3. 只在副本里把建议字典的工具名改成 `cancel_order`，保留函数定义。再次运行。记录哪一行消失了，为什么。**试学先到这里就可以**，把预测、两次输出和最早卡住的一行发回聊天。
+在 Windows 11 的 IDEA 打开含 courses 和 docs 的仓库根目录。没有本地仓库时可从 GitHub 的 Code → Download ZIP 下载并解压。打开底部 Terminal，新开一个 PowerShell 窗口，依次运行前两行。第一次才需要第三行建目录，已有 answers 就保留。
 
 ```powershell
 python --version
 cd courses/03-agent-development/lesson-15
-python examples/step02.py
+mkdir answers
 ```
 
 推荐 Python 3.14，亦在 3.12 验证过离线代码。找不到 python 时试 `py -3.14 --version`，其余命令同样以 `py -3.14` 替换 python。两者都没有时从 [Python 官网](https://www.python.org/downloads/windows/) 安装 Python 3.14，重开终端。出现找不到文件先运行 `dir`，应能看见 examples、practice 和 tests。Windows 中文显示异常试 `python -X utf8 examples/step02.py`。IDEA 不需要先配插件。
 
-以下命令均从本课目录运行。第一次新建本地作答区，文件已由 Git 忽略。如果已有副本换一个未使用的名字，保留原作答。
+## 先动手，不用读完所有文件
+
+1. 从本课目录做[微实验 A](syntax.md)和[进门小测](00-before.md)，再打开 [step02.py](examples/step02.py)。先别运行。找出哪些地方只是写出了工具名，哪一行真正调用了它。预测“收到建议”和“进入查询函数”谁先打印。
+2. 在本课目录运行下面三行。若已有作答请给副本换个名字。只在副本里把建议字典的工具名改成 cancel_order，保留函数定义。保存后再跑最后一句。
+3. 记录哪一行消失、为什么。**试学先到这里就可以**，把预测、两次输出和最早卡住的一行发回聊天。
 
 ```powershell
-mkdir answers
+python examples/step02.py
 Copy-Item examples/step02.py answers/try02.py
 python answers/try02.py
 ```
