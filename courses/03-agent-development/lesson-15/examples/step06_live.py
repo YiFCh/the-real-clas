@@ -1,10 +1,11 @@
-"""可选网络实验。默认不联网；显式启用时最多调用两次千问兼容接口。"""
+# 可选网络实验。默认不联网；显式启用时最多调用两次千问兼容接口。
 import http.client
 import json
 import os
 import sys
 
 from step05 import handle_one
+from step05a_request import read_call
 
 
 def post(payload, key):
@@ -46,6 +47,9 @@ def run(key, model):
     tools = [describe("query_order", "查询是否发货"), describe("query_eta", "查询预计送达时间")]
     first = post({"model": model, "messages": messages, "tools": tools}, key)
     # 模型可以不选工具。没有查询时不能把生成文本当成订单事实。
+    call = read_call(first)
+    if call["function"].get("name") != "query_order":
+        raise ValueError("工具与发货问题不匹配，未执行")
     reply = handle_one(first, "A7")
     print("工具返回", reply["content"])
     if reply["content"].startswith(("拒绝：", "查询失败：")):

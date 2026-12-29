@@ -26,7 +26,7 @@ python answers/fix.py
 
 ## 实验三　如何证明真的没有执行？
 
-复制 `examples/step05.py` 到 `answers/guard.py`。每轮都从原始副本开始，只动最下面模拟 assistant 中的一个值。保持 `handle_one(assistant, "A7")` 不变。运行 `python answers/guard.py`。
+在课目录运行 `Copy-Item -Recurse examples answers/guard`，复制整个目录，保证导入时能找到五个同伴文件。若已有 guard，另取目录名。只改 answers/guard/step05.py 最下方演示区，每轮还原后只改一个值。保持 `handle_one(assistant, "A7")` 不变。运行 `python answers/guard/step05.py`。
 
 |改动|先判断|核验依据|
 |---|---|---|
@@ -41,4 +41,4 @@ python answers/fix.py
 
 每个故障只需记录五项。保留输入、最后一行报错或异常现象、用于验证的打印、只改的那一行、换新数据后的结果。若第一步就出现 SyntaxError，先核对半角引号、行尾冒号和缩进，别同时改业务逻辑。
 
-下一步做[独立练习](04-exercises.md)。参考答案在练习和自测之后单独提供。
+下一步用[两次失败重放](evaluation.md)检查程序运行成功后的模型错误。参考答案在练习和自测之后单独提供。

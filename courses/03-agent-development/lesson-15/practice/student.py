@@ -1,4 +1,4 @@
-"""先复制到 answers/student.py，再填函数。测试命令在练习页。"""
+# 先复制到 answers/student.py，再填函数。测试命令在练习页。
 
 
 def route(name, raw, allowed_order):
