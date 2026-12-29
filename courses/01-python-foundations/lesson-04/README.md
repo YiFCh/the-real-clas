@@ -125,9 +125,9 @@ None
 **停笔，先定输入输出**。把两批工单画在左右两栏。圈出不同的输入，框住重复的处理。我们要在外面算总数，所以每批必须交出一份能取长度的列表。先写调用方的意图“上午清单等于对上午工单做筛选”。再想函数名、括号里的数据和返回值。
 
 1. `python examples/01_script.py` 运行[原脚本](examples/01_script.py)，显示 ['T1', 'T3']。圈出从建空列表到追加的几行。若把清单建在两批之外，下午可能带上上午的结果。
-2. `python examples/02_print.py` 运行[提取版](examples/02_print.py)。将重复行整体右移四格，放进 def 下方，把具体数据 morning 换成形参 tickets。原来的 print 留在里面。现在外面收到 None，不能交付。
+2. `python examples/02_print.py` 运行[提取版](examples/02_print.py)。将重复行整体右移四格，放进 def 下方，原脚本把这批数据叫 tickets，现在把具体数据放在函数外，改名 morning。函数里面保留形参 tickets。调用 pending_ids(morning) 时才把这一批交进去。原来的 print 留在里面。现在外面收到 None，不能交付。
 3. `python examples/03_return.py` 运行[交付版](examples/03_return.py)。从外往里跟下表。先预测上午两项、下午一项，最后验证总数 3。函数只负责筛选，调用方负责展示与汇总，日后可以改成写文件。
-4. `python examples/04_early.py` 运行[故障版](examples/04_early.py)。预测中间一张 closed 会不会被读到。把 return 分别放到 if 内、for 内但 if 外、for 外，用首张 closed 且次张 open 的输入区分三种结果。
+4. `python examples/04_early.py` 运行[故障版](examples/04_early.py)。预测中间一张 closed 会不会被读到。把 return 分别放到 if 内、for 内但 if 外、for 外，用三张卡依次为 X1 closed、X2 open、X3 open 的输入区分三种结果。再试去掉第三张，哪两种错误或正确的写法看起来会一样？
 
 |正在执行的语句|里面发生了什么|外面得到什么|
 |---|---|---|

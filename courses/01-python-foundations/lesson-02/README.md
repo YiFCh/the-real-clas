@@ -149,6 +149,22 @@ blue
 进入
 ```
 
+再试另一种看起来很像的写法。先算括号里的 or。第一个非空字符串已经为真，所以括号得到的总是 "red"。外层只比较了一次。
+
+```python
+color = "blue"
+print("red" or "blue")
+print(color == ("red" or "blue"))
+print(color == "red" or color == "blue")
+```
+```text
+red
+False
+True
+```
+
+迁移到事件。写成 `event == ("ok" or "error")` 会漏掉 error。写成 `event == "ok" or "error"` 又会放过 skip。只测 ok 时两处都看不出来。
+
 运行 `python examples/04_bug.py`。这次没有异常，却在 skip 时扣了一次。先把括号左边替换成它的结果，再读右边到底是比较还是一段非空文字。修复副本，测试 skip 有额度、ok 没额度、error 有额度。另试去掉合并式的括号。and 比 or 先组合，第一项若为真就能绕过余额判断。找一组能把余额变负的输入。
 
 ## 6　练习与验收

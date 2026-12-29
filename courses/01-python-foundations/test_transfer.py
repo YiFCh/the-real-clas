@@ -58,6 +58,17 @@ class Transfer(unittest.TestCase):
         self.assertEqual(first, ["X", "X"])
         self.assertEqual(len(first) + len(select([one])), 3)
 
+    def test_04_three_indentations(self):
+        original = (BASE / "lesson-04/examples/04_early.py").read_text(encoding="utf-8")
+        tickets = [{"id": "X1", "status": "closed"}, {"id": "X2", "status": "open"},
+                   {"id": "X3", "status": "open"}]
+        for indent, want in [(12, ["X2"]), (8, []), (4, ["X2", "X3"])]:
+            with self.subTest(indent=indent):
+                scope = {}
+                with contextlib.redirect_stdout(io.StringIO()):
+                    exec(original.replace("        return result", " " * indent + "return result"), scope)
+                self.assertEqual(scope["pending_ids"](tickets), want)
+
     def test_04_wrong_indent(self):
         _, env = run_example(4, "04_early.py")
         self.assertIsNone(env["pending_ids"]([]))
