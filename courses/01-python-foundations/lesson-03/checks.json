@@ -1,0 +1,9 @@
+{
+  "01_single.py": "T1",
+  "02_trace.py": "T1 ['T1']\nT2 ['T1']\nT3 ['T1', 'T3']\n待办 ['T1', 'T3']",
+  "03_reset.py": "['T3']",
+  "04_key.py": {
+    "error": "KeyError"
+  },
+  "../../../solutions/lesson-03/work.py": "['风', '风']\n23"
+}
