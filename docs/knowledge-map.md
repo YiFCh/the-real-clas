@@ -17,6 +17,10 @@
 
 引入依赖时先查是否教过、能否单独完成。未测先给小例，缺项补课并登记。装饰器、上下文管理器、生成器、继承、依赖注入、事务等都不能默认已会。
 
+## 本轮可复测的入口
+
+K1–K4 依次进入[运行与赋值](../courses/01-python-foundations/lesson-01/README.md)、[拆分条件](../courses/01-python-foundations/lesson-02/README.md)、[容器与循环](../courses/01-python-foundations/lesson-03/README.md)、[调用与返回](../courses/01-python-foundations/lesson-04/README.md)。K5 在 02–04 先观察失败，在 05 系统处理。提前体验 K6 时先做[第 15 课的微实验](../courses/03-agent-development/lesson-15/syntax.md)。正式阶段仍包含 X01 和中间各课。
+
 ## 主要依赖
 
 ```mermaid
