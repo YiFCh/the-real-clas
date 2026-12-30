@@ -15,3 +15,7 @@ __pycache__/
 .idea/
 *.iml
 *.log
+# 工作台运行状态与本地评估
+.runtime/
+*.sqlite*
+*.db
