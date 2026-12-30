@@ -13,3 +13,13 @@
 **面试与追问**　为何不用裸 except？它可能吞掉程序错误。追问坏行怎么追踪，保留批次与行号，避免写入客户原文。
 
 [独立题实现](work.py) · [回到题面](../../courses/02-model-api/lesson-05/README.md)　项目目录运行 `python check.py 05` 可验证参考解。
+
+## V2
+
+[题面](../../courses/02-model-api/lesson-05/practice.md) · [参考程序](independent.py) · [行为检查](../../courses/02-model-api/lesson-05/independent/check.py)
+
+行号每轮都更新，累加只发生在合法 done 行。先看状态，撤销行即使没有分钟数也不会报缺键。空字符串的 isdecimal 为假。先核长度再转换，5000 位坏输入不会中断后续工时统计。
+
+**面试追问**　报错日志为什么不存整行？行号和错误类别可由有权访问原文件的同事复核，减少在公共日志中复制个人内容的风险。文件换版后还应绑定批次号。
+
+`python -m reviews.independent 05` 单独核对教师材料。

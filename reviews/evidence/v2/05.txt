@@ -1,0 +1,18 @@
++ python -V
+Python 3.12.14
++ python -m reviews.independent 05
+  已拦截 漏查全角 ← test_strict
+  已拦截 误拒上限 ← test_strict
+  已拦截 静默跳过未知状态 ← test_recover
+  已拦截 错误行从零起算 ← test_recover
+05 参考行为 3 组，演进 3 步，负对照 4 个
++ python -m reviews.independent 05 solutions/lesson-05/independent.py
+05 作答行为检查 3 组通过，独写与现场变更另验。
++ /workspace/scratch/venv314/bin/python -V
+Python 3.14.10
++ /workspace/scratch/venv314/bin/python -m reviews.independent 05
+  已拦截 漏查全角 ← test_strict
+  已拦截 误拒上限 ← test_strict
+  已拦截 静默跳过未知状态 ← test_recover
+  已拦截 错误行从零起算 ← test_recover
+05 参考行为 3 组，演进 3 步，负对照 4 个

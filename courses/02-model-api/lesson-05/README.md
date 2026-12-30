@@ -1,5 +1,7 @@
 # 05｜一条坏工单不能吞掉整批记录
 
+仅在需要补这个机制时做。**独写入口**　[分行核销工时并留下可重放的错误清单](practice.md)。熟悉本课时先做需求，卡住再看下面的推导。下文原练习保留作分项训练。
+
 交班时统计已解决工单分钟数。状态缺失、分钟写错都要保留原始行号，后续有效行继续计入。只接受非负的十进制分钟文本，数据源保证每行是字典。
 
 **进场短任务**　写两条记录，一条缺 minutes，另一条为文本 x。能分别抓到两类错误并保留行号，就用独立题验证。需要时回看[类型转换](../../01-python-foundations/lesson-02/README.md)。
@@ -80,3 +82,49 @@ __main__
 [参考与追问](../../../solutions/lesson-05/README.md) · [本课审查](../../../reviews/lesson-05.md)
 
 下一步 06，把同一个函数接到一份能复现问题的 JSON 文件。
+
+## V2 · 从一次转换走到整批错误分流
+
+继承 04 的调用与返回，先约定能接受的文本再做转换。06 的文件入口需要把整份文件无法解码和单行校验失败分开。
+
+[打开分步程序](independent/steps.py)。每一步都从仓库根单独运行，先预测输出。
+
+### 1　可转换不等于符合约定
+
+`python courses/02-model-api/lesson-05/independent/steps.py types`
+
+True 可以转成 1。isdecimal 接受全角数字，isascii 检查字符是否都属于 ASCII。接口只接收半角数字时要分别检查，先确认是字符串才能调用这些方法。
+
+```text
+1 3
+True False
+True True
+```
+
+### 2　先检查再转换，避免多报
+
+`python courses/02-model-api/lesson-05/independent/steps.py order`
+
+elif 只有前一个条件为假才会检查，else 只接住剩下的情况。先限制长度可避免超长数字触发解释器的整数转换限制。
+
+```text
+非数字
+太长
+3
+9
+```
+
+### 3　一条报错之后怎样继续
+
+`python courses/02-model-api/lesson-05/independent/steps.py resume`
+
+第 2 次取键失败，total 仍保留 3。处理完 KeyError，循环进入第 3 行。若把整个循环放进 try，遇错会直接走到循环之后。
+
+```text
+缺键 2
+11
+```
+
+
+
+[回到独立题](practice.md) · [完成后复盘](../../../solutions/lesson-05/README.md#v2)
