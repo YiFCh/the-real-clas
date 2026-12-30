@@ -1,7 +1,7 @@
 import json
 from workbench.sdk import connect, complete
 from workbench.agent import run
-from workbench.dispatch import parse_call
+from workbench.dispatch import parse_call, unique
 
 # 标注只用于评估，绝不拼入用户请求。
 CASES = [
@@ -18,7 +18,7 @@ KEYS = ["intent","order_id","needs_callback"]
 
 def grade(row, text):
     try:
-        data = json.loads(text)
+        data = json.loads(text, object_pairs_hook=unique)
     except (ValueError, TypeError):
         return [False] * 4
     if not isinstance(data, dict):
@@ -32,11 +32,14 @@ def grade(row, text):
 
 
 def agent_grade(state, tool, expected):
-    if len(state["messages"]) != 4:
+    try:
+        item = parse_call(state.get("proposal"))
+    except ValueError:
         return [False] * 4
-    item = parse_call(state["messages"][2])
     choice = item["name"] == tool
     code = item["code"] == "A7"
+    if len(state["messages"]) != 4:
+        return [choice, code, False, False]
     fact = state["messages"][-1]["content"]
     match = state.get("answer") == fact
     return [choice, code, match, choice and code and match and fact == expected

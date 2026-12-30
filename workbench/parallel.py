@@ -20,7 +20,7 @@ class View(TypedDict):
 
 
 def reserve(s):
-    if s["left"] < 1:
+    if type(s["left"]) is not int or s["left"] < 1:
         raise ValueError("缺额度")
     return {"left": s["left"]-1}
 

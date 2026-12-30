@@ -10,3 +10,8 @@ def test_messages(w):
 def test_zero(w):
     with pytest.raises(ValueError):
         build().invoke({"code":"A7","left":0})
+
+    from workbench.first_graph import query
+    for value in [True,1.5,0]:
+        with pytest.raises(ValueError):
+            query({"left":value})

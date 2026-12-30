@@ -4,3 +4,9 @@ def test_order(w):
 
 def test_timeout(w):
     assert w.read(1)==["未发货 / 超时",0]
+
+    import pytest
+    from workbench.parallel import reserve
+    for value in [True,1.5,0]:
+        with pytest.raises(ValueError):
+            reserve({"left":value})

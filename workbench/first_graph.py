@@ -25,7 +25,7 @@ def propose(s):
 
 
 def query(s):
-    if s["left"] < 1:
+    if type(s["left"]) is not int or s["left"] < 1:
         raise ValueError("没有额度")
     call = s["request"].tool_calls[0]
     value = tool.invoke(call["args"])

@@ -18,3 +18,11 @@ def test_no_call(w):
     with patch("workbench.loop.execute") as spy:
         w.run(start("查","lin","north","A7",0),[proposal("query_order","A7","x")])
         spy.assert_not_called()
+
+        for msg in [{},proposal("query_order","B2","x")]:
+            w.run(start("查","lin","north","A7",1),[msg])
+        spy.assert_not_called()
+    from workbench.dispatch import execute
+    with patch("workbench.loop.execute",wraps=execute) as spy:
+        w.run(start("查","lin","north","A7",2),[proposal("query_order","A7",x) for x in ["x","y"]])
+        spy.assert_called_once()
