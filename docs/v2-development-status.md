@@ -13,7 +13,7 @@
 
 |阶段|已完成 V2 研发复测|待整改或复测|
 |---|---|---|
-|一 Python|01|02 03 04 X01 05 06|
+|一 Python|01 02|03 04 X01 05 06|
 |二 模型|无|07 08 09 X02 10 11 12 S01 S02|
 |三 Agent|G01|13 14 15 16 17 18 S03 G02 S04|
 |四 RAG|无|19 X03 20 21 22 23 24 S05 S06|
@@ -34,3 +34,4 @@
 - Linux Python 3.12.14，隔离环境 .venv。Docker 29.9.2 可用。课程所列两个 GGUF 下载至受忽略的 .runtime，摘要与原记录相符，尚未推理。无付费调用。
 - 上一已核推送 2b900edf23d3b7214c6ecfb1752acd8a2488ee29。额度中断后核实未提交的 G01 原文件仍在，沿用并补[第二实现与探针记录](../reviews/evidence/v2/G01-retest.txt)。Python 3.12.14、3.14.10 两套环境同过 6 组和 6 个负对照，首次夹具与代理失败均已保留。[G01 复核](../reviews/lesson-G01.md)与检查器随本次提交。下一课 01，原 test_transfer.py 仅替换示例的变量，需在不提前要求函数的前提下实际验学员脚本。
 - 上一已核 b817b8e0bc57ddd2744ce37d5a4e3a6f3cefb308。本次 [01 检查与修订](../reviews/lesson-01.md)、[单课](../reviews/evidence/v2/01.txt)、[全量](../reviews/evidence/v2/ci-01.txt) 已复跑并一起提交。下步 02 核对角色、余额和暂停反例。
+- 上一已核 b85d372cdfc4411633975d285ae5baf8d6ab8408。本次 [02 检查与修订](../reviews/lesson-02.md)、[单课](../reviews/evidence/v2/02.txt)、[全量](../reviews/evidence/v2/ci-02.txt) 已复跑并一起提交。下步 03 逐条检查列表的筛选与累计。

@@ -1,0 +1,16 @@
++ python -V
+Python 3.12.14
++ python -m reviews.independent 02
+  已拦截 裸字符串放过陌生角色 ← test_denied
+  已拦截 漏查暂停 ← test_eligible
+  已拦截 零余额也放行 ← test_eligible
+02 参考行为 2 组，演进 2 步，负对照 3 个
++ python -m reviews.independent 02 solutions/lesson-02/independent.py
+02 作答行为检查 2 组通过，独写与现场变更另验。
++ /workspace/scratch/venv314/bin/python -V
+Python 3.14.10
++ /workspace/scratch/venv314/bin/python -m reviews.independent 02
+  已拦截 裸字符串放过陌生角色 ← test_denied
+  已拦截 漏查暂停 ← test_eligible
+  已拦截 零余额也放行 ← test_eligible
+02 参考行为 2 组，演进 2 步，负对照 3 个

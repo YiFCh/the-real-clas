@@ -1,5 +1,7 @@
 # 02｜只在该扣的时候扣一次
 
+本课保留免修，只在项目卡住时做这道变式。**独写入口**　[导出队列暂停时谁都不能扣页数](practice.md)。熟悉本课时先做需求，卡住再看下面的推导。下文原练习保留作分项训练。
+
 上次剩余一次却扣了两次。今天收到新规则：成功或失败都会占用一次查询机会，跳过不占用。剩余为零时禁止继续扣。学完要能自己写出两种等价写法，并用一个输入揭穿看似正确的判断。
 
 **开工**　先确认能解释 `left = left - 1` 右边用了哪个值。若不确定，回到 [01](../lesson-01/README.md)。按[运行指南](../README.md)从根目录执行 `cd courses/01-python-foundations/lesson-02`，创建 answers。微实验逐段保存为 answers/lab.py，运行 `python answers/lab.py`。
@@ -186,3 +188,36 @@ True
 </details>
 
 真实服务的余额必须从可信来源取得，演示只验证单次判断。接下来要连续处理多条数据，我们会在 [03](../lesson-03/README.md) 让程序记住上一轮结果。
+
+## V2 · 让一条失败用例指向一个判断
+
+承接 01 的余额。把角色、暂停、页数分开做真假预测，先解决一个动作，再到 03 处理多条记录。
+
+[打开分步程序](independent/steps.py)。每一步都从仓库根单独运行，先预测输出。
+
+### 1　非空文本为何能蒙混过关
+
+`python courses/01-python-foundations/lesson-02/independent/steps.py role`
+
+第一条 or 左侧为假，右侧的非空文本被当作真。第二次两边都比较实际角色。把 guest 改成 member 后两种写法都会放行，所以只试允许的身份发现不了问题。
+
+```text
+放行
+False
+```
+
+### 2　先拆出资格，再检查库存
+
+`python courses/01-python-foundations/lesson-02/independent/steps.py guard`
+
+int 先把文本变成数值。拆开的 member 为真，第二行才检查名额，零库存得到 False。最后一行中 and 比 or 结合得紧，左侧 leader 为真便停止，库存检查被绕过。
+
+```text
+True
+False
+True
+```
+
+
+
+[回到独立题](practice.md) · [完成后复盘](../../../solutions/lesson-02/README.md#v2)
