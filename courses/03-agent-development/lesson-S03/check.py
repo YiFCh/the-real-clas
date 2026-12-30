@@ -44,4 +44,3 @@ def test_live_boundary(w):
         bad = run("A7",lambda m,t:proposal("query_order","B2","c1"))
         assert bad["requests"]==1 and bad["state"]=="拒绝"
         spy.assert_not_called()
-

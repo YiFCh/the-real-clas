@@ -24,3 +24,9 @@ python -c "from workbench.measure import benchmark,GUIDED; benchmark(GUIDED,True
 分母固定为所有六句，解析失败所有字段计错。第二组全部多出代码围栏，不擅自删除后重算。第三组的三个无订单请求都生成了文本 "null"，与 JSON null 不等，不能查单。第一句仍把明确的“请回电”识别为 false，应由坐席确认。两道工具题中工具和订单都选对，第一句多了句号，严格匹配仅通过 1/2。人工核对该句号不改变事实，不能把它记成事实矛盾。不要从这个小型开发题集外推线上效果。
 
 [评分程序](measure.py)的第一组循环只让模型读原话。grade 先看键是否存在，只有存在才比较类型，最后比值。逐题的四个布尔值分别代表三项和整体。工具题四项则为选对工具、参数正确、逐字一致、含标准事实的全程通过。
+
+## 从一次函数调用接到两个不同的图
+
+1. `python -m workbench.tool_graph --local` 用 LangGraph 跑真实建议 → 受限读取 → 让模型看回执。先对照[逐题四个判据](../reviews/evidence/tool-graph.jsonl)。再去 [S03](../courses/03-agent-development/lesson-S03/README.md) 用故意选错工具的替身做反证。
+2. `python -m workbench.live_graph` 与 `python -m workbench.live_graph --guided` 分别跑五句合成问题。每句正常调用一次，超时最多再试一次。模型只提议意图，图验证后走固定读取，不把模型生成的状态写入响应。比较[无示例](../reviews/evidence/live-graph.jsonl)和[加示例](../reviews/evidence/live-guided.jsonl)。
+3. `python -m workbench.contest --local` 对比同一套固定复合任务下的三种架构。详见[第六阶段](../reviews/stage-06.md)。严禁把这组受限计划成绩与上一组意图准确率相加。

@@ -39,3 +39,9 @@
 36 现场修改角色权限并给面试官展示证据。
 
 [本阶段目录](../README.md) · [验收证据](../../../reviews/stage-07.md) · [下一课 36](../lesson-36/README.md)
+
+## 打开持续集成记录
+
+[GitHub Actions 配置](../../../.github/workflows/course.yml)里的矩阵表示用两个 Python 版本各跑一次。先在仓库根运行 `python ci/check.py`，再用 `python ci/check.py --inject --build` 模拟回归。第二条必须以非零状态结束。若失败位置早于“出现业务回归”，先修复环境或更早的测试，不能当成注入成功。
+
+打开[运行列表](https://github.com/YiFCh/the-real-clas/actions/workflows/course.yml)，先核对提交编号，再看 verify 两个版本。candidate 依赖两者成功。合入 main 后它会构建临时镜像，在同一卷上创建草稿、重建容器、确认两次。预期第一次写入，第二次无新增。此流程不发布镜像、不改线上服务，也不需要云模型密钥。回退仍需演练 [34 的旧版切换](../../../workbench/deploy.md)。
