@@ -1,0 +1,7 @@
+{
+  "slot.py": "True\nFalse\nTrue\nFalse",
+  "timeout.py": "超时",
+  "cancel.py": "清理\n调用者收到取消",
+  "peak.py": "{'active': 0, 'peak': 1}",
+  "-m support.limited": "['订单 A7', '订单 B2', '订单 C3']\n{'active': 0, 'peak': 2}"
+}
