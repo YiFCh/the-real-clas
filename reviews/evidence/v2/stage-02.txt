@@ -1,0 +1,68 @@
++ python -V
+Python 3.12.14
++ python -m reviews.stages 2
+阶段 2 教师参考 07 08 09 10 11 12 S01 S02
+回环 POST，固定模型，程序状态 待确认 [{'attempt': 1, 'code': 200}]
+回环 POST，固定模型，程序状态 字段非法 [{'attempt': 1, 'code': 200}]
+回环 POST，固定模型，程序状态 范围不符 [{'attempt': 1, 'code': 200}]
+回环 POST，固定模型，程序状态 待澄清 [{'attempt': 1, 'code': 200}]
+回环 POST，固定模型，程序状态 重复键 [{'attempt': 1, 'code': 200}]
+布尔预算被拒绝，额外发送 0
+限 2 个并行订单，每笔 2 个独立读取，保留一路失败 [{'stock': 'Z19', 'parcel': 'ok'}, {'stock': 'X8', 'parcel': None}, {'stock': 'Z19', 'parcel': 'ok'}]
++ python -m reviews.stages 2 .runtime/stage02
+阶段 2 作答 07 08 09 10 11 12 S01 S02
+回环 POST，固定模型，程序状态 待确认 [{'attempt': 1, 'code': 200}]
+回环 POST，固定模型，程序状态 字段非法 [{'attempt': 1, 'code': 200}]
+回环 POST，固定模型，程序状态 范围不符 [{'attempt': 1, 'code': 200}]
+回环 POST，固定模型，程序状态 待澄清 [{'attempt': 1, 'code': 200}]
+回环 POST，固定模型，程序状态 重复键 [{'attempt': 1, 'code': 200}]
+布尔预算被拒绝，额外发送 0
+限 2 个并行订单，每笔 2 个独立读取，保留一路失败 [{'stock': 'Z19', 'parcel': 'ok'}, {'stock': 'X8', 'parcel': None}, {'stock': 'Z19', 'parcel': 'ok'}]
++ /workspace/scratch/venv314/bin/python -V
+Python 3.14.10
++ /workspace/scratch/venv314/bin/python -m reviews.stages 2
+阶段 2 教师参考 07 08 09 10 11 12 S01 S02
+回环 POST，固定模型，程序状态 待确认 [{'attempt': 1, 'code': 200}]
+回环 POST，固定模型，程序状态 字段非法 [{'attempt': 1, 'code': 200}]
+回环 POST，固定模型，程序状态 范围不符 [{'attempt': 1, 'code': 200}]
+回环 POST，固定模型，程序状态 待澄清 [{'attempt': 1, 'code': 200}]
+回环 POST，固定模型，程序状态 重复键 [{'attempt': 1, 'code': 200}]
+布尔预算被拒绝，额外发送 0
+限 2 个并行订单，每笔 2 个独立读取，保留一路失败 [{'stock': 'Z19', 'parcel': 'ok'}, {'stock': 'X8', 'parcel': None}, {'stock': 'Z19', 'parcel': 'ok'}]
++ python -m reviews.stages 2 .runtime/stage02
+阶段 2 作答 07 08 09 10 11 12 S01 S02
+回环 POST，固定模型，程序状态 待确认 [{'attempt': 1, 'code': 200}]
+回环 POST，固定模型，程序状态 字段非法 [{'attempt': 1, 'code': 200}]
+回环 POST，固定模型，程序状态 范围不符 [{'attempt': 1, 'code': 200}]
+回环 POST，固定模型，程序状态 待澄清 [{'attempt': 1, 'code': 200}]
+回环 POST，固定模型，程序状态 重复键 [{'attempt': 1, 'code': 200}]
+布尔预算被拒绝，额外发送 0
+限 2 个并行订单，每笔 2 个独立读取，保留一路失败 [{'stock': 'Z19', 'parcel': 'ok'}, {'stock': 'X8', 'parcel': None}, {'stock': 'Z19', 'parcel': 'ok'}]
++ python -m reviews.independent S02 .runtime/stage02/S02.py
+S02 作答行为检查 4 组通过，独写与现场变更另验。
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/workspace/the-real-clas/reviews/independent.py", line 157, in <module>
+    main()
+  File "/workspace/the-real-clas/reviews/independent.py", line 148, in main
+    verify(lessons[args.code], args.answer)
+  File "/workspace/the-real-clas/reviews/independent.py", line 125, in verify
+    test(work)
+  File "/workspace/the-real-clas/courses/02-model-api/lesson-S02/independent/check.py", line 33, in test_peak
+    asyncio.run(trial())
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/asyncio/runners.py", line 195, in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/asyncio/base_events.py", line 691, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "/workspace/the-real-clas/courses/02-model-api/lesson-S02/independent/check.py", line 30, in trial
+    assert max(peak) == capacity
+           ^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+S02 test_peak 未通过，核对题面中的输入、调用次数和返回值。
+exit=1 (deliberately separate semaphore per job)

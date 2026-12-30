@@ -51,3 +51,4 @@
 - 上一已核 a685adddad481fac1452759999c1694da6a75214。本次 [12 检查与修订](../reviews/lesson-12.md)、[单课](../reviews/evidence/v2/12.txt)、[全量](../reviews/evidence/v2/ci-12.txt) 已复跑并一起提交。下步 S01 保留并发事件验证，补局部失败和取消清理。
 - 上一已核 e47a58bb1bdb679b79818b79a4b770c3ad4056f1。本次 [S01 检查与修订](../reviews/lesson-S01.md)、[单课](../reviews/evidence/v2/S01.txt)、[全量](../reviews/evidence/v2/ci-S01.txt) 已复跑并一起提交。下步 S02 观察实际峰值、排队取消与超时后的名额归还。
 - 上一已核 e36aabb49fbc804fb8ea051ab43e7f7c066880a6。本次 [S02 检查与修订](../reviews/lesson-S02.md)、[单课](../reviews/evidence/v2/S02.txt)、[全量](../reviews/evidence/v2/ci-S02.txt) 已复跑并一起提交。下步 阶段二串接受限 HTTP 本地回放和学生协议，复跑双版本 CI。
+- 上一已核 f9860479eba8a80695dd143904f01d80e3bd9ac8。中断后保留工作区，核实[阶段二联调](../reviews/stage-02.md)及双版本 CI 退出 0。8 份代码串接，真实回环 HTTP 配固定模型，S02 每路独建信号量被 test_peak 拒绝。17/60 已作本轮研发复测。当前待提交 projects/desk/model.py 已生成开发样本，发现漏选第二项、编造单号、引文编号夹带原文。下步保存这组原始失败及严格接口，再接 Agent 工具与审批，继续 13–18。

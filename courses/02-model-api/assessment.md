@@ -54,3 +54,7 @@ python stage_check.py answers/stage.py
 </details>
 
 [独写后查看分离参考](../../solutions/stage-02/README.md) · [阶段复核](../../reviews/stage-02.md)
+
+## V2 独立交接
+
+在仓库根分别完成 [07 配置](lesson-07/practice.md)、[08 报文](lesson-08/practice.md)、[09 往返](lesson-09/practice.md)、[10 历史](lesson-10/practice.md)、[11 严格解析](lesson-11/practice.md)、[12 分流](lesson-12/practice.md)、[S01 双路](lesson-S01/practice.md)、[S02 限流](lesson-S02/practice.md)。全部保存到根目录 answers，执行 `python -m reviews.stages 2 answers`。这是实际回环 HTTP 加固定模型数据，另做 [X02](lesson-X02/practice.md) 控制变量实验。现场改变一项业务条件，如同账号转工单后旧号不得进入模型。先复现一次错误，再补一条能拦住它的测试，指出第一条错误消息来自哪里。
