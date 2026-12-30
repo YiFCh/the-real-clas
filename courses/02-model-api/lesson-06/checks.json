@@ -1,0 +1,6 @@
+{
+  "manual.py": "{\"n\":2}",
+  "auto.py": "True\n3\n{\"n\": 2}",
+  "module.py": "3",
+  "-m support.batch": "{'total': 6, 'errors': [[2, '缺键'], [3, '坏数字']]}"
+}
