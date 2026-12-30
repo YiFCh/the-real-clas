@@ -41,7 +41,7 @@ True
 
 ### 再让库读懂字段
 
-Pydantic 依据类属性的注解检查输入。Literal 列举允许值，竖线允许两种类型。note 可以为 None，但没有默认值，键必须出现。ConfigDict 设置严格模式与禁止多余键。model_validate 是通过类调用的校验方法，成功返回实例。model_dump 把实例转回字典。失败取 errors 中每个 loc 路径的第一个位置，避免输出原始输入。
+布尔值 True 和 False 的类型名是 bool，第三题会用它表示是否需要回电。Pydantic 依据类属性的注解检查输入。Literal 列举允许值，竖线允许两种类型。note 可以为 None，但没有默认值，键必须出现。ConfigDict 设置严格模式与禁止多余键。model_validate 是通过类调用的校验方法，成功返回实例。model_dump 把实例转回字典。失败取 errors 中每个 loc 路径的第一个位置，避免输出原始输入。
 
 [lesson-11/fields.py](../lesson-11/fields.py)　`python lesson-11/fields.py`
 

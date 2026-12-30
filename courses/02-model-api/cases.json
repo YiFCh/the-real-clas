@@ -1,0 +1,9 @@
+[
+  {"id":"A","question":"A7 发货了吗？请回电","answer":"{\"order_id\":\"A7\",\"intent\":\"shipment\"}","expected":"待人工确认"},
+  {"id":"B","question":"A7 发货了吗","answer":"{\"order_id\":\"B2\",\"intent\":\"shipment\"}","expected":"范围不符"},
+  {"id":"C","question":"我想退货","answer":"{\"order_id\":null,\"intent\":\"return\"}","expected":"待澄清"},
+  {"id":"D","question":"A7 现在怎样","answer":"{\"order_id\":\"A7\"}","expected":"缺字段"},
+  {"id":"E","question":"A7 发货了吗","answer":"请稍等","expected":"内容格式错误"},
+  {"id":"F","question":"A7 可以退吗","answer":"{\"order_id\":\"A7\",\"intent\":\"refund_now\"}","expected":"字段非法"},
+  {"id":"G","question":"A7 发货了吗","answer":"","expected":"响应异常"}
+]

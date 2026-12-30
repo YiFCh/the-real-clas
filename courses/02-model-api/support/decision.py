@@ -5,13 +5,13 @@ from support.schema import parse
 from support.wire import unpack
 
 
-def decide(packet, allowed):
+def decide(packet, allowed, parser=parse):
     try:
         result = reply(unpack(packet))
     except ValueError:
         return {"state": "响应异常"}
     try:
-        draft = parse(result["text"])
+        draft = parser(result["text"])
     except ValidationError as error:
         issue = error.errors()[0]
         if issue["type"] == "missing":

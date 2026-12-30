@@ -24,6 +24,10 @@ def verify(folder, custom):
     for name in ("DASHSCOPE_API_KEY", "DASHSCOPE_MODEL", "COURSE_WORK"):
         env.pop(name, None)
     checks = json.loads((folder / "checks.json").read_text(encoding="utf-8"))
+    # 环境诊断课在全局解释器运行应如实显示 False。
+    if folder.name == "lesson-07" and sys.prefix == sys.base_prefix:
+        checks["env.py"] = "False"
+        print("提示：当前未隔离环境，正式复现请按 07 建立虚拟环境。", flush=True)
     scripts = {p.name for p in folder.glob("*.py") if p.name != "test_unit.py"}
     if scripts != {k for k in checks if not k.startswith("-m ")}:
         raise SystemExit(f"漏测脚本 {folder}")
