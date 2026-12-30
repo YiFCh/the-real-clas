@@ -26,3 +26,14 @@
 试学复测 待[无提示变式](trial.md)、卡点修订和实际复测
 
 关键技术验收 Linux 离线已验证，Windows 11 与 IDEA 实机待验证
+
+## V2 作者复核｜交付能被排班程序复用的录音时长函数
+
+**首版缺口**　旧题只有文字约定，test_transfer.py 实际调用的是示例里的 pending_ids，没有验证学员能否把两个返回值交给排班程序。
+
+1. 学生视角（可理解性 25）　[分步运行](../courses/01-python-foundations/lesson-04/independent/steps.py)的第一处观察是“屏幕出现数字，调用方拿到什么”。print 先把 2 显示出来。函数走到末尾没有 return，外层 result 接到 None。若把这份结果继续用于加法，错误实际源于上一层。
+2. 工程视角（技术正确性 20、代码与运行 15）　[检查](../courses/01-python-foundations/lesson-04/independent/check.py)直接执行作答。[负对照](../solutions/lesson-04/mutations.py)覆盖第一轮提前返回、重复传入早班、遗漏整理时间。用 `python -m reviews.independent 04` 复测，[原始输出](evidence/v2/04.txt)区分参考与显式传入文件。后者仍使用教师制作的样本。
+3. 讲师视角（知识衔接 15、独立实践 10）　把 03 的循环收进函数。缺失字段只在明确跳过时允许，真实坏输入的分类在 05 单练。 [空白题](../courses/01-python-foundations/lesson-04/practice.md)再换条件。整理时间改为每个有正时长的批次收一次。给出一组能证明不能只看全天总时长的反例。
+4. 面试官视角（就业与面试 10、文档完整性 5）　[复盘](../solutions/lesson-04/README.md#v2)追问。总分钟正确能证明复用了组件吗？用能记下入参、返回另一组时长的临时替身代替 minutes_of。若总数完全没变，调用方可能重新算了一遍或忽略返回值。
+
+以上数字为原权重。未据自动运行评分。无提示独写、试学复测、目标系统与正式逐项复核待核。
