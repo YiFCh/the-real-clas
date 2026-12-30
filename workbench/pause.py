@@ -11,12 +11,14 @@ class Review(TypedDict):
     result: str
 
 
-def submit(path, thread, initial, actor, active, now, confirm=None):
+def submit(path, thread, initial, actor, active, now, confirm=None, *, review_only=False):
     def review(s):
         saved = s["draft"]
         yes = interrupt(saved)
         if not authorized(saved, saved, actor, now, active, yes):
             return {"result":"拒绝"}
+        if review_only:
+            return {"result":"允许"}
         with sqlite3.connect(path) as db:
             db.execute("create table if not exists receipts(id text primary key, code text)")
             db.execute("insert or ignore into receipts values (?,?)", (thread, saved["code"]))
