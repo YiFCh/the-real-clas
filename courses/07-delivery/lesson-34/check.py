@@ -18,5 +18,5 @@ def test_config(w):
 def test_health(w):
     with TemporaryDirectory() as d, patch.dict(os.environ,DESK_SECRET=secrets.token_hex(32),DESK_PATH=d+"/db"):
         with TestClient(application()) as c:
-            assert c.get("/health").json()=={"ready":True}
+            assert c.get("/health").json()=={"ready":True,"version":"v5"}
             assert c.get("/orders/A7").status_code==401

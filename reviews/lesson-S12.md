@@ -11,7 +11,7 @@
 
 - 代码与运行　`python -m reviews.workshop S12` 核对实验输出和 2 组断言。测试覆盖 `injected`、`repaired`。
 - 独立实践　[分离参考](../solutions/lesson-S12/work.py)验证如下任务。写 publish(tests, business)，两个进程退出码均为 0 才能返回 True。
-- 文档完整性　入口含运行路径与可证伪的故障实验。将错误版排在 Docker 构建之前，检查没有执行构建。撤掉注入再运行。回退按 [34 实操](../../../workbench/deploy.md) 切换上次验证的镜像。
+- 文档完整性　入口含运行路径与可证伪的故障实验。将错误版排在 Docker 构建之前，检查没有执行构建。撤掉注入再运行。回退按 [34 实操](../workbench/deploy.md) 切换上次验证的镜像。
 
 复核分数 待逐项复评
 

@@ -13,7 +13,7 @@ def application():
 
     @app.get("/health")
     def health():
-        return {"ready":True}
+        return {"ready":True,"version":"v5"}
     return app
 
 
