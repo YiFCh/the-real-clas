@@ -19,3 +19,5 @@ __pycache__/
 .runtime/
 *.sqlite*
 *.db
+wheelhouse/
+*.whl

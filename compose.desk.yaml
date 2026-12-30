@@ -1,0 +1,14 @@
+services:
+  desk:
+    image: ${DESK_IMAGE:-course-desk:v4}
+    environment:
+      DESK_SECRET: ${DESK_SECRET:?set DESK_SECRET}
+    ports: ["127.0.0.1:18087:8000"]
+    volumes: ["deskdata:/data"]
+    healthcheck:
+      test: ["CMD","python","-c","from urllib.request import urlopen; urlopen('http://localhost:8000/health',timeout=3)"]
+      interval: 3s
+      timeout: 5s
+      retries: 20
+volumes:
+  deskdata:
