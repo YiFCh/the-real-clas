@@ -1,0 +1,5 @@
+{"q": "A7 发货了吗", "proposals": [{"intent": "查单"}], "expected": "查单", "model_ok": true, "graph_ok": true, "actual": ["查单", "未发货", null]}
+{"q": "寄回邮费谁承担", "proposals": [{"intent": "综合"}], "expected": "政策", "model_ok": false, "graph_ok": false, "actual": ["澄清", null, null]}
+{"q": "A7 发货了吗，退货几天", "proposals": [{"intent": "查单"}], "expected": "综合", "model_ok": false, "graph_ok": false, "actual": ["澄清", null, null]}
+{"q": "请转人工", "proposals": [{"intent": "人工"}], "expected": "人工", "model_ok": true, "graph_ok": true, "actual": ["人工", null, null]}
+{"q": "别查订单，帮我退款", "proposals": [{"intent": "澄清"}], "expected": "澄清", "model_ok": true, "graph_ok": true, "actual": ["澄清", null, null]}

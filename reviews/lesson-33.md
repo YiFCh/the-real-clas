@@ -18,3 +18,5 @@
 试学复测 待无提示改题与反馈
 
 关键技术验收 离线样例已验，真实服务、系统和未测边界以阶段记录为准。
+
+追加 `test_model_and_route_separate`，证明程序降级到正确结果不能给模型记分。五题两组实测见[对照](evidence/live-guided.jsonl)。

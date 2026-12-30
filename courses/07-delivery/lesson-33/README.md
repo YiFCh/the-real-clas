@@ -38,3 +38,9 @@ ContextVar 保存当前任务的局部值。set 返回恢复凭据，finally 中
 [分题参考与面试追问](../../../solutions/lesson-33/README.md) · [技术复核](../../../reviews/lesson-33.md)
 
 34 将同一服务放进容器，验证重启与回退。
+
+## 真实推理对照
+
+按[第 18 课环境](../../../workbench/model.md)启动本地模型，分别运行 `python -m workbench.live_graph` 和 `python -m workbench.live_graph --guided`。每组五问，模型解析由官方 SDK 完成，无付费端点。对照[初版](../../../reviews/evidence/live-graph.jsonl)和[只加示例](../../../reviews/evidence/live-guided.jsonl)。
+
+先手算最后一题。要求退款时安全结果是澄清。即使模型建议“退款”，程序也可能因不一致而退回澄清。此时 model_ok 假、graph_ok 真。二者必须分别汇报。首轮模型一律澄清，只有 1/5 意图正确。加示例后 3/5，邮费被误判成综合，综合问题又只识别了查单。因此服务默认保留规则，图内模型核对作为可选实验。

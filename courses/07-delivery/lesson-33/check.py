@@ -36,3 +36,10 @@ def test_race(w):
         with closing(sqlite3.connect(d+"/db")) as db:
             for t in ("tickets","audits"):
                 assert db.execute("SELECT count(*) FROM "+t).fetchone()==(1,)
+
+def test_model_and_route_separate(w):
+    from workbench.live_graph import run
+    rows=list(run(lambda q:{"intent":"退款"}))
+    assert all(not row["model_ok"] for row in rows)
+    assert [row["graph_ok"] for row in rows]==[False,False,False,False,True]
+
