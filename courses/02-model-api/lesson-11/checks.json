@@ -1,0 +1,7 @@
+{
+  "manual.py": "False\nTrue\nNone",
+  "hint.py": "蓝",
+  "classes.py": "蓝 3\nTrue",
+  "fields.py": "{'tag': '蓝', 'note': None}\ntag\nnote",
+  "-m support.schema": "{'order_id': 'A7', 'intent': 'shipment'}"
+}
