@@ -1,0 +1,2 @@
+["A7 发货了吗？", 2, ["query_order"], "未发货。", "需人工复核", [true, true, false, false]]
+["订单 A7 预计哪天到？", 2, ["query_eta"], "待更新", "待核对", [true, true, true, true]]
