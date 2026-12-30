@@ -54,6 +54,7 @@ def create(path,day=DAY,writer=identity,**options):
     @app.middleware("http")
     async def identify(request,call_next):
         key = uuid4().hex
+        request.state.rid = key
         token = current.set(key)
         try:
             response = await call_next(request)

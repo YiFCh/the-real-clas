@@ -27,6 +27,8 @@ def test_race(w):
     with TemporaryDirectory() as d, patch.dict(os.environ,DESK_SECRET=secrets.token_hex(32)):
         h=headers("lin")
         with TestClient(create(d+"/db")) as c, ThreadPoolExecutor(2) as pool:
+            r=c.post("/assist",headers=h,json={"q":"A7 发货了吗"})
+            assert r.json()["request_id"]==r.headers["X-Request-ID"]
             key=c.post("/drafts",headers=h,json={"code":"A7"}).json()["id"]
             def send(_):
                 return c.post("/drafts/"+key+"/confirm",headers=h,json={"yes":True}).json()["created"]

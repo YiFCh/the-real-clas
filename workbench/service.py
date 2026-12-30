@@ -1,7 +1,7 @@
 from threading import RLock
 from uuid import uuid4
 import time
-from fastapi import Depends, HTTPException
+from fastapi import Depends, HTTPException, Request
 from pydantic import BaseModel, Field, ConfigDict
 from typing_extensions import TypedDict
 from langgraph.graph import StateGraph, START, END
@@ -74,10 +74,10 @@ def service(path,day=DAY,workflow=None,writer=identity):
     flow = workflow or graph(day)
 
     @app.post("/assist")
-    def assist(body:Question,who=Depends(identity)):
+    def assist(request:Request,body:Question,who=Depends(identity)):
         actor = (who["user"],who["shop"])
         out = flow.invoke({"actor":actor,"question":body})
-        return {"request_id":uuid4().hex,"intent":out["kind"],
+        return {"request_id":getattr(request.state,"rid",None) or uuid4().hex,"intent":out["kind"],
                 "status":out.get("status"),"source":out.get("source")}
     return app
 
