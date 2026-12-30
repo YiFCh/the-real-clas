@@ -1,0 +1,18 @@
++ python -V
+Python 3.12.14
++ python -m reviews.independent S01
+  已拦截 伪并发实为顺序等待 ← test_overlap
+  已拦截 把数字当作授权 ← test_access
+  已拦截 错配不同来源的回执 ← test_overlap
+  已拦截 吞掉业务异常 ← test_failure
+S01 参考行为 4 组，演进 3 步，负对照 4 个
++ python -m reviews.independent S01 solutions/lesson-S01/independent.py
+S01 作答行为检查 4 组通过，独写与现场变更另验。
++ /workspace/scratch/venv314/bin/python -V
+Python 3.14.10
++ /workspace/scratch/venv314/bin/python -m reviews.independent S01
+  已拦截 伪并发实为顺序等待 ← test_overlap
+  已拦截 把数字当作授权 ← test_access
+  已拦截 错配不同来源的回执 ← test_overlap
+  已拦截 吞掉业务异常 ← test_failure
+S01 参考行为 4 组，演进 3 步，负对照 4 个
