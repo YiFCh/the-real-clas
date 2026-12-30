@@ -1,0 +1,7 @@
+{
+  "bytes_demo.py": "<class 'bytes'>\n3",
+  "close.py": "3\n未及时返回\n已关闭",
+  "local.py": "200\n{\"ok\":true}",
+  "-m support.wire": "{}\nHTTP 401\nHTTP 429",
+  "local_server.py": "仅供本机演示"
+}
