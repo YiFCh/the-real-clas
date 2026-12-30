@@ -1,0 +1,65 @@
++ python -V
+Python 3.12.14
++ python -m reviews.stages 1
+阶段 1 教师参考 05 06
+05 → 06 报告 0 {'total': 6, 'errors': [[2, '缺键'], [3, '格式']]}
+05 → 06 报告 1 {'total': 12, 'errors': [[2, '缺键'], [3, '格式']]}
+05 → 06 报告 2 {'total': 7, 'errors': [[1, '结构']]}
+05 → 06 报告 3 {'total': 0, 'errors': []}
+整批损坏，统计调用 0，未创建报告
++ python -m reviews.stages 1 .runtime/stage1
+阶段 1 作答 05 06
+05 → 06 报告 0 {'total': 6, 'errors': [[2, '缺键'], [3, '格式']]}
+05 → 06 报告 1 {'total': 12, 'errors': [[2, '缺键'], [3, '格式']]}
+05 → 06 报告 2 {'total': 7, 'errors': [[1, '结构']]}
+05 → 06 报告 3 {'total': 0, 'errors': []}
+整批损坏，统计调用 0，未创建报告
++ /workspace/scratch/venv314/bin/python -m reviews.stages 1
+阶段 1 教师参考 05 06
+05 → 06 报告 0 {'total': 6, 'errors': [[2, '缺键'], [3, '格式']]}
+05 → 06 报告 1 {'total': 12, 'errors': [[2, '缺键'], [3, '格式']]}
+05 → 06 报告 2 {'total': 7, 'errors': [[1, '结构']]}
+05 → 06 报告 3 {'total': 0, 'errors': []}
+整批损坏，统计调用 0，未创建报告
++ python courses/01-python-foundations/check_examples.py
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.947s
+
+OK
+lesson-01 4 labs, 5 script checks
+lesson-02 10 labs, 5 script checks
+lesson-03 5 labs, 5 script checks
+lesson-04 6 labs, 5 script checks
++ python courses/01-python-foundations/test_transfer.py -v
+test_01_value_and_time (__main__.Transfer.test_01_value_and_time) ... ok
+test_02_conditions (__main__.Transfer.test_02_conditions) ... ok
+test_03_skipped_and_empty (__main__.Transfer.test_03_skipped_and_empty) ... ok
+test_04_independent_calls (__main__.Transfer.test_04_independent_calls) ... ok
+test_04_three_indentations (__main__.Transfer.test_04_three_indentations) ... ok
+test_04_wrong_indent (__main__.Transfer.test_04_wrong_indent) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.006s
+
+OK
++ python -m reviews.stages 1 .runtime/stage1 (05 replaced by zero)
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/workspace/the-real-clas/reviews/stages.py", line 78, in <module>
+    main()
+  File "/workspace/the-real-clas/reviews/stages.py", line 74, in main
+    verify(candidates)
+  File "/workspace/the-real-clas/reviews/stages.py", line 34, in first
+    assert files.convert(src, report, real) == expected
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+阶段 1 作答 05 06
+exit=1 (expected rejection)
+阶段 1 作答 05 06
+05 → 06 报告 0 {'total': 6, 'errors': [[2, '缺键'], [3, '格式']]}
+05 → 06 报告 1 {'total': 12, 'errors': [[2, '缺键'], [3, '格式']]}
+05 → 06 报告 2 {'total': 7, 'errors': [[1, '结构']]}
+05 → 06 报告 3 {'total': 0, 'errors': []}
+整批损坏，统计调用 0，未创建报告

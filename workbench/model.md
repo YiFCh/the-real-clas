@@ -30,3 +30,12 @@ python -c "from workbench.measure import benchmark,GUIDED; benchmark(GUIDED,True
 1. `python -m workbench.tool_graph --local` 用 LangGraph 跑真实建议 → 受限读取 → 让模型看回执。先对照[逐题四个判据](../reviews/evidence/tool-graph.jsonl)。再去 [S03](../courses/03-agent-development/lesson-S03/README.md) 用故意选错工具的替身做反证。
 2. `python -m workbench.live_graph` 与 `python -m workbench.live_graph --guided` 分别跑五句合成问题。每句正常调用一次，超时最多再试一次。模型只提议意图，图验证后走固定读取，不把模型生成的状态写入响应。比较[无示例](../reviews/evidence/live-graph.jsonl)和[加示例](../reviews/evidence/live-guided.jsonl)。
 3. `python -m workbench.contest --local` 对比同一套固定复合任务下的三种架构。详见[第六阶段](../reviews/stage-06.md)。严禁把这组受限计划成绩与上一组意图准确率相加。
+
+## V2 环境复核首版
+
+[本次原始日志](../reviews/evidence/v2/local-baseline.txt) 保留模型启动失败和随后合成数据推理。Linux x86_64、Python 3.12.14、llama.cpp build 13810，使用上方生成 GGUF 与[第四阶段嵌入 GGUF](../reviews/stage-04.md)，SHA256 见日志。官方镜像内二进制与本机 libc 版本不同，在隔离目录使用同一镜像的加载器与库，显式指定对应的 CPU 后端后，两个回环端口 /health 均返回 ok。本机 2 线程，单 slot，生成上下文 4096、嵌入 2048。仅处理合成文本，未调用付费 API。
+
+- 真实两轮工具图选择和编号均正确 2/2，逐字与全链路 1/2，多出句号。相同题目重复运行不扩大分母。
+- 实际嵌入后首位命中 4/4，固定证据与全程引用各 4/4。无答案 1 题错误排到 N2，最后拒答。候选少，程序过滤也参与。
+- 加示例的旧分类图整体正确 3/5。单问寄回邮费误判综合、综合意图漏了退货。旧图先计算规则结果，模型只能同意或使之澄清。
+- 约束 JSON 的旧六题意图 6/6，单号 3/6，回电 5/6，三字段同对 2/6。保留三个字符串 "null" 和一次漏回电。此组为重跑的首版开发数据，未用 V2 留出题。

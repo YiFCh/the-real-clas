@@ -56,7 +56,7 @@ def load(path, source=None, *, script=False):
         wrapper.run = run
         yield wrapper
         return
-    module = ModuleType("_independent_answer")
+    module = ModuleType(f"_independent_answer_{id(path)}")
     module.__file__ = str(path)
     sys.modules[module.__name__] = module
     try:

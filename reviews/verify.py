@@ -73,6 +73,7 @@ def main():
         (MODEL, ["stage_check.py"]),
         (ROOT, ["-m", "reviews.workshop"]),
         (ROOT, ["-m", "reviews.independent"]),
+        (ROOT, ["-m", "reviews.stages"]),
         (AGENT, ["-m", "unittest", "discover", "-s", "tests", "-b"]),
         (AGENT, ["practice/check.py", "../../../solutions/lesson-15/reference.py"]),
     ):

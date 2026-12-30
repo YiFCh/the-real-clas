@@ -41,3 +41,4 @@
 - 上一已核 c2a700048e1d46a522c284d4ff4f647bcfc7e871。本次 [05 检查与修订](../reviews/lesson-05.md)、[单课](../reviews/evidence/v2/05.txt)、[全量](../reviews/evidence/v2/ci-05.txt) 已复跑并一起提交。下步 06 接入真实文件与 05 汇总函数。
 - 上一已核 4dcb49845cc4a64a8a9d9c78bc8243e83f34c53e。本次 [06 检查与修订](../reviews/lesson-06.md)、[单课](../reviews/evidence/v2/06.txt)、[全量](../reviews/evidence/v2/ci-06.txt) 已复跑并一起提交。下步 阶段一联调 05 与 06 的实际作答，复跑双版本与失败测试。
 - 上一已核 cdef580f9c7cb97e89d46e8b637a50f63440ca2e。先独立冻结[坐席 24 题和企业文档 20 题](../assessments/v2/README.md)，JSON 解析、题号和问句各自去重、sha256sum --check assessments/v2/SHA256SUMS 通过。作者可见，未运行，禁止作训练样例。阶段一两份程序的联调与双版本 CI 正在收证，未提交。模型端点已在回环地址 18283、18284 启动，正在复跑 workbench 首版实测。
+- 上一已核 d4b2c9e45dbfab6e5fadac0bcc9415f9804b9356，留出题尚未运行。[阶段一复核](../reviews/stage-01.md) 双版本 CI 退出 0，05→06 真实文件交接、恒零拒绝与恢复通过。[首版推理复跑](../workbench/model.md) 确认分类 3/5、三字段同对 2/6，明确回电漏提、字符串 null 等问题复现。GitHub Actions 已核 G01 提交 success。随本次提交联调入口与证据。下一课 07，逐步把配置、传输、模型协议与后续两个项目接通。
