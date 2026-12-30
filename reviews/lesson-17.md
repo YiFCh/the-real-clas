@@ -1,6 +1,6 @@
 # 17｜把人工确认绑定到具体动作
 
-[讲义](../courses/03-agent-development/lesson-17/README.md) · [实验](../courses/03-agent-development/lesson-17/experiment.py) · [断言](../courses/03-agent-development/lesson-17/check.py) · [项目模块](../workbench/approval.py)
+[讲义](../courses/03-agent-development/lesson-17/README.md) · [实验](../courses/03-agent-development/lesson-17/experiment.py) · [断言](../courses/03-agent-development/lesson-17/regression.py) · [项目模块](../workbench/approval.py)
 
 作者按[七项权重](README.md)自查，以下运行结果只适用于课程样例。
 
@@ -10,7 +10,7 @@
 4. 面试官视角 · 就业与面试　为什么恢复后还查身份？等待期间可能撤权。前端按钮不能充当服务端证据。
 
 - 代码与运行　`python -m reviews.workshop 17` 核对实验输出和 2 组断言。测试覆盖 `scope`、`expiry`。
-- 独立实践　[分离参考](../solutions/lesson-17/work.py)验证如下任务。写 valid(saved, submitted, now)，只检查完全相等和未到 expires。
+- 独立实践　[分离参考](../solutions/lesson-17/legacy.py)验证如下任务。写 valid(saved, submitted, now)，只检查完全相等和未到 expires。
 - 文档完整性　入口含运行路径与可证伪的故障实验。仅修改 submitted 的单号。若两边指向同一个可变字典就无法发现修改。保持服务端快照独立。
 
 复核分数 待逐项复评
@@ -18,3 +18,14 @@
 试学复测 待无提示改题与反馈
 
 关键技术验收 离线样例已验，真实服务、系统和未测边界以阶段记录为准。
+
+## V2 作者复核｜从被批准的快照重新核对当前权限
+
+**首版缺口**　旧 test_scope 没调用学员，学员只比相等和过期，无法验证当前主体、嵌套对象、动作篡改、整数真值和恢复时撤权。
+
+1. 学生视角（可理解性 25）　[分步运行](../courses/03-agent-development/lesson-17/steps.py)的第一处观察是“把原件复制一份为何仍会被改”。copy 只复制外层。a 和原件仍引用同一个 target。deepcopy 会递归复制这份只包含普通数据的结构，适合在展示前保留快照。数据库并发一致性仍靠事务。
+2. 工程视角（技术正确性 20、代码与运行 15）　[检查](../courses/03-agent-development/lesson-17/check.py)直接执行作答。[负对照](../solutions/lesson-17/mutations.py)覆盖浅复制、整数冒充批准、过期多一秒、嵌套类型放宽、版本只检查非空、身份不再匹配。用 `python -m reviews.workshop 17` 复测，[原始输出](evidence/v2/17.txt)区分参考与显式传入文件。后者仍使用教师制作的样本。
+3. 讲师视角（知识衔接 15、独立实践 10）　16 的循环只读。写工单会改变业务数据，需要一次明确、可撤回、会过期的确认。S04 学习恢复流程，26 再验证持久化防重。 [空白题](../courses/03-agent-development/lesson-17/practice.md)再换条件。临时新增“申请补开发票”，只对有财务授权的账号开放。给出一个前端按钮还在、后端已经撤权的失败用例，核对无写入。
+4. 面试官视角（就业与面试 10、文档完整性 5）　[复盘](../solutions/lesson-17/README.md#v2)追问。检查完恰好发生撤权怎么办？将授权、版本条件和真正写入放进同一个事务。读取与写入分开的函数只适合教学或预检，不能单独保证一致。
+
+以上数字为原权重。未据自动运行评分。无提示独写、试学复测、目标系统与正式逐项复核待核。

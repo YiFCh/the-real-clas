@@ -1,0 +1,352 @@
++ python ci/check.py
+Python 3.12.14
+No broken requirements found.
+相对链接 1861
+逐课审查入口 60
+.
+----------------------------------------------------------------------
+Ran 1 test in 1.106s
+
+OK
+lesson-01 4 labs, 5 script checks
+lesson-02 10 labs, 5 script checks
+lesson-03 5 labs, 5 script checks
+lesson-04 6 labs, 5 script checks
+......
+----------------------------------------------------------------------
+Ran 6 tests in 0.005s
+
+OK
+lesson-05 5 程序输出通过
+test_boolean (test_unit.Totals.test_boolean) ... ok
+test_empty (test_unit.Totals.test_empty) ... ok
+test_keep_going (test_unit.Totals.test_keep_going) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.000s
+
+OK
+lesson-06 4 程序输出通过
+test_bad_shape (test_unit.FileBatch.test_bad_shape) ... ok
+test_file (test_unit.FileBatch.test_file) ... ok
+test_skip (test_unit.FileBatch.test_skip) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.002s
+
+OK
+lesson-07 3 程序输出通过
+test_missing (test_unit.Config.test_missing) ... ok
+test_model (test_unit.Config.test_model) ... ok
+test_no_secret (test_unit.Config.test_no_secret) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.000s
+
+OK
+lesson-08 5 程序输出通过
+test_bad_status_first (test_unit.Transport.test_bad_status_first) ... ok
+test_loopback (test_unit.Transport.test_loopback) ... ok
+test_route (test_unit.Transport.test_route) ... ok
+test_timeout_cleanup (test_unit.Transport.test_timeout_cleanup) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.018s
+
+OK
+lesson-09 5 程序输出通过
+test_bad_data (test_unit.API.test_bad_data) ... ok
+test_https_mock (test_unit.API.test_https_mock) ... ok
+test_no_key (test_unit.API.test_no_key) ... ok
+test_response (test_unit.API.test_response) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.003s
+
+OK
+lesson-10 5 程序输出通过
+test_blank (test_unit.Context.test_blank) ... ok
+test_different_rows (test_unit.Context.test_different_rows) ... ok
+test_no_leak (test_unit.Context.test_no_leak) ... ok
+test_order (test_unit.Context.test_order) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.001s
+
+OK
+lesson-11 5 程序输出通过
+test_boolean (test_unit.Fields.test_boolean) ... ok
+test_invalid (test_unit.Fields.test_invalid) ... ok
+test_required (test_unit.Fields.test_required) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.001s
+
+OK
+lesson-12 6 程序输出通过
+test_blank_identifier (test_unit.Flow.test_blank_identifier) ... ok
+test_fake_online (test_unit.Flow.test_fake_online) ... ok
+test_invalid_budget_never_sends (test_unit.Flow.test_invalid_budget_never_sends) ... ok
+test_limits (test_unit.Flow.test_limits) ... ok
+test_practice (test_unit.Flow.test_practice) ... ok
+test_routes (test_unit.Flow.test_routes) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.006s
+
+OK
+lesson-S01 4 程序输出通过
+test_equivalent (test_unit.Waits.test_equivalent) ... ok
+test_error (test_unit.Waits.test_error) ... ok
+test_overlap_and_order (test_unit.Waits.test_overlap_and_order) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.071s
+
+OK
+lesson-S02 5 程序输出通过
+test_cancel (test_unit.Limits.test_cancel) ... ok
+test_cancel_in_queue (test_unit.Limits.test_cancel_in_queue) ... ok
+test_error (test_unit.Limits.test_error) ... ok
+test_peak (test_unit.Limits.test_peak) ... ok
+test_timeout_then_next (test_unit.Limits.test_timeout_then_next) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.075s
+
+OK
+lesson-X01 4 程序输出通过
+test_branch (test_unit.Session.test_branch) ... ok
+test_empty (test_unit.Session.test_empty) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.000s
+
+OK
+lesson-X02 5 程序输出通过
+test_end (test_unit.Sampling.test_end) ... ok
+test_temperature (test_unit.Sampling.test_temperature) ... ok
+test_threshold (test_unit.Sampling.test_threshold) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.000s
+
+OK
+test_callback (__main__.Stage.test_callback) ... ok
+test_failures (__main__.Stage.test_failures) ... ok
+test_project_replay (__main__.Stage.test_project_replay) ... ok
+test_prompt (__main__.Stage.test_prompt) ... ok
+test_refuse (__main__.Stage.test_refuse) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.001s
+
+OK
+13 首版示例回归 2
+  已拦截 订单归属未检查 ← test_hidden
+  已拦截 公开内部失败原因 ← test_hidden
+  已拦截 违规提前读库 ← test_early
+  已拦截 所有字段都读成状态 ← test_scope
+13 参考行为 3 组，演进 3 步，负对照 4 个
+14 首版示例回归 2
+  已拦截 忽略复用编号 ← test_pair
+  已拦截 同名键后者覆盖 ← test_args
+  已拦截 允许附带身份 ← test_args
+  已拦截 默认取多项的首个 ← test_envelope
+  已拦截 送达也查发货 ← test_pair
+14 参考行为 3 组，演进 4 步，负对照 5 个
+16 首版示例回归 2
+  已拦截 布尔也当额度 ← test_stop
+  已拦截 坏建议不扣费 ← test_stop
+  已拦截 只比编号 ← test_repeat
+  已拦截 只比业务动作 ← test_repeat
+  已拦截 总是空历史 ← test_order
+  已拦截 丢弃失败回执 ← test_failed_receipt
+16 参考行为 4 组，演进 4 步，负对照 6 个
+17 首版示例回归 2
+  已拦截 浅复制 ← test_copy
+  已拦截 整数冒充批准 ← test_deny
+  已拦截 过期多一秒 ← test_deny
+  已拦截 嵌套类型放宽 ← test_deny
+  已拦截 版本只检查非空 ← test_refresh
+  已拦截 身份不再匹配 ← test_deny
+17 参考行为 3 组，演进 4 步，负对照 6 个
+18 实验通过，行为检查 2 参考
+G01 首版示例回归 3
+  已拦截 把布尔值当作一次额度 ← test_budget
+  已拦截 同一次执行扣两次 ← test_nodes
+  已拦截 伪造回执编号 ← test_graph
+  已拦截 忽略被篡改的订单 ← test_tamper
+  已拦截 故障未扣额度 ← test_failure
+  已拦截 按样例写死状态 ← test_reuse
+G01 参考行为 6 组，演进 5 步，负对照 6 个
+G02 实验通过，行为检查 2 参考
+S03 实验通过，行为检查 3 参考
+S04 实验通过，行为检查 2 参考
+19 实验通过，行为检查 2 参考
+20 实验通过，行为检查 2 参考
+21 实验通过，行为检查 2 参考
+22 实验通过，行为检查 2 参考
+23 实验通过，行为检查 2 参考
+24 实验通过，行为检查 2 参考
+S05 实验通过，行为检查 2 参考
+S06 实验通过，行为检查 2 参考
+X03 实验通过，行为检查 2 参考
+25 实验通过，行为检查 2 参考
+26 实验通过，行为检查 2 参考
+27 实验通过，行为检查 2 参考
+28 实验通过，行为检查 2 参考
+29 实验通过，行为检查 2 参考
+30 实验通过，行为检查 2 参考
+S07 实验通过，行为检查 2 参考
+S08 实验通过，行为检查 2 参考
+S09 实验通过，行为检查 2 参考
+S10 实验通过，行为检查 2 参考
+X04 实验通过，行为检查 2 参考
+A01 实验通过，行为检查 2 参考
+A02 实验通过，行为检查 2 参考
+A03 实验通过，行为检查 2 参考
+A04 实验通过，行为检查 2 参考
+A05 实验通过，行为检查 2 参考
+A06 实验通过，行为检查 2 参考
+31 实验通过，行为检查 2 参考
+HTTP Request: POST http://testserver/assist "HTTP/1.1 200 OK"
+HTTP Request: POST http://testserver/assist "HTTP/1.1 422 Unprocessable Content"
+HTTP Request: POST http://testserver/assist "HTTP/1.1 200 OK"
+HTTP Request: POST http://testserver/assist "HTTP/1.1 422 Unprocessable Content"
+HTTP Request: POST http://testserver/assist "HTTP/1.1 200 OK"
+HTTP Request: POST http://testserver/assist "HTTP/1.1 422 Unprocessable Content"
+HTTP Request: GET http://testserver/orders/A7 "HTTP/1.1 401 Unauthorized"
+HTTP Request: GET http://testserver/orders/A7 "HTTP/1.1 200 OK"
+HTTP Request: GET http://testserver/orders/A7 "HTTP/1.1 404 Not Found"
+HTTP Request: GET http://testserver/policy?q=%E7%AD%BE%E6%94%B6%E5%90%8E%E5%87%A0%E5%A4%A9%E9%80%80%E8%B4%A7 "HTTP/1.1 200 OK"
+HTTP Request: POST http://testserver/drafts "HTTP/1.1 201 Created"
+HTTP Request: POST http://testserver/drafts/74e00d4d49234f65b7546e31c0d55774/confirm "HTTP/1.1 404 Not Found"
+HTTP Request: POST http://testserver/drafts/74e00d4d49234f65b7546e31c0d55774/confirm "HTTP/1.1 409 Conflict"
+HTTP Request: POST http://testserver/drafts/74e00d4d49234f65b7546e31c0d55774/confirm "HTTP/1.1 200 OK"
+HTTP Request: POST http://testserver/drafts/74e00d4d49234f65b7546e31c0d55774/confirm "HTTP/1.1 200 OK"
+32 实验通过，行为检查 2 参考
+HTTP Request: POST http://testserver/assist "HTTP/1.1 200 OK"
+HTTP Request: POST http://testserver/drafts "HTTP/1.1 201 Created"
+HTTP Request: POST http://testserver/drafts/587382a9c18f467eb7f8cff831c93e09/confirm "HTTP/1.1 200 OK"
+HTTP Request: POST http://testserver/drafts/587382a9c18f467eb7f8cff831c93e09/confirm "HTTP/1.1 200 OK"
+33 实验通过，行为检查 3 参考
+HTTP Request: GET http://testserver/health "HTTP/1.1 200 OK"
+HTTP Request: GET http://testserver/orders/A7 "HTTP/1.1 401 Unauthorized"
+34 实验通过，行为检查 2 参考
+35 实验通过，行为检查 2 参考
+HTTP Request: POST http://testserver/drafts "HTTP/1.1 201 Created"
+HTTP Request: GET http://testserver/orders/A7 "HTTP/1.1 200 OK"
+HTTP Request: POST http://testserver/drafts "HTTP/1.1 403 Forbidden"
+HTTP Request: POST http://testserver/drafts/03c0e1b5579348ac9607b927289384c5/confirm "HTTP/1.1 403 Forbidden"
+36 实验通过，行为检查 2 参考
+HTTP Request: POST http://testserver/assist "HTTP/1.1 200 OK"
+HTTP Request: POST http://testserver/assist "HTTP/1.1 200 OK"
+HTTP Request: POST http://testserver/assist "HTTP/1.1 200 OK"
+HTTP Request: POST http://testserver/assist "HTTP/1.1 200 OK"
+HTTP Request: POST http://testserver/assist "HTTP/1.1 200 OK"
+HTTP Request: POST http://testserver/assist "HTTP/1.1 200 OK"
+HTTP Request: POST http://testserver/assist "HTTP/1.1 200 OK"
+HTTP Request: POST http://testserver/assist "HTTP/1.1 200 OK"
+S11 实验通过，行为检查 2 参考
+S12 实验通过，行为检查 2 参考
+  已拦截 写死开班值 ← test_handover
+  已拦截 只打印补发结果不更新余额 ← test_empty
+01 参考行为 2 组，演进 2 步，负对照 2 个
+  已拦截 裸字符串放过陌生角色 ← test_denied
+  已拦截 漏查暂停 ← test_eligible
+  已拦截 零余额也放行 ← test_eligible
+02 参考行为 2 组，演进 2 步，负对照 3 个
+  已拦截 每轮清空名单 ← test_mixed
+  已拦截 混入零件批次 ← test_empty
+  已拦截 只数行数 ← test_mixed
+03 参考行为 2 组，演进 2 步，负对照 3 个
+  已拦截 第一轮提前返回 ← test_return
+  已拦截 重复传入早班 ← test_handoff
+  已拦截 遗漏整理时间 ← test_handoff
+04 参考行为 2 组，演进 3 步，负对照 3 个
+  已拦截 漏查全角 ← test_strict
+  已拦截 误拒上限 ← test_strict
+  已拦截 静默跳过未知状态 ← test_recover
+  已拦截 错误行从零起算 ← test_recover
+05 参考行为 3 组，演进 3 步，负对照 4 个
+  已拦截 悄悄覆盖旧文件 ← test_preserve
+  已拦截 把所有批次换成空列表 ← test_transfer
+  已拦截 忽略顶层结构 ← test_failure
+06 参考行为 3 组，演进 3 步，负对照 3 个
+  已拦截 离线提前取凭据 ← test_offline
+  已拦截 错误放行零秒 ← test_reject
+  已拦截 写死等待时限 ← test_construct
+07 参考行为 3 组，演进 3 步，负对照 3 个
+  已拦截 漏读探针字节 ← test_limit
+  已拦截 超时忘记关闭 ← test_cleanup
+  已拦截 先读取鉴权错误页 ← test_status
+08 参考行为 4 组，演进 3 步，负对照 3 个
+  已拦截 丢失实际模型版本 ← test_request
+  已拦截 缺用量补零 ← test_request
+  已拦截 把布尔值计入成本 ← test_broken
+  已拦截 接受截断 ← test_broken
+09 参考行为 3 组，演进 3 步，负对照 4 个
+  已拦截 只比工单 ← test_scope
+  已拦截 接受历史伪造的角色 ← test_scope
+  已拦截 跳过超长消息接入过期上下文 ← test_suffix
+  已拦截 恰好装下却丢弃 ← test_suffix
+10 参考行为 3 组，演进 3 步，负对照 4 个
+  已拦截 允许数字充当布尔 ← test_types
+  已拦截 重复字段取最后一个 ← test_protocol
+  已拦截 宽松接受伪空值 ← test_types
+  已拦截 静默忽略越权字段 ← test_types
+11 参考行为 3 组，演进 4 步，负对照 4 个
+  已拦截 让 True 触发请求 ← test_limits
+  已拦截 多试一次 ← test_transient
+  已拦截 擅自重试限流 ← test_stop
+  已拦截 越权返回草稿 ← test_scope
+12 参考行为 4 组，演进 3 步，负对照 4 个
+  已拦截 伪并发实为顺序等待 ← test_overlap
+  已拦截 把数字当作授权 ← test_access
+  已拦截 错配不同来源的回执 ← test_overlap
+  已拦截 吞掉业务异常 ← test_failure
+S01 参考行为 4 组，演进 3 步，负对照 4 个
+  已拦截 每路自建名额 ← test_peak
+  已拦截 布尔容量误通过 ← test_config
+  已拦截 吞掉非超时异常 ← test_release
+S02 参考行为 4 组，演进 3 步，负对照 3 个
+  已拦截 只复制最外层 ← test_alias
+  已拦截 转交内部备注 ← test_minimum
+  已拦截 跨会话携带正文 ← test_minimum
+X01 参考行为 2 组，演进 3 步，负对照 3 个
+  已拦截 恰好到阈值却多保留一项 ← test_threshold
+  已拦截 抽样边界落入前一项 ← test_threshold
+  已拦截 截断后仍除以原总数 ← test_shape
+X02 参考行为 3 组，演进 3 步，负对照 3 个
+  已拦截 按订单号配对 ← test_once
+  已拦截 暴露内部数据 ← test_once
+  已拦截 只做前缀授权 ← test_scope
+  已拦截 错误开放字段 ← test_scope
+  已拦截 吞掉程序异常 ← test_fault
+15 参考行为 3 组，演进 3 步，负对照 5 个
+阶段 2 教师参考 07 08 09 10 11 12 S01 S02
+回环 POST，固定模型，程序状态 待确认 [{'attempt': 1, 'code': 200}]
+回环 POST，固定模型，程序状态 字段非法 [{'attempt': 1, 'code': 200}]
+回环 POST，固定模型，程序状态 范围不符 [{'attempt': 1, 'code': 200}]
+回环 POST，固定模型，程序状态 待澄清 [{'attempt': 1, 'code': 200}]
+回环 POST，固定模型，程序状态 重复键 [{'attempt': 1, 'code': 200}]
+布尔预算被拒绝，额外发送 0
+限 2 个并行订单，每笔 2 个独立读取，保留一路失败 [{'stock': 'Z19', 'parcel': 'ok'}, {'stock': 'X8', 'parcel': None}, {'stock': 'Z19', 'parcel': 'ok'}]
+阶段 1 教师参考 05 06
+05 → 06 报告 0 {'total': 6, 'errors': [[2, '缺键'], [3, '格式']]}
+05 → 06 报告 1 {'total': 12, 'errors': [[2, '缺键'], [3, '格式']]}
+05 → 06 报告 2 {'total': 7, 'errors': [[1, '结构']]}
+05 → 06 报告 3 {'total': 0, 'errors': []}
+整批损坏，统计调用 0，未创建报告
+..............................
+----------------------------------------------------------------------
+Ran 30 tests in 1.221s
+
+OK
+通过 13 / 13
+离线检查完成。试学与评分须按原始证据人工核验。
+...                                                                      [100%]
+3 passed in 0.65s
+允许构建教学候选镜像
+exit=0

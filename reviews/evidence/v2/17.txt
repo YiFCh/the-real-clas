@@ -1,0 +1,24 @@
++ python -V
+Python 3.12.14
++ python -m reviews.workshop 17
+17 首版示例回归 2
+  已拦截 浅复制 ← test_copy
+  已拦截 整数冒充批准 ← test_deny
+  已拦截 过期多一秒 ← test_deny
+  已拦截 嵌套类型放宽 ← test_deny
+  已拦截 版本只检查非空 ← test_refresh
+  已拦截 身份不再匹配 ← test_deny
+17 参考行为 3 组，演进 4 步，负对照 6 个
++ python -m reviews.workshop 17 solutions/lesson-17/work.py
+17 作答行为检查 3 组通过，独写与现场变更另验。
++ /workspace/scratch/venv314/bin/python -V
+Python 3.14.10
++ /workspace/scratch/venv314/bin/python -m reviews.workshop 17
+17 首版示例回归 2
+  已拦截 浅复制 ← test_copy
+  已拦截 整数冒充批准 ← test_deny
+  已拦截 过期多一秒 ← test_deny
+  已拦截 嵌套类型放宽 ← test_deny
+  已拦截 版本只检查非空 ← test_refresh
+  已拦截 身份不再匹配 ← test_deny
+17 参考行为 3 组，演进 4 步，负对照 6 个

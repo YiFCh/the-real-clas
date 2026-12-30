@@ -1,0 +1,6 @@
+{
+  "alias": "N5 K4",
+  "type": "True\nFalse",
+  "deadline": "59 True\n60 False\n61 False",
+  "refresh": "3 3 True\n3 4 False"
+}
