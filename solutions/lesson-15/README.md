@@ -39,3 +39,13 @@ python practice/check.py ../../../solutions/lesson-15/reference.py
 E 仍选错，猜中了事实也没有合适的工具证据。F 有正确状态证据，空文本需复核。把两条字典依次加入 cases，三个结果是 4 / 6、1 / 4、1 / 6。单独跑 E 得 0 / 1、0 / 0、0 / 1。中间没有可评样本。“未发货，保证明早签收”虽含正确状态，承诺没有依据。
 
 原四条只修 C，依次得到 3 / 4、2 / 3、2 / 4。原四条只修 B 的工具名，得到 4 / 4、1 / 4、1 / 4，旧回答仍不是允许的状态。还应重新生成并核验最终回答。
+
+## V2
+
+[题面](../../courses/03-agent-development/lesson-15/practice.md) · [参考程序](independent.py) · [行为检查](../../courses/03-agent-development/lesson-15/independent/check.py)
+
+item 已是解码器产物，范围仍独立来自已验证会话。先判断范围与字段，再决定是否调用。public 只运行在取得内部结果后。没有配对的编号应由 14 终止，不能自行创造编号。
+
+**面试追问**　为什么失败也需要 tool 消息？原助手消息已经提出请求。若要把这一轮交给下一次推理，就必须让每条请求有配对的观察。实际程序还可直接停止并转人工。
+
+`python -m reviews.independent 15` 单独核对教师材料。

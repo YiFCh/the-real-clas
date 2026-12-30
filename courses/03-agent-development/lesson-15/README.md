@@ -1,5 +1,7 @@
 # 第 15 课｜模型说要查订单，谁真正执行？
 
+**独写入口**　[把授权、执行和配对回执连起来](practice.md)。熟悉本课时先做需求，卡住再看下面的推导。下文原练习保留作分项训练。
+
 > **01–04 已会直接跳过。** 用 15 分钟试改一个工具名。 只做下面的小实验和一次改动即可。完整单元约 6 小时，可分三次完成。所有订单均为虚构数据。默认离线，零依赖、零费用。
 
 客服收到一句“A7 发货了吗？”屏幕已经显示 `query_order`。现在能告诉客户“未发货”吗？如果订单系统根本没被调用，这句话就没有查询依据。本节我们亲手找到执行查询的那一行，再让程序留下可以核对的证据。
@@ -65,3 +67,46 @@ python answers/try02.py
 独立审查反馈为旧版 91 分，继续补齐同名键漏洞。跑完 05a–e 后从仓库根运行 `python courses/03-agent-development/lesson-15/bridge.py`。先看 [bridge](bridge.py)。object_pairs_hook 接收尚未合成字典的键值对列表。for 后两个名字依次接住每对里的键和值，先显示 x 1、再显示 x 2。返回的空字典是本次解码结果。list(字典) 得到键列表。
 
 [项目版分发器](../../../workbench/dispatch.py)复用 14 的 read。unique 保留首个键，再遇到相同键立刻拒绝。先检查容器为字典，之后才比较唯一键。parse_call 只产出已验证的请求。16 检查授权范围和预算后才调用 execute，后者复用 13 对店铺和身份的检查，再生成工具回执。用两个 order_id 都为 A7 的文本也应拒绝。
+
+## V2 · 不用固定两行表也能证明执行顺序
+
+14 保证编号和参数结构可用，13 负责真实归属和输出字段。这里用可替换的函数把两端接起来。16 再限制重复执行与总次数。
+
+[打开分步程序](independent/steps.py)。每一步都从仓库根单独运行，先预测输出。
+
+### 1　把函数名传进去时查询发生了吗
+
+`python courses/03-agent-development/lesson-15/independent/steps.py dependency`
+
+use 的 fn 接住 get 函数本身。直到 fn(code) 才把 K5 传进去，返回的待打包经两次 return 到最外层。改成传 get('K5') 会抢先查询，之后拿到的是无法调用的文本。
+
+```text
+[]
+待打包 ['K5']
+```
+
+### 2　权限在查询前还是查询后判断
+
+`python courses/03-agent-development/lesson-15/independent/steps.py scope`
+
+chosen 来自服务端会话，code 来自解码器。先处理没有范围，再做完整相等判断。K 是 K5 的前缀，不拥有查看 K5 的权限。
+
+```text
+拒绝 0
+拒绝 0
+已调用 1
+```
+
+### 3　为什么不能把整个结果发送给模型
+
+`python courses/03-agent-development/lesson-15/independent/steps.py receipt`
+
+服务内部要按故障统计，顾客只需要下一步。回执新建且只放公开字段，m4 来自请求编号。请再试把 debug 放入新字典，观察哪一项泄露。
+
+```text
+故障 {'tool_call_id': 'm4', 'content': '稍后再试'}
+```
+
+本节命令先回到仓库根。如果正处在 lesson-15 目录，可运行 `cd ../../..`。项目的实际数据库读取见 [Store](../../../projects/desk/store.py)，学习这一课只需理解函数边界。
+
+[回到独立题](practice.md) · [完成后复盘](../../../solutions/lesson-15/README.md#v2)

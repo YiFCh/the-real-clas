@@ -15,7 +15,7 @@
 |---|---|---|
 |一 Python|01 02 03 04 X01 05 06|无|
 |二 模型|07 08 09 X02 10 11 12 S01 S02|无|
-|三 Agent|G01 13 14|15 16 17 18 S03 G02 S04|
+|三 Agent|G01 13 14 15|16 17 18 S03 G02 S04|
 |四 RAG|无|19 X03 20 21 22 23 24 S05 S06|
 |五 后端|无|25 26 X04 S07 27 28 29 30 S08 S09 S10|
 |六 进阶|无|A01 A02 A03 A04 A05 A06|
@@ -56,3 +56,4 @@
 - 上一已核 e1298c130bcc7e1c0c8708ef2af3ff8c2c00d957。本次 [13 检查与修订](../reviews/lesson-13.md)、[单课](../reviews/evidence/v2/13.txt)、[全量](../reviews/evidence/v2/ci-13.txt) 已复跑并一起提交。下步 14 核对模型工具协议、唯一编号和参数约束。
 - 上一已核 feb7dd3ec3c2f46fb66f2b62ceef75af847616a2。本次 [14 检查与修订](../reviews/lesson-14.md)、[单课](../reviews/evidence/v2/14.txt)、[全量](../reviews/evidence/v2/ci-14.txt) 已复跑并一起提交。下步 15 串接解码器、授权查询和配对回执。
 - 上一已核 76897640a033a08c4ec8958bb72e59117a63edba。新增[数据库授权和审批事务](../projects/desk/store.py)，模拟账号和南店同号数据见项目 README。两版 [19 项](../reviews/evidence/v2/agent-store.txt)通过，含并发确认与审计失败回滚。下步 15、16 让学员组合解码、调用与额度。项目待接真实模型和图。
+- 上一已核 5563e0d78a8ab8add3c85fbd14e5d47a2e8ea22c。本次 [15 检查与修订](../reviews/lesson-15.md)、[单课](../reviews/evidence/v2/15.txt)、[全量](../reviews/evidence/v2/ci-15.txt) 已复跑并一起提交。下步 16 从空文件实现有预算和重复保护的执行器。

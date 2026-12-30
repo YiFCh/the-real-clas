@@ -1,0 +1,5 @@
+{
+  "dependency": "[]\n待打包 ['K5']",
+  "scope": "拒绝 0\n拒绝 0\n已调用 1",
+  "receipt": "故障 {'tool_call_id': 'm4', 'content': '稍后再试'}"
+}

@@ -1,0 +1,20 @@
++ python -V
+Python 3.12.14
++ python -m reviews.independent 15
+  已拦截 按订单号配对 ← test_once
+  已拦截 暴露内部数据 ← test_once
+  已拦截 只做前缀授权 ← test_scope
+  已拦截 错误开放字段 ← test_scope
+  已拦截 吞掉程序异常 ← test_fault
+15 参考行为 3 组，演进 3 步，负对照 5 个
++ python -m reviews.independent 15 solutions/lesson-15/independent.py
+15 作答行为检查 3 组通过，独写与现场变更另验。
++ /workspace/scratch/venv314/bin/python -V
+Python 3.14.10
++ /workspace/scratch/venv314/bin/python -m reviews.independent 15
+  已拦截 按订单号配对 ← test_once
+  已拦截 暴露内部数据 ← test_once
+  已拦截 只做前缀授权 ← test_scope
+  已拦截 错误开放字段 ← test_scope
+  已拦截 吞掉程序异常 ← test_fault
+15 参考行为 3 组，演进 3 步，负对照 5 个
