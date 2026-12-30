@@ -1,6 +1,6 @@
 # 13｜从工单草稿到第一把只读工具
 
-[讲义](../courses/03-agent-development/lesson-13/README.md) · [实验](../courses/03-agent-development/lesson-13/experiment.py) · [断言](../courses/03-agent-development/lesson-13/check.py) · [项目模块](../workbench/orders.py)
+[讲义](../courses/03-agent-development/lesson-13/README.md) · [实验](../courses/03-agent-development/lesson-13/experiment.py) · [断言](../courses/03-agent-development/lesson-13/regression.py) · [项目模块](../workbench/orders.py)
 
 作者按[七项权重](README.md)自查，以下运行结果只适用于课程样例。
 
@@ -10,7 +10,7 @@
 4. 面试官视角 · 就业与面试　能否告诉用户订单存在但不属于你？这会暴露存在性。内部保留错误类型，面向客户统一回应。
 
 - 代码与运行　`python -m reviews.workshop 13` 核对实验输出和 2 组断言。测试覆盖 `isolation`、`hidden`。
-- 独立实践　[分离参考](../solutions/lesson-13/work.py)验证如下任务。写 visible(user, shop, code)，只返回可见的发货状态，其他统一返回不可查询。
+- 独立实践　[分离参考](../solutions/lesson-13/legacy.py)验证如下任务。写 visible(user, shop, code)，只返回可见的发货状态，其他统一返回不可查询。
 - 文档完整性　入口含运行路径与可证伪的故障实验。把字典改成只按订单号索引，再放入第二笔 A7。后面的店铺会覆盖前面的值。恢复联合键并验证两家结果。
 
 复核分数 待逐项复评
@@ -18,3 +18,14 @@
 试学复测 待无提示改题与反馈
 
 关键技术验收 离线样例已验，真实服务、系统和未测边界以阶段记录为准。
+
+## V2 作者复核｜实现按店铺和账号隔离的只读查询
+
+**首版缺口**　旧 visible 只需组合 lookup 与 public，test_hidden 的字段白名单由工作台验证，未让学员自行把关。
+
+1. 学生视角（可理解性 25）　[分步运行](../courses/03-agent-development/lesson-13/steps.py)的第一处观察是“同一单号两家店如何存”。get 只接收一个联合键。内层括号把 shop 和编号组成元组，交换顺序和换店都会改变查询目标。把店铺漏掉就可能拿到另一家的数据。
+2. 工程视角（技术正确性 20、代码与运行 15）　[检查](../courses/03-agent-development/lesson-13/check.py)直接执行作答。[负对照](../solutions/lesson-13/mutations.py)覆盖订单归属未检查、公开内部失败原因、违规提前读库、所有字段都读成状态。用 `python -m reviews.workshop 13` 复测，[原始输出](evidence/v2/13.txt)区分参考与显式传入文件。后者仍使用教师制作的样本。
+3. 讲师视角（知识衔接 15、独立实践 10）　12 已拒绝与可信范围不同的模型编号。现在即使编号正确，也要在真实读取点核对归属。14 再把可选动作表述给模型。 [空白题](../courses/03-agent-development/lesson-13/practice.md)再换条件。增加只读字段 pickup。若字段缺失返回故障，不能因此回传整笔订单。写一条拒绝读取 owner 的测试。
+4. 面试官视角（就业与面试 10、文档完整性 5）　[复盘](../solutions/lesson-13/README.md#v2)追问。为什么保留内部原因？运维要区分接入故障和授权策略。但业务响应不应成为枚举订单的入口，日志也要控制可见范围。
+
+以上数字为原权重。未据自动运行评分。无提示独写、试学复测、目标系统与正式逐项复核待核。

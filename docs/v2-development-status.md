@@ -15,7 +15,7 @@
 |---|---|---|
 |一 Python|01 02 03 04 X01 05 06|无|
 |二 模型|07 08 09 X02 10 11 12 S01 S02|无|
-|三 Agent|G01|13 14 15 16 17 18 S03 G02 S04|
+|三 Agent|G01 13|14 15 16 17 18 S03 G02 S04|
 |四 RAG|无|19 X03 20 21 22 23 24 S05 S06|
 |五 后端|无|25 26 X04 S07 27 28 29 30 S08 S09 S10|
 |六 进阶|无|A01 A02 A03 A04 A05 A06|
@@ -53,3 +53,4 @@
 - 上一已核 e36aabb49fbc804fb8ea051ab43e7f7c066880a6。本次 [S02 检查与修订](../reviews/lesson-S02.md)、[单课](../reviews/evidence/v2/S02.txt)、[全量](../reviews/evidence/v2/ci-S02.txt) 已复跑并一起提交。下步 阶段二串接受限 HTTP 本地回放和学生协议，复跑双版本 CI。
 - 上一已核 f9860479eba8a80695dd143904f01d80e3bd9ac8。中断后保留工作区，核实[阶段二联调](../reviews/stage-02.md)及双版本 CI 退出 0。8 份代码串接，真实回环 HTTP 配固定模型，S02 每路独建信号量被 test_peak 拒绝。17/60 已作本轮研发复测。当前待提交 projects/desk/model.py 已生成开发样本，发现漏选第二项、编造单号、引文编号夹带原文。下步保存这组原始失败及严格接口，再接 Agent 工具与审批，继续 13–18。
 - 上一已核 c04555334445d456fa086160c0c6783f88fdf94b。[坐席模型提议接口](../projects/desk/README.md)与[开发样本原始失败](../reviews/evidence/v2/agent-dev-1.txt)随本次提交。python -m pytest -q projects/desk/tests/test_model.py 两版 [15 项通过](../reviews/evidence/v2/agent-protocol.txt)。下一步 13–18，从模型提议到只读工具和授权，项目落库并对订单号、重复工具与回执语义做强校验，禁用伪造事实。首轮留出题未跑。
+- 上一已核 e1298c130bcc7e1c0c8708ef2af3ff8c2c00d957。本次 [13 检查与修订](../reviews/lesson-13.md)、[单课](../reviews/evidence/v2/13.txt)、[全量](../reviews/evidence/v2/ci-13.txt) 已复跑并一起提交。下步 14 核对模型工具协议、唯一编号和参数约束。
