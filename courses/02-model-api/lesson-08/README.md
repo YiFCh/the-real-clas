@@ -1,5 +1,7 @@
 # 08｜一条消息怎样经过 HTTP
 
+**独写入口**　[向本机网关发送一条受限请求](practice.md)。熟悉本课时先做需求，卡住再看下面的推导。下文原练习保留作分项训练。
+
 业务说“调不通模型”。先分清请求没回来、服务拒绝、正文读不懂。用本机回环地址真的发一次 POST，模型仍由固定响应代替，费用为零。
 
 **进场短任务**　对照 200、401、429 和超时，写一个分流函数。说不清正文与状态码区别就从实验开始。先备见 [06 JSON](../lesson-06/README.md)和 [07 环境](../lesson-07/README.md)。
@@ -73,3 +75,49 @@ HTTP 429
 [参考与追问](../../../solutions/lesson-08/README.md) · [本课审查](../../../reviews/lesson-08.md)
 
 09 把 /demo 的空对象换为模型和消息列表。
+
+## V2 · 按失败先后顺序拆 HTTP
+
+06 的 JSON 输入来自文件，08 换成网络字节。保留类型检查。09 把消息和模型名称放进同一个请求对象。
+
+[打开分步程序](independent/steps.py)。每一步都从仓库根单独运行，先预测输出。
+
+### 1　为什么字符数不等于传输量
+
+`python courses/02-model-api/lesson-08/independent/steps.py byte`
+
+这里每个汉字编码后占三个字节，limit 约束的是连接实际交出的字节数。不能用解码后的文本长度代替。
+
+```text
+2 6
+退货
+```
+
+### 2　多读一个字节能区分什么
+
+`python courses/02-model-api/lesson-08/independent/steps.py probe`
+
+BytesIO 用内存字节模拟可读流。上限 3，若只读 3，三种输入看起来完全相同。多取一字节就能拒绝过大输入，无需读完巨大正文。
+
+```text
+3 False
+4 True
+4 True
+```
+
+### 3　提前返回时由谁关闭资源
+
+`python courses/02-model-api/lesson-08/independent/steps.py close`
+
+finally 是离开这段受保护代码时必经的清理。成功要等清理完成才把结果交给 print。异常也先清理，外层才决定是否处理。
+
+```text
+关闭
+读到
+关闭
+交上游
+```
+
+重新抛出通用错误可用 `raise ValueError("格式错误") from None`。from None 抑制默认回溯里附带的原始异常，避免错误页细节直接进入演示输出。
+
+[回到独立题](practice.md) · [完成后复盘](../../../solutions/lesson-08/README.md#v2)

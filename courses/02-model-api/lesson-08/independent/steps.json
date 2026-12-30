@@ -1,0 +1,5 @@
+{
+  "byte": "2 6\n退货",
+  "probe": "3 False\n4 True\n4 True",
+  "close": "关闭\n读到\n关闭\n交上游"
+}

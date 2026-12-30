@@ -1,0 +1,16 @@
++ python -V
+Python 3.12.14
++ python -m reviews.independent 08
+  已拦截 漏读探针字节 ← test_limit
+  已拦截 超时忘记关闭 ← test_cleanup
+  已拦截 先读取鉴权错误页 ← test_status
+08 参考行为 4 组，演进 3 步，负对照 3 个
++ python -m reviews.independent 08 solutions/lesson-08/independent.py
+08 作答行为检查 4 组通过，独写与现场变更另验。
++ /workspace/scratch/venv314/bin/python -V
+Python 3.14.10
++ /workspace/scratch/venv314/bin/python -m reviews.independent 08
+  已拦截 漏读探针字节 ← test_limit
+  已拦截 超时忘记关闭 ← test_cleanup
+  已拦截 先读取鉴权错误页 ← test_status
+08 参考行为 4 组，演进 3 步，负对照 3 个
