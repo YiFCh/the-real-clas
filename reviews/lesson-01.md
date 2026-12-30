@@ -26,3 +26,14 @@
 试学复测 待[无提示变式](trial.md)、卡点修订和实际复测
 
 关键技术验收 Linux 离线已验证，Windows 11 与 IDEA 实机待验证
+
+## V2 作者复核｜核对补发前后的处理券
+
+**首版缺口**　test_transfer.py 只运行示例，交班题手算正确也无法证明作答会跟着输入变化。
+
+1. 学生视角（可理解性 25）　[分步运行](../courses/01-python-foundations/lesson-01/independent/steps.py)的第一处观察是“记录时间与库存变化不同步”。空位从 9 变成 5，打印却只发生在减法之前。把 print 移到最后，检查屏幕上哪个数改变了。
+2. 工程视角（技术正确性 20、代码与运行 15）　[检查](../courses/01-python-foundations/lesson-01/independent/check.py)直接执行作答。[负对照](../solutions/lesson-01/mutations.py)覆盖写死开班值、只打印补发结果不更新余额。用 `python -m reviews.independent 01` 复测，[原始输出](evidence/v2/01.txt)区分参考与显式传入文件。后者仍使用教师制作的样本。
+3. 讲师视角（知识衔接 15、独立实践 10）　遇到工作台日志和余额不一致，先用整数核对时间点。这里只需读写名字，超额扣减交给 02 的条件判断。 [空白题](../courses/01-python-foundations/lesson-01/practice.md)再换条件。增加一笔转出，不能改变前面三行，最终 balance 也要随之改变。
+4. 面试官视角（就业与面试 10、文档完整性 5）　[复盘](../solutions/lesson-01/README.md#v2)追问。页面余额正确就能证明状态正确吗？再读一次 balance，和第三行交叉核对。页面显示一次计算的结果，后续程序读到的是变量保存的值。
+
+以上数字为原权重。未据自动运行评分。无提示独写、试学复测、目标系统与正式逐项复核待核。

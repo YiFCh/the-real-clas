@@ -1,0 +1,14 @@
++ python -V
+Python 3.12.14
++ python -m reviews.independent 01
+  已拦截 写死开班值 ← test_handover
+  已拦截 只打印补发结果不更新余额 ← test_empty
+01 参考行为 2 组，演进 2 步，负对照 2 个
++ python -m reviews.independent 01 solutions/lesson-01/independent.py
+01 作答行为检查 2 组通过，独写与现场变更另验。
++ /workspace/scratch/venv314/bin/python -V
+Python 3.14.10
++ /workspace/scratch/venv314/bin/python -m reviews.independent 01
+  已拦截 写死开班值 ← test_handover
+  已拦截 只打印补发结果不更新余额 ← test_empty
+01 参考行为 2 组，演进 2 步，负对照 2 个

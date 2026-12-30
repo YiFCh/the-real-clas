@@ -31,11 +31,31 @@ def guard(source, path):
 
 
 @contextmanager
-def load(path, source=None):
+def load(path, source=None, *, script=False):
     """按模块加载，以便 dataclass、类型注解和图节点能查到自己的定义。"""
     if source is None:
         source = path.read_text(encoding="utf-8-sig")
     guard(source, path)
+    if script:
+        # 01–03 还没教 def。替换作答中输入变量的首次赋值，保留之后的计算。
+        def run(**inputs):
+            tree = ast.parse(source, filename=str(path))
+            for node in tree.body:
+                if isinstance(node, ast.Assign) and len(node.targets) == 1:
+                    target = node.targets[0]
+                    if isinstance(target, ast.Name) and target.id in inputs:
+                        expression = ast.parse(repr(inputs.pop(target.id)), mode="eval").body
+                        node.value = ast.copy_location(expression, node.value)
+            if inputs:
+                raise AssertionError(f"请在脚本顶层为这些输入分别赋初值 {list(inputs)}")
+            scope = {"__name__": "__main__", "__file__": str(path)}
+            with redirect_stdout(StringIO()) as out:
+                exec(compile(tree, str(path), "exec"), scope)
+            return scope, out.getvalue().splitlines()
+        wrapper = ModuleType("script_answer")
+        wrapper.run = run
+        yield wrapper
+        return
     module = ModuleType("_independent_answer")
     module.__file__ = str(path)
     sys.modules[module.__name__] = module
@@ -72,7 +92,7 @@ def tests_for(path):
     return tests
 
 
-def check_mutations(solution, tests):
+def check_mutations(solution, tests, script):
     """原实现先全过。每个变异必须被指定断言拒绝，不能用语法或导入错误充数。"""
     original = solution.read_text(encoding="utf-8")
     changes = runpy.run_path(str(solution.with_name("mutations.py")))["CHANGES"]
@@ -81,7 +101,7 @@ def check_mutations(solution, tests):
     for label, name, before, after in changes:
         if before == after or original.count(before) != 1:
             raise AssertionError(f"变异位置不唯一 {label}")
-        with load(solution, original.replace(before, after)) as mutant:
+        with load(solution, original.replace(before, after), script=script) as mutant:
             try:
                 tests[name](mutant)
             except (AssertionError, pytest.fail.Exception):
@@ -98,7 +118,8 @@ def verify(lesson, path=None):
     solution = ROOT / "solutions" / lesson.name / ("independent.py" if folder == nested else "work.py")
     target = Path(path).resolve() if path else solution
     tests = tests_for(folder / "check.py")
-    with load(target) as work:
+    script = code in {"01", "02", "03"}
+    with load(target, script=script) as work:
         for name, test in tests.items():
             try:
                 test(work)
@@ -109,7 +130,7 @@ def verify(lesson, path=None):
         print(f"{code} 作答行为检查 {len(tests)} 组通过，独写与现场变更另验。", flush=True)
         return
     steps = check_steps(folder)
-    rejected = check_mutations(solution, tests)
+    rejected = check_mutations(solution, tests, script)
     print(f"{code} 参考行为 {len(tests)} 组，演进 {steps} 步，负对照 {rejected} 个", flush=True)
 
 
