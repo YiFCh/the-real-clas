@@ -71,6 +71,7 @@ def main():
         (FOUNDATION, ["test_transfer.py"]),
         (MODEL, ["check.py"]),
         (MODEL, ["stage_check.py"]),
+        (ROOT, ["-m", "reviews.workshop"]),
         (AGENT, ["-m", "unittest", "discover", "-s", "tests", "-b"]),
         (AGENT, ["practice/check.py", "../../../solutions/lesson-15/reference.py"]),
     ):
