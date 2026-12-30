@@ -1,0 +1,6 @@
+{
+  "names.py": "['蓝']\nTrue\nTrue\nFalse",
+  "nested.py": "{'colors': ['蓝']}\n{'colors': []}",
+  "leak.py": "['A7']",
+  "fresh.py": "['A7']\n[]"
+}
