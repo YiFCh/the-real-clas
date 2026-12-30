@@ -59,3 +59,9 @@ python answers/try02.py
 - 用报错和打印定位故障，再用新数据证明修复有效。最终能分开记录工具选择和回答一致性，指出这个单次演示离完整智能体还缺什么。
 
 [课程总览](../../../docs/curriculum.md) · [研发与验证记录](../../../reviews/lesson-15.md)
+
+## 接回工作台
+
+独立审查反馈为旧版 91 分，继续补齐同名键漏洞。跑完 05a–e 后从仓库根运行 `python courses/03-agent-development/lesson-15/bridge.py`。先看 [bridge](bridge.py)。object_pairs_hook 接收尚未合成字典的键值对列表。for 后两个名字依次接住每对里的键和值，先显示 x 1、再显示 x 2。返回的空字典是本次解码结果。list(字典) 得到键列表。
+
+[项目版分发器](../../../workbench/dispatch.py)复用 14 的 read。unique 保留首个键，再遇到相同键立刻拒绝。先检查容器为字典，之后才比较唯一键。parse_call 只产出已验证的请求。16 检查授权范围和预算后才调用 execute，后者复用 13 对店铺和身份的检查，再生成工具回执。用两个 order_id 都为 A7 的文本也应拒绝。
