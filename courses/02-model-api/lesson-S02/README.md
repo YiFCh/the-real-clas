@@ -1,5 +1,7 @@
 # S02｜限制并发，超时和取消都要还名额
 
+**独写入口**　[交付可取消的限流批量读取器](practice.md)。熟悉本课时先做需求，卡住再看下面的推导。下文原练习保留作分项训练。
+
 坐席批量预览三笔已授权工单。上游最多允许两个请求同时在途。某笔超时后，排队的下一笔仍能启动。证明限制的是实际执行区间。
 
 **进场短任务**　解释 [S01](../lesson-S01/README.md) 的 gather 为什么能让两条查询交错。分不清创建和运行时先重复 pause 小实验。
@@ -82,3 +84,46 @@ create_task 把协程安排成可独立调度的任务。主动让出一次，�
 [参考与追问](../../../solutions/lesson-S02/README.md) · [本课审查](../../../reviews/lesson-S02.md)
 
 完成阶段任务后，13 将把本地只读标记换成有明确授权边界的订单工具。
+
+## V2 · 从每个请求到整批共享的上限
+
+从 S01 的两路并发扩展到多笔任务。用 06 的资源生命周期解释 async with。再进入 13，限制并发不负责限定数据权限。
+
+[打开分步程序](independent/steps.py)。每一步都从仓库根单独运行，先预测输出。
+
+### 1　到底有几个信号量
+
+`python courses/02-model-api/lesson-S02/independent/steps.py gate`
+
+进入 async with 时已借走一个名额。临时新建的信号量仍可进入，因为它根本没参与计数。共享对象必须创建在每项任务之外。
+
+```text
+True
+False
+False
+```
+
+### 2　怎样把一组等待对象交给调度器
+
+`python courses/02-model-api/lesson-S02/independent/steps.py batch`
+
+星号把列表展开成多个位置参数，等价于分别给 gather 三个协程。三次调用返回互相独立的协程，按输入位置取回结果，重复编号仍保留。
+
+```text
+[5, 8, 5]
+```
+
+### 3　谁先开始倒计时
+
+`python courses/02-model-api/lesson-S02/independent/steps.py timeout`
+
+先取得名额，进入后等待永远不会点亮的事件。到期取消等待，捕获异常时仍在上下文内，退出后才释放。把限时放在外层会连排队一起计时。
+
+```text
+超时 True
+退出 False
+```
+
+
+
+[回到独立题](practice.md) · [完成后复盘](../../../solutions/lesson-S02/README.md#v2)

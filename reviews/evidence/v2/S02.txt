@@ -1,0 +1,16 @@
++ python -V
+Python 3.12.14
++ python -m reviews.independent S02
+  已拦截 每路自建名额 ← test_peak
+  已拦截 布尔容量误通过 ← test_config
+  已拦截 吞掉非超时异常 ← test_release
+S02 参考行为 4 组，演进 3 步，负对照 3 个
++ python -m reviews.independent S02 solutions/lesson-S02/independent.py
+S02 作答行为检查 4 组通过，独写与现场变更另验。
++ /workspace/scratch/venv314/bin/python -V
+Python 3.14.10
++ /workspace/scratch/venv314/bin/python -m reviews.independent S02
+  已拦截 每路自建名额 ← test_peak
+  已拦截 布尔容量误通过 ← test_config
+  已拦截 吞掉非超时异常 ← test_release
+S02 参考行为 4 组，演进 3 步，负对照 3 个

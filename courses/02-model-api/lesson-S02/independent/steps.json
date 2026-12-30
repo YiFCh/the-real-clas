@@ -1,0 +1,5 @@
+{
+  "gate": "True\nFalse\nFalse",
+  "batch": "[5, 8, 5]",
+  "timeout": "超时 True\n退出 False"
+}
