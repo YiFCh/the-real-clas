@@ -13,3 +13,13 @@
 **面试与追问**　上下文越多越好吗？会增加成本与混淆。追问如何查错，先保留脱敏的实际输入顺序，再检查模型和程序。
 
 [独立题实现](work.py) · [回到题面](../../courses/02-model-api/lesson-10/README.md)　项目目录运行 `python check.py 10` 可验证参考解。
+
+## V2
+
+[题面](../../courses/02-model-api/lesson-10/practice.md) · [参考程序](independent.py) · [行为检查](../../courses/02-model-api/lesson-10/independent/check.py)
+
+先检查调用者给出的预算和问题，再隔离历史。预算 6 时，最新两字占 2，余 4 装不下含空格的 5 字“请查 A7”。止步后不补回“旧”。反向遍历已选结果恢复时间顺序。
+
+**面试追问**　system 能否阻止越权？模型收到数据时访问已经发生。角色和用户必须在送入模型前筛掉。这里按字符估算历史量，正式接入要按模型分词器计算协议开销并预留回复空间。
+
+`python -m reviews.independent 10` 单独核对教师材料。

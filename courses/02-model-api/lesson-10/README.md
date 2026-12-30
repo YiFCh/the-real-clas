@@ -1,5 +1,7 @@
 # 10｜只把当前工单需要的上下文交给模型
 
+**独写入口**　[在历史预算内保留本人的最近对话](practice.md)。熟悉本课时先做需求，卡住再看下面的推导。下文原练习保留作分项训练。
+
 老工单谈 B2，新工单谈 A7。客户追问“它发货了吗”。要让模型提取当前订单号和诉求，不把 B2 带进新工单，也不让它直接回答订单事实。
 
 **进场短任务**　构造前后两个会话，给第二个追加消息并证明第一个没变。若两个列表一起变，补 [X01](../lesson-X01/README.md)。
@@ -86,3 +88,44 @@ system
 [参考与追问](../../../solutions/lesson-10/README.md) · [本课审查](../../../reviews/lesson-10.md)
 
 11 把约束从自然语言移到可执行的数据校验。
+
+## V2 · 用更旧的一条短句揭露预算漏洞
+
+沿用 X01 的隔离和 09 的角色约定。先定可见范围，再讨论上下文长度。即便提示干净，11 仍需独立验证生成结果。
+
+[打开分步程序](independent/steps.py)。每一步都从仓库根单独运行，先预测输出。
+
+### 1　看似一样的编号不代表同一工单
+
+`python courses/02-model-api/lesson-10/independent/steps.py identity`
+
+先读调用者提供的两个标识。只比编号会让第二条也进提示。把访问范围写进判断后，再考虑哪些内容有用。
+
+```text
+True True
+True False
+```
+
+### 2　从最新的句子倒着数
+
+`python courses/02-model-api/lesson-10/independent/steps.py suffix`
+
+reversed 让循环先拿最后一项，不改原列表。放入新消息后还剩 1，第二条放不下就停止。更旧的短句虽能塞下，却可能已被中间的消息纠正。
+
+```text
+['新'] 1
+```
+
+### 3　选取顺序与阅读顺序为何相反
+
+`python courses/02-model-api/lesson-10/independent/steps.py restore`
+
+构造新字典只取需要的两个字段。倒选完成后再恢复时间顺序，让代词前面有指代对象。不能直接把历史携带的 system 当作程序指令。
+
+```text
+订单 K9 现在呢
+```
+
+循环中的 continue 放弃当前这一轮，下一轮仍会继续。break 会结束整个循环。先把 suffix 中的 break 换成 continue 试一次，观察旧消息是否回来。
+
+[回到独立题](practice.md) · [完成后复盘](../../../solutions/lesson-10/README.md#v2)

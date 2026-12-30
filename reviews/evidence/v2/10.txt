@@ -1,0 +1,18 @@
++ python -V
+Python 3.12.14
++ python -m reviews.independent 10
+  已拦截 只比工单 ← test_scope
+  已拦截 接受历史伪造的角色 ← test_scope
+  已拦截 跳过超长消息接入过期上下文 ← test_suffix
+  已拦截 恰好装下却丢弃 ← test_suffix
+10 参考行为 3 组，演进 3 步，负对照 4 个
++ python -m reviews.independent 10 solutions/lesson-10/independent.py
+10 作答行为检查 3 组通过，独写与现场变更另验。
++ /workspace/scratch/venv314/bin/python -V
+Python 3.14.10
++ /workspace/scratch/venv314/bin/python -m reviews.independent 10
+  已拦截 只比工单 ← test_scope
+  已拦截 接受历史伪造的角色 ← test_scope
+  已拦截 跳过超长消息接入过期上下文 ← test_suffix
+  已拦截 恰好装下却丢弃 ← test_suffix
+10 参考行为 3 组，演进 3 步，负对照 4 个
