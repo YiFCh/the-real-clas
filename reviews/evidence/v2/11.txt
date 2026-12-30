@@ -1,0 +1,18 @@
++ python -V
+Python 3.12.14
++ python -m reviews.independent 11
+  已拦截 允许数字充当布尔 ← test_types
+  已拦截 重复字段取最后一个 ← test_protocol
+  已拦截 宽松接受伪空值 ← test_types
+  已拦截 静默忽略越权字段 ← test_types
+11 参考行为 3 组，演进 4 步，负对照 4 个
++ python -m reviews.independent 11 solutions/lesson-11/independent.py
+11 作答行为检查 3 组通过，独写与现场变更另验。
++ /workspace/scratch/venv314/bin/python -V
+Python 3.14.10
++ /workspace/scratch/venv314/bin/python -m reviews.independent 11
+  已拦截 允许数字充当布尔 ← test_types
+  已拦截 重复字段取最后一个 ← test_protocol
+  已拦截 宽松接受伪空值 ← test_types
+  已拦截 静默忽略越权字段 ← test_types
+11 参考行为 3 组，演进 4 步，负对照 4 个

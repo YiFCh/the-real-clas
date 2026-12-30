@@ -13,3 +13,13 @@
 **面试与追问**　为什么保留手写校验？跨字段、权限和业务语义仍需程序判断。追问空号和缺键，前者是已知信息不足，后者破坏协议。
 
 [独立题实现](work.py) · [回到题面](../../courses/02-model-api/lesson-11/README.md)　项目目录运行 `python check.py 11` 可验证参考解。
+
+## V2
+
+[题面](../../courses/02-model-api/lesson-11/practice.md) · [参考程序](independent.py) · [行为检查](../../courses/02-model-api/lesson-11/independent/check.py)
+
+先在解码未合并字段时检查重复键，再分清字段不存在和显式 null，最后做类型和订单号形状校验。异常分流只交付短标签。真实推理里的字符串 null 会被拒绝，不自动改成查某一单。
+
+**面试追问**　严格校验能保证订单号属于当前账号吗？不能。它能拦住形状错误，无法证明真实订单存在。12 要与可信范围比较，13 再按账号和店铺读库。
+
+`python -m reviews.independent 11` 单独核对教师材料。

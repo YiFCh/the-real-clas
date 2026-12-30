@@ -1,5 +1,7 @@
 # 11｜把模型文本变成可拒绝的工单草稿
 
+**独写入口**　[从原始 JSON 拒绝同名字段和伪空值](practice.md)。熟悉本课时先做需求，卡住再看下面的推导。下文原练习保留作分项训练。
+
 模型可能交来合法 JSON，却把 intent 写成 refund_now 或多出 approved。把缺字段、错误类型、非法取值拦在工单系统之外，合法但信息不足的请求交给下一课澄清。
 
 **进场短任务**　先把 {"intent":"refund_now"} 写入本地测试。能解释为什么 loads 成功仍不能用，就检查自己是否也能拒绝额外字段。先按 [07](../lesson-07/README.md) 安装依赖。
@@ -82,3 +84,60 @@ Pydantic 的 ValidationError 也是 ValueError，若要细分，先捕获具体�
 [参考与追问](../../../solutions/lesson-11/README.md) · [本课审查](../../../reviews/lesson-11.md)
 
 12 把网络失败、格式错误、缺字段和业务澄清分成不同出口。
+
+## V2 · 把失败定位到解码之前还是之后
+
+从 09 的回复文本进入校验。10 的提示只约定了希望收到的内容，服务仍须核查。模型判断回电错误可能完全符合类型，留到语义评测。
+
+[打开分步程序](independent/steps.py)。每一步都从仓库根单独运行，先预测输出。
+
+### 1　空值与长得像空值的文本
+
+`python courses/02-model-api/lesson-11/independent/steps.py null`
+
+打印时引号已经消失，类型名能区分 JSON 的 null 和字符串。若把字符串当作只要非空就有效，后续查单会得到错误参数。
+
+```text
+None NoneType
+null str
+True bool
+1 int
+```
+
+### 2　同名字段在哪一步丢失
+
+`python courses/02-model-api/lesson-11/independent/steps.py pairs`
+
+默认字典只保留最后一次赋值。object_pairs_hook 把仍有重复项的键值对交给指定函数。把 list 换成自己写的函数，就能在覆盖前决定是否拒绝。
+
+```text
+{'color': '红'}
+[('color', '蓝'), ('color', '红')]
+```
+
+### 3　为什么数字看起来正确却不合格
+
+`python courses/02-model-api/lesson-11/independent/steps.py match`
+
+正则表达式描述字符形状。方括号给出允许范围，花括号规定前一项出现次数。fullmatch 要求整个字符串匹配，尾空格不能混进来。
+
+```text
+True
+False
+False
+False
+```
+
+### 4　拒绝非标准数值
+
+`python courses/02-model-api/lesson-11/independent/steps.py special`
+
+parse_constant 会把 NaN 一类特殊词传给函数。只捕获语法错误不一定拦得住它。对外只留约定的类别，原值不进日志。
+
+```text
+非标准
+```
+
+对照[本机实测](../../../reviews/evidence/v2/local-baseline.txt)中三条字符串 null。普通 json.loads 接受它们，业务校验必须拒绝。取到重复键列表后，可先试 `for key, value in [("x", 1)]` 并在循环体打印两个名字，这叫解包。
+
+[回到独立题](practice.md) · [完成后复盘](../../../solutions/lesson-11/README.md#v2)

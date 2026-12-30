@@ -1,0 +1,6 @@
+{
+  "null": "None NoneType\nnull str\nTrue bool\n1 int",
+  "pairs": "{'color': '红'}\n[('color', '蓝'), ('color', '红')]",
+  "match": "True\nFalse\nFalse\nFalse",
+  "special": "非标准"
+}

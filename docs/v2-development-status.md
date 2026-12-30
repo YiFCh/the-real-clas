@@ -14,7 +14,7 @@
 |阶段|已完成 V2 研发复测|待整改或复测|
 |---|---|---|
 |一 Python|01 02 03 04 X01 05 06|无|
-|二 模型|07 08 09 X02 10|11 12 S01 S02|
+|二 模型|07 08 09 X02 10 11|12 S01 S02|
 |三 Agent|G01|13 14 15 16 17 18 S03 G02 S04|
 |四 RAG|无|19 X03 20 21 22 23 24 S05 S06|
 |五 后端|无|25 26 X04 S07 27 28 29 30 S08 S09 S10|
@@ -47,3 +47,4 @@
 - 上一已核 9c0ee52e16d2908cf78cf097d506b591cccb7f0b。本次 [09 检查与修订](../reviews/lesson-09.md)、[单课](../reviews/evidence/v2/09.txt)、[全量](../reviews/evidence/v2/ci-09.txt) 已复跑并一起提交。下步 X02 比较温度、累计阈值、抽样边界与真实模型重复实验。
 - 上一已核 d10777fc9758764f3fb545db49c0763928164467。本次 [X02 检查与修订](../reviews/lesson-X02.md)、[单课](../reviews/evidence/v2/X02.txt)、[全量](../reviews/evidence/v2/ci-X02.txt) 已复跑并一起提交。下步 10 处理跨账号历史、角色和上下文预算。
 - 上一已核 89684df3a6e903aa4ae49b6b1a423a9b036ba198。本次 [10 检查与修订](../reviews/lesson-10.md)、[单课](../reviews/evidence/v2/10.txt)、[全量](../reviews/evidence/v2/ci-10.txt) 已复跑并一起提交。下步 11 阻断伪 null、重复键、越权字段与错误布尔。
+- 上一已核 cbcb874d5b9d5089085368ff6a498894c2e0f3c5。本次 [11 检查与修订](../reviews/lesson-11.md)、[单课](../reviews/evidence/v2/11.txt)、[全量](../reviews/evidence/v2/ci-11.txt) 已复跑并一起提交。下步 12 将严格校验接到受限重试和范围验证。
