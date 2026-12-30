@@ -13,6 +13,14 @@ ROOT = Path(__file__).resolve().parents[1]
 def verify(folder, path=None):
     code = folder.name.removeprefix("lesson-")
     solution = ROOT / "solutions" / folder.name / "work.py"
+    old = folder / "regression.py"
+    if old.exists():
+        from reviews.independent import verify as independent
+        if path:
+            # 指定作答时只运行针对作答的行为检查。原演示回归完全分开。
+            independent(folder, path)
+            return
+        solution = solution.with_name("legacy.py")
     target = Path(path) if path else solution
     lab = folder / "experiment.py"
     with contextlib.redirect_stdout(io.StringIO()) as lines:
@@ -21,7 +29,7 @@ def verify(folder, path=None):
     if lines.getvalue().strip() != expected:
         raise AssertionError((code, expected, lines.getvalue()))
     work = SimpleNamespace(**runpy.run_path(str(target)))
-    checks = runpy.run_path(str(folder / "check.py"))
+    checks = runpy.run_path(str(old if old.exists() else folder / "check.py"))
     tested = 0
     for name, fn in checks.items():
         if name.startswith("test_"):
@@ -29,7 +37,11 @@ def verify(folder, path=None):
             tested += 1
     if tested < 2:
         raise AssertionError(code)
-    print(code, "实验通过，行为检查", tested, "作答" if path else "参考", flush=True)
+    if old.exists():
+        print(code, "首版示例回归", tested, flush=True)
+        independent(folder)
+    else:
+        print(code, "实验通过，行为检查", tested, "作答" if path else "参考", flush=True)
 
 
 def main():
@@ -42,6 +54,8 @@ def main():
     folders = {p.parent.name[7:]:p.parent for p in sorted(
         ROOT.glob("courses/*/lesson-*/experiment.py"))}
     if args.code:
+        if args.code not in folders:
+            parser.error("该课请用 python -m reviews.independent 课号 [作答路径]")
         verify(folders[args.code], args.answer)
     else:
         for folder in folders.values():

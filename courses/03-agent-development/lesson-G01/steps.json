@@ -1,0 +1,7 @@
+{
+  "schema": "None\nTrue False",
+  "messages": "free 东站\nr8 空柜 3",
+  "bind": "{'capacity': 3} {'capacity': 0}",
+  "events": "[{'盘点': {'capacity': 3}}]\n{'station': '东站', 'capacity': 3}",
+  "fail": "待核实 0"
+}

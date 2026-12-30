@@ -1,0 +1,96 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/workspace/the-real-clas/reviews/workshop.py", line 66, in <module>
+    main()
+  File "/workspace/the-real-clas/reviews/workshop.py", line 59, in main
+    verify(folders[args.code], args.answer)
+  File "/workspace/the-real-clas/reviews/workshop.py", line 21, in verify
+    independent(folder, path)
+  File "/workspace/the-real-clas/reviews/independent.py", line 104, in verify
+    test(work)
+  File "/workspace/the-real-clas/courses/03-agent-development/lesson-G01/check.py", line 80, in test_budget
+    message = AIMessage(content="", tool_calls=[suggestion(base)])
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/the-real-clas/.venv/lib/python3.12/site-packages/langchain_core/messages/ai.py", line 228, in __init__
+    super().__init__(content=content, **kwargs)
+  File "/workspace/the-real-clas/.venv/lib/python3.12/site-packages/langchain_core/messages/base.py", line 183, in __init__
+    super().__init__(content=content, **kwargs)
+  File "/workspace/the-real-clas/.venv/lib/python3.12/site-packages/langchain_core/load/serializable.py", line 137, in __init__
+    super().__init__(*args, **kwargs)
+  File "/workspace/the-real-clas/.venv/lib/python3.12/site-packages/pydantic/main.py", line 263, in __init__
+    validated_self = self.__pydantic_validator__.validate_python(data, self_instance=self)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+pydantic_core._pydantic_core.ValidationError: 1 validation error for AIMessage
+tool_calls.0.id
+  Input should be a valid string [type=string_type, input_value=False, input_type=bool]
+    For further information visit https://errors.pydantic.dev/2.13/v/string_type
+G01 test_budget 未通过，核对题面中的输入、调用次数和返回值。
++ python -m reviews.workshop G01
+G01 首版示例回归 3
+  已拦截 把布尔值当作一次额度 ← test_budget
+  已拦截 同一次执行扣两次 ← test_nodes
+  已拦截 伪造回执编号 ← test_graph
+  已拦截 忽略被篡改的订单 ← test_tamper
+  已拦截 故障未扣额度 ← test_failure
+  已拦截 按样例写死状态 ← test_reuse
+G01 参考行为 6 组，演进 5 步，负对照 6 个
++ echo exit=0
+exit=0
++ python -m reviews.workshop G01 .runtime/g01_bad.py
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/workspace/the-real-clas/reviews/workshop.py", line 66, in <module>
+    main()
+  File "/workspace/the-real-clas/reviews/workshop.py", line 59, in main
+    verify(folders[args.code], args.answer)
+  File "/workspace/the-real-clas/reviews/workshop.py", line 21, in verify
+    independent(folder, path)
+  File "/workspace/the-real-clas/reviews/independent.py", line 104, in verify
+    test(work)
+  File "/workspace/the-real-clas/courses/03-agent-development/lesson-G01/check.py", line 31, in test_nodes
+    delta = w.plan(s)
+            ^^^^^^
+AttributeError: module '_independent_answer' has no attribute 'plan'
+G01 test_nodes 未通过，核对题面中的输入、调用次数和返回值。
++ echo exit=1
+exit=1
++ python -m reviews.workshop G01 solutions/lesson-G01/legacy.py
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/workspace/the-real-clas/reviews/workshop.py", line 66, in <module>
+    main()
+  File "/workspace/the-real-clas/reviews/workshop.py", line 59, in main
+    verify(folders[args.code], args.answer)
+  File "/workspace/the-real-clas/reviews/workshop.py", line 21, in verify
+    independent(folder, path)
+  File "/workspace/the-real-clas/reviews/independent.py", line 101, in verify
+    with load(target) as work:
+         ^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/contextlib.py", line 137, in __enter__
+    return next(self.gen)
+           ^^^^^^^^^^^^^^
+  File "/workspace/the-real-clas/reviews/independent.py", line 38, in load
+    guard(source, path)
+  File "/workspace/the-real-clas/reviews/independent.py", line 30, in guard
+    raise ValueError(f"{path}:{node.lineno} 独立题须自己实现，不可导入 {dotted} 代答")
+ValueError: /workspace/the-real-clas/solutions/lesson-G01/legacy.py:1 独立题须自己实现，不可导入 workbench.first_graph 代答
++ echo exit=1
+exit=1
++ python -m reviews.workshop G01 solutions/lesson-G01/work.py
+G01 作答行为检查 6 组通过，独写与现场变更另验。
++ echo exit=0
+exit=0
++ /workspace/scratch/venv314/bin/python -m reviews.workshop G01
+G01 首版示例回归 3
+  已拦截 把布尔值当作一次额度 ← test_budget
+  已拦截 同一次执行扣两次 ← test_nodes
+  已拦截 伪造回执编号 ← test_graph
+  已拦截 忽略被篡改的订单 ← test_tamper
+  已拦截 故障未扣额度 ← test_failure
+  已拦截 按样例写死状态 ← test_reuse
+G01 参考行为 6 组，演进 5 步，负对照 6 个
++ echo exit=0
+exit=0

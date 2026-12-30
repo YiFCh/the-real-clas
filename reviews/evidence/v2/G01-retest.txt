@@ -1,0 +1,85 @@
++ python -V
+Python 3.12.14
++ python -m reviews.workshop G01 solutions/lesson-G01/alternative.py
+G01 作答行为检查 6 组通过，独写与现场变更另验。
++ python -m reviews.probe_g01
+Traceback (most recent call last):
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/inspect.py", line 2064, in _signature_get_partial
+    ba = wrapped_sig.bind_partial(*partial_args, **partial_keywords)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/inspect.py", line 3287, in bind_partial
+    return self._bind(args, kwargs, partial=True)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/inspect.py", line 3269, in _bind
+    raise TypeError(
+TypeError: got an unexpected keyword argument 'lookup'
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/workspace/the-real-clas/reviews/probe_g01.py", line 46, in <module>
+    main()
+  File "/workspace/the-real-clas/reviews/probe_g01.py", line 40, in main
+    runpy.run_path(str(lesson / "check.py"))["test_budget"](student)
+  File "/workspace/the-real-clas/courses/03-agent-development/lesson-G01/check.py", line 66, in test_budget
+    app = w.build(tool)
+          ^^^^^^^^^^^^^
+  File "/workspace/the-real-clas/solutions/lesson-G01/alternative.py", line 55, in build
+    flow.add_sequence([("plan", plan), ("read", partial(read, lookup=lookup))])
+  File "/workspace/the-real-clas/.venv/lib/python3.12/site-packages/langgraph/graph/state.py", line 1075, in add_sequence
+    self.add_node(name, node)
+  File "/workspace/the-real-clas/.venv/lib/python3.12/site-packages/langgraph/graph/state.py", line 914, in add_node
+    coerce_to_runnable(action, name=node, trace=False),  # type: ignore[arg-type]
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/the-real-clas/.venv/lib/python3.12/site-packages/langgraph/_internal/_runnable.py", line 595, in coerce_to_runnable
+    return RunnableCallable(
+           ^^^^^^^^^^^^^^^^^
+  File "/workspace/the-real-clas/.venv/lib/python3.12/site-packages/langgraph/_internal/_runnable.py", line 368, in __init__
+    params = inspect.signature(cast(Callable, func or afunc)).parameters
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/inspect.py", line 3348, in signature
+    return Signature.from_callable(obj, follow_wrapped=follow_wrapped,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/inspect.py", line 3085, in from_callable
+    return _signature_from_callable(obj, sigcls=cls,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/inspect.py", line 2607, in _signature_from_callable
+    return _signature_get_partial(wrapped_sig, obj)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/inspect.py", line 2067, in _signature_get_partial
+    raise ValueError(msg) from ex
+ValueError: partial object functools.partial(<function main.<locals>.record at 0x7f4b020a7ba0>, lookup=<Mock id='139960133604928'>) has incorrect arguments
+常量通过旧检查 test_messages
+常量通过旧检查 test_zero
+常量通过旧检查 test_handoff
+陌生订单 T91434957 旧常量 ['c1', '不可查询', 0] 正确 ['c1', '已到驿站69308e', 0]
++ python -m reviews.probe_g01
+常量通过旧检查 test_messages
+常量通过旧检查 test_zero
+常量通过旧检查 test_handoff
+陌生订单 T26e2ad60 旧常量 ['c1', '不可查询', 0] 正确 ['c1', '已到驿站773af7', 0]
+非法 request_id 到达被测函数 [('plan', False), ('plan', False), ('read', False)] 工具未调用
++ python -m reviews.workshop G01
+G01 首版示例回归 3
+  已拦截 把布尔值当作一次额度 ← test_budget
+  已拦截 同一次执行扣两次 ← test_nodes
+  已拦截 伪造回执编号 ← test_graph
+  已拦截 忽略被篡改的订单 ← test_tamper
+  已拦截 故障未扣额度 ← test_failure
+  已拦截 按样例写死状态 ← test_reuse
+G01 参考行为 6 组，演进 5 步，负对照 6 个
++ /workspace/scratch/venv314/bin/python -V
+Python 3.14.10
++ /workspace/scratch/venv314/bin/python -m reviews.workshop G01 solutions/lesson-G01/alternative.py
+G01 作答行为检查 6 组通过，独写与现场变更另验。
++ /workspace/scratch/venv314/bin/python -m reviews.workshop G01
+G01 首版示例回归 3
+  已拦截 把布尔值当作一次额度 ← test_budget
+  已拦截 同一次执行扣两次 ← test_nodes
+  已拦截 伪造回执编号 ← test_graph
+  已拦截 忽略被篡改的订单 ← test_tamper
+  已拦截 故障未扣额度 ← test_failure
+  已拦截 按样例写死状态 ← test_reuse
+G01 参考行为 6 组，演进 5 步，负对照 6 个

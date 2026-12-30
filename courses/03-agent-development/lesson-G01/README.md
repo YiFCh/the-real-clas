@@ -2,7 +2,7 @@
 
 先把固定查单路径接进真实 LangGraph。模型建议仍由程序构造，便于观察框架究竟替你管理了什么。
 
-**先试写**　写 show(code)，调用 build 后返回 [回执编号, 文本, 剩余额度]，初始额度 1。 已能独写就用下方反例复测，否则先做最小实验。[环境与作答说明](../../../workbench/README.md)适用于本课。全部命令在仓库根执行。
+**先试写**　只看[独立题](practice.md)，从空文件交付能查不同订单、校验额度、拒绝串单并处理超时的图。能做就直接跑变式。卡在函数传递时回看[04](../../01-python-foundations/lesson-04/README.md)，卡在调用配对时补[15](../lesson-15/README.md)，不会判断何时扣次先做[16](../lesson-16/README.md)。[环境与作答说明](../../../workbench/README.md)适用于本课。全部命令在仓库根执行。
 
 ## 先单独验证机制
 
@@ -14,6 +14,20 @@ TypedDict 给字典键加类型说明，不执行值校验。HumanMessage 把用
 蓝
 human
 ```
+
+## 先搞清楚为什么要有两种编号
+
+同一张订单上午和下午各查一次。订单号回答“查哪一笔”，调用号回答“这条回执归哪次请求”。只记录订单号，上午超时的迟到回执可能覆盖下午的新结果。把“准备查什么”和“实际读到什么”写成两次更新，才能追到错配发生在哪一步。只有固定单按钮、无需暂停和分支时，一个函数加调用记录就够。改成图要多维护状态字段、连线和执行方式。
+
+先在自提柜小例里把新机制拆开。打开[五个入口](steps.py)，每次只看本行涉及的函数。每条命令都从根目录单独启动，先预测再执行。
+
+|命令|从哪个值开始，哪一步会改变判断|
+|---|---|
+|`python courses/03-agent-development/lesson-G01/steps.py schema`|station 是已有信息，空柜数盘点后才有。NotRequired 表示键可以暂缺，get 看不到键时给 None。把 True 当作柜数，isinstance 会把它也算进整数，严格判断得到 False。|
+|`python courses/03-agent-development/lesson-G01/steps.py messages`|free 表示可用的查询，args 指定东站，r8 是本次编号。先从 tool_calls 取一项，再从 args 取站名。AIMessage 只有建议，ToolMessage 用 tool_call_id 带回 r8。|
+|`python courses/03-agent-development/lesson-G01/steps.py bind`|同一个站，早晚两份柜数表。bind 收到表后把内层函数作为返回值交出去。它记住各自那份表，这种保留外部变量的函数称为闭包。morning 再收到状态才查表。输出分别是 3、0。改一份表，验证另一份不变。|
+|`python courses/03-agent-development/lesson-G01/steps.py events`|绑定完成的函数只需一个 state 参数，正好可交给框架。updates 只有新增的 capacity，invoke 返回 station 和 capacity。这里实际执行了两次。有调用成本时应选择一种观察方式。|
+|`python courses/03-agent-development/lesson-G01/steps.py fail`|慢服务先消耗最后一个名额，再抛出异常。界面只有“待核实”和 0。把减法移到 slow 返回后，重跑，解释为何下次会多获一个名额。|
 
 ## 从业务要求推到程序
 
@@ -39,7 +53,7 @@ human
 
 [本课实现](../../../workbench/first_graph.py)　`python -m workbench.first_graph`
 
-**故障实验**　先把 left 改成 0。若删掉 query 前的检查就会多执行一次。
+**故障实验**　运行 `python -c "from workbench.first_graph import build; build().invoke(dict(left=0,code='A7'))"`，预期在调用工具前抛出 ValueError。分清失败发生在计划还是读取。上面的教学图使用固定 c1，默认建议由自己的代码生成，不能直接信任来自外部的建议。独立题把调用编号和只读函数交给调用方，要求再核对一次建议。
 
 **交付边界**　固定身份仅供本地练习，工具不暴露任意账号参数。15 的原始协议与这里的消息对象不可直接混用。
 
@@ -47,7 +61,7 @@ human
 
 1. 基础　哪些键由 plan 新增？
 2. 模仿　把编号换为 B2。
-3. 独立　写 show(code)，调用 build 后返回 [回执编号, 文本, 剩余额度]，初始额度 1。
+3. 独立　按[独立题契约](practice.md)交付自己的状态、建议节点、读取节点和图。
 4. 排错　重现上面的故障，保留输入、第一处分歧和修复后证据。
 5. 拓展　把人工构造的消息接到 18 的真实结果。
 

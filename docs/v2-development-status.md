@@ -6,8 +6,8 @@
 
 - 2026-12-30 UTC。云端原分支 work 为 a7ba9eef2c8a7d5ffab81f84dc87339ae70f6e40，git status 干净，保留原分支。git ls-remote --symref origin HEAD refs/heads/main、git fetch origin main、git switch --track origin/main 后基线及本次落盘前已核远端均为 ce587c7783c862c8335663c23a1e33cc6b091ac0。无遗留未提交修改。
 - 本次提交含协作规则、进度和断点。最新提交本身用 git rev-parse HEAD 读取，核对 git status -sb、git log -5 --oneline、git ls-remote origin refs/heads/main。先检查差异再快进或安全合并，不改写历史。本页每次记入上一次已确认 SHA，避免提交自引用。
-- 立即做 P0。按 [工作台](../workbench/README.md) 安装，运行 python -m reviews.workshop G01 与 python ci/check.py 存原始输出。用仅识别 A7 和 B2 的坏实现复现旧检查盲区。替换独立题与检查，保留原样例回归。随后逐课核对练习、参考和测试的实际调用路径。
-- 已复核源码问题。G01 的 show 只包一层 build，test_zero 仅测现成模块，test_handoff 主要测示例。首版部署仍以规则和合成内存数据为主。否定、多意图、类型污染、编造发货为重点失败样本。尚未运行 V2 测试、尚无新评分。
+- 断点见下方执行日志末条，优先按阶段顺序复测其余单元。仅表中已完成栏代表本轮教学研发复测，不代表合格。旧版模型与部署缺口见验收队列。
+- 每次新环境先从仓库根建 .venv，安装 requirements.txt。执行 python -m reviews.workshop G01、python -m reviews.probe_g01 及 python ci/check.py。工作目录外的临时工具不作为依赖。
 
 ## 分阶段清单
 
@@ -15,7 +15,7 @@
 |---|---|---|
 |一 Python|无|01 02 03 04 X01 05 06|
 |二 模型|无|07 08 09 X02 10 11 12 S01 S02|
-|三 Agent|无|13 14 15 16 17 18 G01 S03 G02 S04|
+|三 Agent|G01|13 14 15 16 17 18 S03 G02 S04|
 |四 RAG|无|19 X03 20 21 22 23 24 S05 S06|
 |五 后端|无|25 26 X04 S07 27 28 29 30 S08 S09 S10|
 |六 进阶|无|A01 A02 A03 A04 A05 A06|
@@ -32,3 +32,4 @@
 - 上一已核推送 40ec0561f0cf7cc445d04dc020ab9b3219996dfe（交接规则）。[基线复现](../reviews/evidence/v2/baseline.txt) 保留依赖尚在安装时的 ModuleNotFoundError，等根 requirements 安装完再跑 pip check、G01 参考、两行硬编码作答、python ci/check.py 均退出 0。硬编码通过 3 组，说明存在漏检。
 - python reviews/baseline_audit.py 从原 Git 快照读取 [43 课检查清单](../reviews/evidence/v2/baseline-audit.tsv)，89 个函数中 20 个未读取 w，涉及 19 课。仅为静态排查，19 个导入工作台的参考也需分别判断。其余 17 课使用别的检查入口，逐课核对。下一步 G01 优先，保留首版示例回归，实测新检查拒绝常量和逻辑变异。
 - Linux Python 3.12.14，隔离环境 .venv。Docker 29.9.2 可用。课程所列两个 GGUF 下载至受忽略的 .runtime，摘要与原记录相符，尚未推理。无付费调用。
+- 上一已核推送 2b900edf23d3b7214c6ecfb1752acd8a2488ee29。额度中断后核实未提交的 G01 原文件仍在，沿用并补[第二实现与探针记录](../reviews/evidence/v2/G01-retest.txt)。Python 3.12.14、3.14.10 两套环境同过 6 组和 6 个负对照，首次夹具与代理失败均已保留。[G01 复核](../reviews/lesson-G01.md)与检查器随本次提交。下一课 01，原 test_transfer.py 仅替换示例的变量，需在不提前要求函数的前提下实际验学员脚本。
