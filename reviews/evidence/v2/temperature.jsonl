@@ -1,0 +1,12 @@
+{"question": "只想知道多久可以退回，不查货到哪了", "seed": 11, "temperature": 0.2, "top_p": 0.95, "expected": "退货", "text": "发货、退货", "tokens": 47, "error": null, "model": "qwen-local", "finish": "stop", "ok": false, "ms": 1866.5}
+{"question": "只想知道多久可以退回，不查货到哪了", "seed": 11, "temperature": 1.0, "top_p": 0.95, "expected": "退货", "text": "发货、退货、其他", "tokens": 49, "error": null, "model": "qwen-local", "finish": "stop", "ok": false, "ms": 510.7}
+{"question": "只想知道多久可以退回，不查货到哪了", "seed": 23, "temperature": 0.2, "top_p": 0.95, "expected": "退货", "text": "发货、退货", "tokens": 47, "error": null, "model": "qwen-local", "finish": "stop", "ok": false, "ms": 266.5}
+{"question": "只想知道多久可以退回，不查货到哪了", "seed": 23, "temperature": 1.0, "top_p": 0.95, "expected": "退货", "text": "发货、退货", "tokens": 47, "error": null, "model": "qwen-local", "finish": "stop", "ok": false, "ms": 578.3}
+{"question": "只想知道多久可以退回，不查货到哪了", "seed": 51, "temperature": 0.2, "top_p": 0.95, "expected": "退货", "text": "发货、退货", "tokens": 47, "error": null, "model": "qwen-local", "finish": "stop", "ok": false, "ms": 327.5}
+{"question": "只想知道多久可以退回，不查货到哪了", "seed": 51, "temperature": 1.0, "top_p": 0.95, "expected": "退货", "text": "发货、退货", "tokens": 47, "error": null, "model": "qwen-local", "finish": "stop", "ok": false, "ms": 372.3}
+{"question": "我问的是货寄出来没有，不是退的事", "seed": 11, "temperature": 0.2, "top_p": 0.95, "expected": "发货", "text": "发货", "tokens": 44, "error": null, "model": "qwen-local", "finish": "stop", "ok": true, "ms": 744.7}
+{"question": "我问的是货寄出来没有，不是退的事", "seed": 11, "temperature": 1.0, "top_p": 0.95, "expected": "发货", "text": "发货", "tokens": 44, "error": null, "model": "qwen-local", "finish": "stop", "ok": true, "ms": 282.5}
+{"question": "我问的是货寄出来没有，不是退的事", "seed": 23, "temperature": 0.2, "top_p": 0.95, "expected": "发货", "text": "发货", "tokens": 44, "error": null, "model": "qwen-local", "finish": "stop", "ok": true, "ms": 223.9}
+{"question": "我问的是货寄出来没有，不是退的事", "seed": 23, "temperature": 1.0, "top_p": 0.95, "expected": "发货", "text": "发货", "tokens": 44, "error": null, "model": "qwen-local", "finish": "stop", "ok": true, "ms": 343.2}
+{"question": "我问的是货寄出来没有，不是退的事", "seed": 51, "temperature": 0.2, "top_p": 0.95, "expected": "发货", "text": "发货", "tokens": 44, "error": null, "model": "qwen-local", "finish": "stop", "ok": true, "ms": 345.7}
+{"question": "我问的是货寄出来没有，不是退的事", "seed": 51, "temperature": 1.0, "top_p": 0.95, "expected": "发货", "text": "发货", "tokens": 44, "error": null, "model": "qwen-local", "finish": "stop", "ok": true, "ms": 206.3}

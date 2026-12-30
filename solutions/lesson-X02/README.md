@@ -13,3 +13,13 @@
 **面试与追问**　较低温度能防止编造吗？不能，最高分也可能错。追问如何确定事实，应查工具证据并做独立评价。
 
 [独立题实现](work.py) · [回到题面](../../courses/02-model-api/lesson-X02/README.md)　项目目录运行 `python check.py X02` 可验证参考解。
+
+## V2
+
+[题面](../../courses/02-model-api/lesson-X02/practice.md) · [参考程序](independent.py) · [行为检查](../../courses/02-model-api/lesson-X02/independent/check.py)
+
+四个等分保留两个。原来各占四分之一，重新归一化后各占二分之一。测试同时换平移后的大分数与温度，候选下标不变也可能概率有偏。这里把点作为输入以便复测，和真实推理采样分开。
+
+**面试追问**　降低温度就能消除错误吗？未必。如果最靠前的候选本来就错，降低温度会集中选错。应固定提示、样本和其他参数，再同时看格式与语义。
+
+`python -m reviews.independent X02` 单独核对教师材料。

@@ -1,5 +1,7 @@
 # X02｜同一问题为什么会有两种意图标签
 
+**独写入口**　[把温度、截断与一次抽样分开验](practice.md)。熟悉本课时先做需求，卡住再看下面的推导。下文原练习保留作分项训练。
+
 同事把温度调低后只试一次，就说分类问题解决了。你要在可控的三个候选上演算温度、Top-P 和取样，解释单次结果的局限。
 
 **进场短任务**　若已了解采样，独写一个按累计概率截断的函数。只见过参数名就先做下方实验。[09](../lesson-09/README.md) 中的 usage 供对照。
@@ -88,3 +90,49 @@ Top-P 从高到低保留累计概率达到阈值的最短前缀。0.665 未达 0
 [参考与追问](../../../solutions/lesson-X02/README.md) · [本课审查](../../../reviews/lesson-X02.md)
 
 10 从随机性转回可控制的部分，调整输入材料与输出约束。
+
+## V2 · 数值稳定与两种边界
+
+从 09 的一次候选走到重复实验。分数只模拟一个生成位置，完整意图可能需要多个 token。10 会控制另一项变量，即提供给模型的上下文。
+
+[打开分步程序](independent/steps.py)。每一步都从仓库根单独运行，先预测输出。
+
+### 1　为什么先减去最大值
+
+`python courses/02-model-api/lesson-X02/independent/steps.py shift`
+
+两个分数同时减去最大值，指数都除以相同的倍数。归一化时倍数约掉，最大指数变成 1。直接 exp(10000) 会溢出。
+
+```text
+1.0
+0.368
+```
+
+### 2　截断后概率去了哪里
+
+`python courses/02-model-api/lesson-X02/independent/steps.py normalize`
+
+sum 把保留项加成 0.75。若不重算，最后四分之一的抽样点不会落在任何候选上。原来的 0.5 现在占保留质量的三分之二。
+
+```text
+0.667
+0.333
+```
+
+### 3　两个相等条件为何方向不同
+
+`python courses/02-model-api/lesson-X02/independent/steps.py tie`
+
+保留集合达到阈值立即停止，使用大于等于。抽样时点正好等于第一个区间右端，第一段没有命中，要交给第二段。
+
+```text
+True
+False
+True
+```
+
+先在解释器分别试 `import math`、`math.isfinite(2.5)` 和 `math.isfinite(float("nan"))`，后者表示无效数。循环里的 break 只结束当前循环，程序仍可继续下面的归一化。+= 表示在原值上累加。
+
+**真实 CPU 对照**　按[本地模型](../../../workbench/model.md)启动后从根目录运行 `python -m workbench.temperature --local`，两条合成题，每条三个相同种子配对，只改温度，合计 12 次，禁止改成付费接口。先看[逐次结果](../../../reviews/evidence/v2/temperature.jsonl)，再分开统计每组精确标签命中与非单标签次数。温度差异无法解释提示本身的歧义。
+
+[回到独立题](practice.md) · [完成后复盘](../../../solutions/lesson-X02/README.md#v2)

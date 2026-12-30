@@ -1,0 +1,16 @@
++ python -V
+Python 3.12.14
++ python -m reviews.independent X02
+  已拦截 恰好到阈值却多保留一项 ← test_threshold
+  已拦截 抽样边界落入前一项 ← test_threshold
+  已拦截 截断后仍除以原总数 ← test_shape
+X02 参考行为 3 组，演进 3 步，负对照 3 个
++ python -m reviews.independent X02 solutions/lesson-X02/independent.py
+X02 作答行为检查 3 组通过，独写与现场变更另验。
++ /workspace/scratch/venv314/bin/python -V
+Python 3.14.10
++ /workspace/scratch/venv314/bin/python -m reviews.independent X02
+  已拦截 恰好到阈值却多保留一项 ← test_threshold
+  已拦截 抽样边界落入前一项 ← test_threshold
+  已拦截 截断后仍除以原总数 ← test_shape
+X02 参考行为 3 组，演进 3 步，负对照 3 个
