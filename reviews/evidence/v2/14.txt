@@ -1,0 +1,22 @@
++ python -V
+Python 3.12.14
++ python -m reviews.workshop 14
+14 首版示例回归 2
+  已拦截 忽略复用编号 ← test_pair
+  已拦截 同名键后者覆盖 ← test_args
+  已拦截 允许附带身份 ← test_args
+  已拦截 默认取多项的首个 ← test_envelope
+  已拦截 送达也查发货 ← test_pair
+14 参考行为 3 组，演进 4 步，负对照 5 个
++ python -m reviews.workshop 14 solutions/lesson-14/work.py
+14 作答行为检查 3 组通过，独写与现场变更另验。
++ /workspace/scratch/venv314/bin/python -V
+Python 3.14.10
++ /workspace/scratch/venv314/bin/python -m reviews.workshop 14
+14 首版示例回归 2
+  已拦截 忽略复用编号 ← test_pair
+  已拦截 同名键后者覆盖 ← test_args
+  已拦截 允许附带身份 ← test_args
+  已拦截 默认取多项的首个 ← test_envelope
+  已拦截 送达也查发货 ← test_pair
+14 参考行为 3 组，演进 4 步，负对照 5 个

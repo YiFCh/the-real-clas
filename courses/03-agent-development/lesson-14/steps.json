@@ -1,0 +1,6 @@
+{
+  "layers": "list 1\nr3 arrival",
+  "inner": "str\ndict F4",
+  "collision": "{'parcel': 'K7'}\n[('parcel', 'F4'), ('parcel', 'K7')]",
+  "scope": "r3 True F4\nr4 False F4"
+}
