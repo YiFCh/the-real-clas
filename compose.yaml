@@ -1,0 +1,24 @@
+services:
+  database:
+    image: pgvector/pgvector:pg17
+    environment:
+      POSTGRES_USER: desk
+      POSTGRES_DB: desk
+      POSTGRES_PASSWORD: ${DESK_PASSWORD:?set DESK_PASSWORD}
+    ports: ["127.0.0.1:15439:5432"]
+    volumes: ["orders:/var/lib/postgresql/data"]
+    healthcheck:
+      test: ["CMD-SHELL","pg_isready -U desk"]
+      interval: 3s
+      timeout: 2s
+      retries: 15
+  cache:
+    image: redis:7.4-alpine
+    ports: ["127.0.0.1:16389:6379"]
+    healthcheck:
+      test: ["CMD","redis-cli","ping"]
+      interval: 3s
+      timeout: 2s
+      retries: 15
+volumes:
+  orders:
