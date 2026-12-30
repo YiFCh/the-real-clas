@@ -8,5 +8,6 @@ RUN --mount=type=bind,target=/context \
     else pip install --no-cache-dir -r requirements.txt; fi && pip check
 RUN mkdir /data && chown 10001:10001 /data
 COPY --chmod=644 workbench/*.py ./workbench/
+RUN chmod 755 /app/workbench
 USER 10001:10001
 CMD ["uvicorn","workbench.launch:application","--factory","--host","0.0.0.0","--port","8000","--no-access-log"]
