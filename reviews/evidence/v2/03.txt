@@ -1,0 +1,16 @@
++ python -V
+Python 3.12.14
++ python -m reviews.independent 03
+  已拦截 每轮清空名单 ← test_mixed
+  已拦截 混入零件批次 ← test_empty
+  已拦截 只数行数 ← test_mixed
+03 参考行为 2 组，演进 2 步，负对照 3 个
++ python -m reviews.independent 03 solutions/lesson-03/independent.py
+03 作答行为检查 2 组通过，独写与现场变更另验。
++ /workspace/scratch/venv314/bin/python -V
+Python 3.14.10
++ /workspace/scratch/venv314/bin/python -m reviews.independent 03
+  已拦截 每轮清空名单 ← test_mixed
+  已拦截 混入零件批次 ← test_empty
+  已拦截 只数行数 ← test_mixed
+03 参考行为 2 组，演进 2 步，负对照 3 个
