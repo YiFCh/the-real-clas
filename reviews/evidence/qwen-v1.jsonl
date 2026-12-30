@@ -1,0 +1,8 @@
+["A7 发货了吗？请回电", "{\n  \"intent\": \"shipment\",\n  \"order_id\": null,\n  \"needs_callback\": true\n}", [true, false, true, false]]
+["不用给我打电话。订单 B2 能退货吗？", "{\n  \"intent\": \"unknown\",\n  \"order_id\": null,\n  \"needs_callback\": true\n}", [false, false, false, false]]
+["想退货，麻烦电话联系我", "{\n  \"intent\": \"return\",\n  \"order_id\": null,\n  \"needs_callback\": true\n}", [true, true, true, true]]
+["明天会下雨吗", "{\n  \"intent\": \"unknown\",\n  \"order_id\": null,\n  \"needs_callback\": true\n}", [true, true, false, false]]
+["查 A7 发货进度，不用回电", "{\n  \"intent\": \"shipment\",\n  \"order_id\": null,\n  \"needs_callback\": true\n}", [true, false, false, false]]
+["可以帮我看看发货了没有", "{\n  \"intent\": \"shipment\",\n  \"order_id\": null,\n  \"needs_callback\": true\n}", [true, true, false, false]]
+["A7 发货了吗？", ["query_order"], "未发货。", [true, true, false, false]]
+["订单 A7 预计哪天到？", ["query_eta"], "待更新", [true, true, true, true]]
