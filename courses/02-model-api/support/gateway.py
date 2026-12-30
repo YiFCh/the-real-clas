@@ -18,7 +18,9 @@ def request(config, messages):
 def live(messages):
     config = settings(os.environ)
     start = time.perf_counter()
-    result = reply(unpack(request(config, messages)))
+    packet = request(config, messages)
+    data = unpack(packet)
+    result = reply(data)
     elapsed = time.perf_counter() - start
     print("真实请求耗时毫秒", round(elapsed * 1000))
     return result

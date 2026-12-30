@@ -4,3 +4,6 @@ if isinstance(rows, list):
     if len(rows) > 0:
         value = rows[0].get("value")
         print(value.strip())
+
+print(not [])
+print(not ["x"])

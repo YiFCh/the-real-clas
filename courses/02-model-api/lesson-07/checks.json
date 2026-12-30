@@ -1,5 +1,5 @@
 {
   "env.py": "True",
-  "config.py": "red\nsmall\nTrue",
+  "config.py": "red\nsmall\nTrue\nTrue\nFalse",
   "-m support.settings": "缺少接口凭据\nqwen-plus-latest"
 }

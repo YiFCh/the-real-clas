@@ -26,7 +26,11 @@ get 有键取值，缺键取第二个参数。strip 去两端空白。os.environ
 red
 small
 True
+True
+False
 ```
+
+空文本在条件里为假，not 取反后为真。非空文本正好相反。
 
 ### 先让失败路径可控
 

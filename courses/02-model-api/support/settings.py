@@ -1,6 +1,3 @@
-import os
-
-
 def settings(env):
     key = env.get("DASHSCOPE_API_KEY", "").strip()
     if not key:

@@ -50,7 +50,7 @@ True
 
 ## 交给坐席之前
 
-**在个人副本记录一次修复**　先用 `git status --short` 看改动，再把 shift.json 最后一条的分钟改成 8，用 `git diff -- lesson-06/shift.json` 看未暂存差异。重跑应为 12。用 `git add lesson-06/shift.json` 选中该文件，`git diff --cached` 检查将要提交的差异。只在自己的练习分支且仅包含合成样本时用 `git commit -m "补充交班样本"` 保存快照。ZIP 无历史，练习 Git 用克隆副本。不要提交 answers、密钥和客户文件。
+**在个人副本记录一次修复**　先用 `git status --short` 确认在干净的个人克隆中，`git switch -c exercise-shift` 新建练习分支。用 `Copy-Item lesson-06/shift.json lesson-06/sandbox.json` 复制出一份合成样本，若同名文件已存在请换名。用 `git add lesson-06/sandbox.json` 暂存初始样本。只把 sandbox.json 最后一条分钟改成 8，`git diff -- lesson-06/sandbox.json` 比较工作区与暂存内容。用 `python -c "from support.batch import from_file; print(from_file('lesson-06/sandbox.json'))"` 直接执行引号里的两条语句，分号用于同一行分隔。应得到 12。再次 add，`git diff --cached` 核对将要提交的内容，确认仅包含合成样本才用 `git commit -m "补充交班样本"` 保存。保留原 shift.json，回归仍应得到 6。ZIP 无历史，练习 Git 用克隆副本。不要提交 answers、密钥和客户文件。
 
 ## 合上示例做五个任务
 

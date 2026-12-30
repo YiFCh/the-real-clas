@@ -31,7 +31,7 @@ http.client 是标准库。HTTPConnection 根据主机、端口和超时秒数�
 
 ### 第一次真正发送
 
-127.0.0.1 只到本机，端口由系统分配。start_demo 是配套测试服务器，内部实现暂不用读。POST 表示提交数据，路径 /demo 指明操作。request 负责发送，getresponse 等待响应并取得状态码，read 取正文，decode 把字节转回文本。改路径为 /other 会得到 404。
+127.0.0.1 只到本机，端口由系统分配。start_demo 是配套测试服务器，内部实现暂不用读。POST 表示提交数据，路径 /demo 指明操作。request 负责发送，getresponse 等待响应并取得状态码，read 取正文，decode 把字节转回文本。改路径为 /other 会得到 404。做副本时把 local.py 和 local_server.py 一起复制到 answers，保证 from 导入能找到同伴。服务器源码是配套测试工具，不要求先读。
 
 [lesson-08/local.py](../lesson-08/local.py)　`python lesson-08/local.py`
 

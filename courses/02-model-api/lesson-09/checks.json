@@ -1,5 +1,5 @@
 {
-  "read.py": "蓝",
+  "read.py": "蓝\nTrue\nFalse",
   "clock.py": "[]\nTrue\n125",
   "-m support.protocol": "{'model': 'offline', 'messages': [{'role': 'user', 'content': 'A7 发货了吗？请回电'}], 'max_tokens': 150}",
   "-m support.sample": "{'text': '需要查单', 'model': 'offline-v1', 'usage': {'total_tokens': 24}}",

@@ -14,7 +14,11 @@
 
 ```text
 蓝
+True
+False
 ```
+
+空列表作为条件是假，not [] 为真。非空列表作条件为真。
 
 ### 区分启动参数与计时
 
@@ -30,7 +34,7 @@ True
 
 ### 先定输入和输出契约
 
-API 是程序之间约定的调用方式。model 指定模型，messages 按时间保存角色和内容，user 代表提问者，assistant 是模型，max_tokens 限制生成长度。只读第一候选，先判类型再取值。空回复和截断不能交付。顶层 usage 是服务返回的用量信息，缺失时保留 None，不推算费用。
+API 是程序之间约定的调用方式。model 指定模型，messages 按时间保存角色和内容，user 代表提问者，assistant 是模型，max_tokens 限制生成长度。只读第一候选，先判类型再取值。finish_reason 是结束原因，当前只接受 stop，空回复和截断不能交付。顶层 usage 是服务返回的用量信息，缺失时保留 None，不推算费用。
 
 [support/protocol.py](../support/protocol.py)　`python -m support.protocol`
 
@@ -50,7 +54,7 @@ API 是程序之间约定的调用方式。model 指定模型，messages 按时�
 
 ### 替换输入来源，保留解析器
 
-先读最下面。参数精确匹配才走 live，否则直接读取固定样本。live 读取配置并计时。把嵌套调用按内到外拆成三行，request 返回 HTTP 状态和字节，unpack 得到字典，reply 产出可供下一步使用的记录。Authorization 头携带 Bearer 凭据，只发往固定主机。OSError 处理网络故障，HTTPException 处理协议异常。失败不打印原始响应。
+先读最下面。参数精确匹配才走 live，否则直接读取固定样本。live 读取配置并计时。先看拆开的三行，request 返回 HTTP 状态和字节，unpack 得到字典，reply 产出可供下一步使用的记录。熟悉返回去向后可合成 `reply(unpack(request(config, messages)))`，先求最里面的调用。Authorization 头携带 Bearer 凭据，只发往固定主机。OSError 处理网络故障，HTTPException 处理协议异常。失败不打印原始响应。
 
 [support/gateway.py](../support/gateway.py)　`python -m support.gateway`
 
