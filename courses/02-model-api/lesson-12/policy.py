@@ -9,3 +9,7 @@ def transient(code):
 for code in [401, 429, 503]:
     print(transient(code), code in [429, 503])
 print(None is None)
+
+print(True == 1)
+print(type(True) is not int)
+print(type(1.0) is not int)

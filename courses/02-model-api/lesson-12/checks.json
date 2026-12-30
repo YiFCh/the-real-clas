@@ -1,6 +1,6 @@
 {
   "call.py": "6\n[1, 2]",
-  "policy.py": "False False\nTrue True\nTrue True\nTrue",
+  "policy.py": "False False\nTrue True\nTrue True\nTrue\nTrue\nTrue\nTrue",
   "-m support.decision": "{'state': '响应异常'}",
   "-m support.service": "{'state': '次数耗尽'}\n[{'attempt': 1, 'code': 503}, {'attempt': 2, 'code': 503}]",
   "-m support.desk": "离线重放 {'state': '待人工确认', 'draft': {'order_id': 'A7', 'intent': 'shipment'}, 'model': 'offline-v1', 'usage': {'total_tokens': 24}}\n[{'attempt': 1, 'code': 200}]"

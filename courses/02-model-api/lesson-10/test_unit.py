@@ -18,6 +18,11 @@ class Context(unittest.TestCase):
         self.assertEqual(work.select(rows,2),["A7","ok"])
         self.assertEqual(rows,original)
 
+    def test_different_rows(self):
+        from fields import measure
+        self.assertEqual(measure([{"order_id":"A7"},{"intent":"shipment"}]),[2,0,1,1,0])
+        self.assertEqual(measure([]),[0,0,0,0,0])
+
     def test_blank(self):
         self.assertEqual(work.select([{"ticket":1,"text":" "},{"ticket":1,"text":" A7 "}],1), ["A7"])
 

@@ -1,3 +1,4 @@
+import json
 from pydantic import ValidationError
 from support.protocol import reply
 from support.schema import parse
@@ -16,8 +17,10 @@ def decide(packet, allowed):
         if issue["type"] == "missing":
             return {"state": "缺字段"}
         return {"state": "字段非法"}
-    except ValueError:
+    except json.JSONDecodeError:
         return {"state": "内容格式错误"}
+    except ValueError:
+        return {"state": "字段非法"}
     if draft["order_id"] is None:
         return {"state": "待澄清"}
     if draft["order_id"] != allowed:

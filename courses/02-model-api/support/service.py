@@ -3,6 +3,8 @@ from support.decision import decide
 
 
 def process(fetch, allowed, limit, events):
+    if type(limit) is not int:
+        return {"state": "预算无效"}
     if limit not in [1, 2]:
         return {"state": "预算无效"}
     for attempt in range(1, limit + 1):

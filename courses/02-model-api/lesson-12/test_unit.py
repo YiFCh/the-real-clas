@@ -40,6 +40,17 @@ class Flow(unittest.TestCase):
         process(fetch, "A7", 0, [])
         fetch.assert_not_called()
 
+    def test_invalid_budget_never_sends(self):
+        for limit in [True, False, 1.0, 2.0, -1, 0, 3, "1", None]:
+            fetch = Mock()
+            self.assertEqual(process(fetch,"A7",limit,[]),{"state":"预算无效"})
+            fetch.assert_not_called()
+
+    def test_blank_identifier(self):
+        fetch = Mock(return_value=body('{"order_id":" ","intent":"return"}'))
+        self.assertEqual(process(fetch,"A7",2,[]),{"state":"字段非法"})
+        fetch.assert_called_once()
+
     def test_fake_online(self):
         with patch.dict(os.environ,DASHSCOPE_API_KEY="demo-only"),patch("http.client.HTTPSConnection") as ctor:
             conn = ctor.return_value

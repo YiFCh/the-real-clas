@@ -9,7 +9,7 @@
 3. 讲师视角 · 知识衔接　沿用 09 的消息结构，把字段约定交给 11。
 4. 面试官视角 · 就业与面试　解释正确标签与正确订单独立统计，回放输入查错。
 
-- 代码与运行　在 `courses/02-model-api` 执行 `python check.py 10`。Linux Python 3.12、3.14 的 4 个程序输出与 [checks.json](../courses/02-model-api/lesson-10/checks.json) 一致，3 项测试通过。
+- 代码与运行　在 `courses/02-model-api` 执行 `python check.py 10`。Linux Python 3.12、3.14 的 5 个程序输出与 [checks.json](../courses/02-model-api/lesson-10/checks.json) 一致，4 项测试通过。
 - 独立实践　实现 select(rows, ticket)，返回匹配 ticket 的 text 列表，保持顺序，忽略空白，文本去两端空白。输入保证字段齐全，不能改写 rows。 仅验证参考解。
 - 文档完整性　入口给出命令、输出、错误变式和下一个业务问题。终端说明见[项目入口](../courses/02-model-api/README.md)。
 
@@ -18,3 +18,5 @@
 试学复测 待真实独写和换题
 
 关键技术验收 已验证离线行为，Windows 和涉及的真实服务另验。
+
+复核返工　独立 AI 复查指出只统计意图不足。增加逐字段计数和两列分别正确但整行零命中的反例。
