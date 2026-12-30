@@ -1,0 +1,57 @@
+name: Course checks
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.12", "3.14"]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+          cache: pip
+          cache-dependency-path: requirements.txt
+      - run: python -m pip install -r requirements.txt
+      - run: python ci/check.py
+  candidate:
+    needs: verify
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install -r requirements.txt
+      - run: docker build -t course-desk:candidate .
+      - name: Check recovery across recreations
+        shell: bash
+        run: |
+          set -eu
+          export DESK_IMAGE=course-desk:candidate
+          export DESK_SECRET="$(openssl rand -hex 32)"
+          export COMPOSE_FILE=compose.desk.yaml
+          trap 'docker compose down' EXIT
+          docker compose up -d --wait
+          mkdir -p .runtime
+          python -m workbench.smoke start
+          curl -fsS http://127.0.0.1:18087/health
+          docker compose up -d --wait --force-recreate
+          curl -fsS http://127.0.0.1:18087/health
+          python -m workbench.smoke confirm
+          python -m workbench.smoke again
