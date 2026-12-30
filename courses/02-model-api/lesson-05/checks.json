@@ -1,0 +1,6 @@
+{
+  "trace.py": "缺键\n坏数字\n2",
+  "guard.py": "类型",
+  "count.py": "4",
+  "-m support.totals": "{'total': 4, 'errors': [[2, '缺键'], [3, '坏数字']]}"
+}
