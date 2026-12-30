@@ -1,0 +1,6 @@
+{
+  "equal.py": "False\nTrue\nTrue\n4",
+  "contrast.py": "[{'role': 'user', 'content': '它发货了吗'}]\n[{'role': 'user', 'content': '上次查 B2'}, {'role': 'user', 'content': '现在查 A7'}, {'role': 'user', 'content': '它发货了吗'}]\n[{'role': 'user', 'content': '现在查 A7'}, {'role': 'user', 'content': '它发货了吗'}]",
+  "-m support.prompt": "system\n现在查 A7\n它发货了吗",
+  "score.py": "2 / 3"
+}
