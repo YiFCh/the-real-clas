@@ -1,0 +1,5 @@
+订单 A7 发货了吗，退货期限是多久？ Completion(raw='{"tools":["shipping"],"order_id":"A7","callback":false}', model='qwen-local', tokens=295) tools=['shipping'] order_id='A7' callback=False
+不问运费，只问退货有几天 Completion(raw='{"tools":["returns"],"order_id":"N12345","callback":false}', model='qwen-local', tokens=296) tools=['returns'] order_id='N12345' callback=False
+不想退货，能查查 B2 发货了吗 Completion(raw='{"tools":["shipping"],"order_id":"B2","callback":false}', model='qwen-local', tokens=294) tools=['shipping'] order_id='B2' callback=False
+帮我转人工 Completion(raw='{"tools":["handoff"],"order_id":"E5","callback":false}', model='qwen-local', tokens=287) tools=['handoff'] order_id='E5' callback=False
+Completion(raw='{\n  "status": "未发货",\n  "citations": [\n    "N2",\n    "未拆封商品签收后7天内可退货。"\n  ]\n}', model='qwen-local', tokens=163)

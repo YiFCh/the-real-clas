@@ -1,0 +1,8 @@
++ python -V
+Python 3.12.14
++ python -m pytest -q projects/desk/tests/test_model.py
+...............                                                          [100%]
+15 passed in 0.92s
++ /workspace/scratch/venv314/bin/python -m pytest -q projects/desk/tests/test_model.py
+...............                                                          [100%]
+15 passed in 0.59s
