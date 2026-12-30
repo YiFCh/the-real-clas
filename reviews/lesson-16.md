@@ -1,6 +1,6 @@
 # 16｜手写一个有停止条件的 Agent
 
-[讲义](../courses/03-agent-development/lesson-16/README.md) · [实验](../courses/03-agent-development/lesson-16/experiment.py) · [断言](../courses/03-agent-development/lesson-16/check.py) · [项目模块](../workbench/loop.py)
+[讲义](../courses/03-agent-development/lesson-16/README.md) · [实验](../courses/03-agent-development/lesson-16/experiment.py) · [断言](../courses/03-agent-development/lesson-16/regression.py) · [项目模块](../workbench/loop.py)
 
 作者按[七项权重](README.md)自查，以下运行结果只适用于课程样例。
 
@@ -10,7 +10,7 @@
 4. 面试官视角 · 就业与面试　为何框架的最大步数不够？图的一个节点可以调用多次接口，预算必须检查到具体动作之前。
 
 - 代码与运行　`python -m reviews.workshop 16` 核对实验输出和 2 组断言。测试覆盖 `budget`、`repeated`。
-- 独立实践　[分离参考](../solutions/lesson-16/work.py)验证如下任务。写 count(trace)，只统计 query_order 与 query_eta 两种实际成功的动作。
+- 独立实践　[分离参考](../solutions/lesson-16/legacy.py)验证如下任务。写 count(trace)，只统计 query_order 与 query_eta 两种实际成功的动作。
 - 文档完整性　入口含运行路径与可证伪的故障实验。用新编号再提完全相同的动作。若只比较编号，就会多查询一次。再将上限设为零，连第一条建议也不应读取。
 
 复核分数 待逐项复评
@@ -18,3 +18,18 @@
 试学复测 待无提示改题与反馈
 
 关键技术验收 离线样例已验，真实服务、系统和未测边界以阶段记录为准。
+
+## V2 作者复核｜让手写执行器在下一次读取之前停住
+
+**首版缺口**　首版作答只统计成功次数。预算、同名键和拒绝路径由 test_budget 调工作台，学员从未写过循环也能交卷。
+
+1. 学生视角（可理解性 25）　[分步运行](../courses/03-agent-development/lesson-16/steps.py)的第一处观察是“为什么不能先取完所有建议”。iter 返回迭代器，每次 next 才取下一项。双参数版第二个值只在耗尽时返回。真实来源可能在读取时调用模型，转换成 list 会提前取完，甚至永远不结束。
+2. 工程视角（技术正确性 20、代码与运行 15）　[检查](../courses/03-agent-development/lesson-16/check.py)直接执行作答。[负对照](../solutions/lesson-16/mutations.py)覆盖布尔也当额度、坏建议不扣费、只比编号、只比业务动作、总是空历史、丢弃失败回执。用 `python -m reviews.workshop 16` 复测，[原始输出](evidence/v2/16.txt)区分参考与显式传入文件。后者仍使用教师制作的样本。
+3. 讲师视角（知识衔接 15、独立实践 10）　14 和 15 交付的是单条约定。本次将它们作为参数传进来。17 会把涉及写入的确认放到只读循环之外。 [空白题](../courses/03-agent-development/lesson-16/practice.md)再换条件。不同动作改成不同价格。给定下一项价格未知时，先说明是否允许读取建议、是否允许执行。补测余额不足时没有工具副作用。
+4. 面试官视角（就业与面试 10、文档完整性 5）　[复盘](../solutions/lesson-16/README.md#v2)追问。为什么限制图步数仍会超额？节点内部可能多次调用模型或工具。应按被消耗的资源设置不同的计数点，保留每次尝试的证据。
+
+以上数字为原权重。未据自动运行评分。无提示独写、试学复测、目标系统与正式逐项复核待核。
+
+首跑“布尔也当额度”变异收到未配置的 Mock，取编号报 TypeError，不能据此计为拦截。现给替身完整、合法的解码和回执。若错误地放行 True，执行可继续，最终必须由缺少 ValueError 的断言拒绝。前后两轮均保留在单课输出中。
+
+第二轮发现重复动作的哨兵是字符串。错误实现越过第二项后会在第三条崩溃，改为完整合法的第三条建议。现在应在发送次数断言处暴露多发，检查顺序和剩余额度。

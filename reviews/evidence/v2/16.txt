@@ -1,0 +1,75 @@
++ python -V
+Python 3.12.14
++ python -m reviews.workshop 16
+16 首版示例回归 2
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/workspace/the-real-clas/reviews/workshop.py", line 66, in <module>
+    main()
+  File "/workspace/the-real-clas/reviews/workshop.py", line 59, in main
+    verify(folders[args.code], args.answer)
+  File "/workspace/the-real-clas/reviews/workshop.py", line 42, in verify
+    independent(folder)
+  File "/workspace/the-real-clas/reviews/independent.py", line 133, in verify
+    rejected = check_mutations(solution, tests, script)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/the-real-clas/reviews/independent.py", line 106, in check_mutations
+    tests[name](mutant)
+  File "/workspace/the-real-clas/courses/03-agent-development/lesson-16/check.py", line 15, in test_stop
+    w.run(stream(),bad,decode,send)
+  File "/workspace/the-real-clas/solutions/lesson-16/work.py", line 21, in run
+    key = item["id"]
+          ~~~~^^^^^^
+TypeError: 'Mock' object is not subscriptable
++ python -V
+Python 3.12.14
++ python -m reviews.workshop 16
+16 首版示例回归 2
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/workspace/the-real-clas/reviews/workshop.py", line 66, in <module>
+    main()
+  File "/workspace/the-real-clas/reviews/workshop.py", line 59, in main
+    verify(folders[args.code], args.answer)
+  File "/workspace/the-real-clas/reviews/workshop.py", line 42, in verify
+    independent(folder)
+  File "/workspace/the-real-clas/reviews/independent.py", line 133, in verify
+    rejected = check_mutations(solution, tests, script)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/the-real-clas/reviews/independent.py", line 106, in check_mutations
+    tests[name](mutant)
+  File "/workspace/the-real-clas/courses/03-agent-development/lesson-16/check.py", line 51, in test_repeat
+    got = w.run(source,3,lambda msg,used: msg,sent)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/the-real-clas/solutions/lesson-16/work.py", line 21, in run
+    key = item["id"]
+          ~~~~^^^^^^
+TypeError: string indices must be integers, not 'str'
+  已拦截 布尔也当额度 ← test_stop
+  已拦截 坏建议不扣费 ← test_stop
++ python -V
+Python 3.12.14
++ python -m reviews.workshop 16
+16 首版示例回归 2
+  已拦截 布尔也当额度 ← test_stop
+  已拦截 坏建议不扣费 ← test_stop
+  已拦截 只比编号 ← test_repeat
+  已拦截 只比业务动作 ← test_repeat
+  已拦截 总是空历史 ← test_order
+  已拦截 丢弃失败回执 ← test_failed_receipt
+16 参考行为 4 组，演进 4 步，负对照 6 个
++ python -m reviews.workshop 16 solutions/lesson-16/work.py
+16 作答行为检查 4 组通过，独写与现场变更另验。
++ /workspace/scratch/venv314/bin/python -V
+Python 3.14.10
++ /workspace/scratch/venv314/bin/python -m reviews.workshop 16
+16 首版示例回归 2
+  已拦截 布尔也当额度 ← test_stop
+  已拦截 坏建议不扣费 ← test_stop
+  已拦截 只比编号 ← test_repeat
+  已拦截 只比业务动作 ← test_repeat
+  已拦截 总是空历史 ← test_order
+  已拦截 丢弃失败回执 ← test_failed_receipt
+16 参考行为 4 组，演进 4 步，负对照 6 个

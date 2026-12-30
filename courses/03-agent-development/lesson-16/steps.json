@@ -1,0 +1,6 @@
+{
+  "pull": "m1\nm2\n结束",
+  "boundary": "a 0\n未消费 b",
+  "effect": "False True\nTrue False\nFalse False",
+  "charge": "澄清 1"
+}
