@@ -1,0 +1,40 @@
+# G01｜把查单和回执接成两节点图
+
+先把固定查单路径接进真实 LangGraph。模型建议仍由程序构造，便于观察框架究竟替你管理了什么。
+
+**先试写**　写 show(code)，调用 build 后返回 [回执编号, 文本, 剩余额度]，初始额度 1。 已能独写就用下方反例复测，否则先做最小实验。[环境与作答说明](../../../workbench/README.md)适用于本课。全部命令在仓库根执行。
+
+## 先单独验证机制
+
+TypedDict 给字典键加类型说明，不执行值校验。HumanMessage 把用户文本放进对象。AIMessage 对应助手，ToolMessage 对应执行结果。
+
+[打开实验](experiment.py)　`python courses/03-agent-development/lesson-G01/experiment.py`
+
+```text
+蓝
+human
+```
+
+## 从业务要求推到程序
+
+先只写 propose 和 query 两个普通函数。plan 读 code，给出调用 c1。LangChain 的 args 已是字典，不能再 loads。StructuredTool 从带注解的现有函数推导参数，invoke 交给 status。read 只更新 reply 和 left，未返回的 code 由框架保留。START 和 END 是虚拟端点，add_edge 定顺序，compile 生成可运行图，invoke 输入初值。预期 c1 未发货 0。
+
+[本课实现](../../../workbench/first_graph.py)　`python -m workbench.first_graph`
+
+**故障实验**　先把 left 改成 0。若删掉 query 前的检查就会多执行一次。
+
+**交付边界**　固定身份仅供本地练习，工具不暴露任意账号参数。15 的原始协议与这里的消息对象不可直接混用。
+
+## 独立交付
+
+1. 基础　哪些键由 plan 新增？
+2. 模仿　把编号换为 B2。
+3. 独立　写 show(code)，调用 build 后返回 [回执编号, 文本, 剩余额度]，初始额度 1。
+4. 排错　重现上面的故障，保留输入、第一处分歧和修复后证据。
+5. 拓展　把人工构造的消息接到 18 的真实结果。
+
+把第 3 题写入 `answers/G01.py`，运行 `python -m reviews.workshop G01 answers/G01.py`。过关需通过测试、解释失败路径、换一组输入独立复测。
+
+[分题参考与面试追问](../../../solutions/lesson-G01/README.md) · [技术复核](../../../reviews/lesson-G01.md)
+
+S03 把固定边改成条件路由。
