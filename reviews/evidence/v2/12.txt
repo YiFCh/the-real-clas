@@ -1,0 +1,40 @@
++ python -V
+Python 3.12.14
++ python -m reviews.independent 12
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/workspace/the-real-clas/reviews/independent.py", line 157, in <module>
+    main()
+  File "/workspace/the-real-clas/reviews/independent.py", line 148, in main
+    verify(lessons[args.code], args.answer)
+  File "/workspace/the-real-clas/reviews/independent.py", line 133, in verify
+    rejected = check_mutations(solution, tests, script)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/the-real-clas/reviews/independent.py", line 106, in check_mutations
+    tests[name](mutant)
+  File "/workspace/the-real-clas/courses/02-model-api/lesson-12/independent/check.py", line 9, in test_limits
+    assert w.route(fetch,parse,"A7",n,events) == {"state":"预算无效"}
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/the-real-clas/solutions/lesson-12/independent.py", line 4, in route
+    for attempt in range(1, limit + 1):
+                   ^^^^^^^^^^^^^^^^^^^
+TypeError: 'float' object cannot be interpreted as an integer
++ python -V
+Python 3.12.14
++ python -m reviews.independent 12
+  已拦截 让 True 触发请求 ← test_limits
+  已拦截 多试一次 ← test_transient
+  已拦截 擅自重试限流 ← test_stop
+  已拦截 越权返回草稿 ← test_scope
+12 参考行为 4 组，演进 3 步，负对照 4 个
++ python -m reviews.independent 12 solutions/lesson-12/independent.py
+12 作答行为检查 4 组通过，独写与现场变更另验。
++ /workspace/scratch/venv314/bin/python -V
+Python 3.14.10
++ /workspace/scratch/venv314/bin/python -m reviews.independent 12
+  已拦截 让 True 触发请求 ← test_limits
+  已拦截 多试一次 ← test_transient
+  已拦截 擅自重试限流 ← test_stop
+  已拦截 越权返回草稿 ← test_scope
+12 参考行为 4 组，演进 3 步，负对照 4 个

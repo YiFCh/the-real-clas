@@ -1,0 +1,5 @@
+{
+  "budget": "1 True\n2 False",
+  "record": "[{'attempt': 1, 'code': 'timeout'}]",
+  "scope": "{'state': '拦截'}"
+}

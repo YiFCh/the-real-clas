@@ -1,5 +1,7 @@
 # 12｜把失败分流，交付一份可核对的草稿
 
+**独写入口**　[交付带预算、失败分流和回电标记的草稿流程](practice.md)。熟悉本课时先做需求，卡住再看下面的推导。下文原练习保留作分项训练。
+
 同事遇到空白回复就反复重发，费用增加却仍拿不到结果。改成三步，先决定是否允许重试，再核对协议和授权范围，最后只向坐席展示候选草稿。
 
 **进场短任务**　写下 401、503、空消息、少 intent 各自应停在哪里。需要时回看 [08 传输](../lesson-08/README.md)、[09 协议](../lesson-09/README.md)、[11 字段](../lesson-11/README.md)。
@@ -101,3 +103,44 @@ fetch 是已准备好参数的发送函数，只会返回 send 的包或抛出�
 [参考与追问](../../../solutions/lesson-12/README.md) · [本课审查](../../../reviews/lesson-12.md)
 
 S01 开始比较两个只读查询为什么会彼此等待。
+
+## V2 · 先管尝试次数，再交付最少信息
+
+把 08 的状态、09 的候选、11 的三字段校验接起来。先写下各分支的可观察副作用，再处理 S01 的并发。
+
+[打开分步程序](independent/steps.py)。每一步都从仓库根单独运行，先预测输出。
+
+### 1　两次尝试和两次重试差多少
+
+`python courses/02-model-api/lesson-12/independent/steps.py budget`
+
+range 不含右端点。上限 2 含首次请求，第二次已经没有剩余额度，不允许额外再发一次。
+
+```text
+1 True
+2 False
+```
+
+### 2　异常也消耗一次机会
+
+`python courses/02-model-api/lesson-12/independent/steps.py record`
+
+超时没有返回状态，所以先把它归成有限的错误类别。把记账放在两个分支之后，无论返回还是抛出已知异常都能留下摘要。
+
+```text
+[{'attempt': 1, 'code': 'timeout'}]
+```
+
+### 3　结构正确也不能自动转交
+
+`python courses/02-model-api/lesson-12/independent/steps.py scope`
+
+先检查允许范围，再决定返回结构。先构造完整响应再覆盖状态会留下不应返回的正文。
+
+```text
+{'state': '拦截'}
+```
+
+
+
+[回到独立题](practice.md) · [完成后复盘](../../../solutions/lesson-12/README.md#v2)
