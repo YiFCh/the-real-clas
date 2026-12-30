@@ -1,0 +1,16 @@
++ python -V
+Python 3.12.14
++ python -m reviews.independent 06
+  已拦截 悄悄覆盖旧文件 ← test_preserve
+  已拦截 把所有批次换成空列表 ← test_transfer
+  已拦截 忽略顶层结构 ← test_failure
+06 参考行为 3 组，演进 3 步，负对照 3 个
++ python -m reviews.independent 06 solutions/lesson-06/independent.py
+06 作答行为检查 3 组通过，独写与现场变更另验。
++ /workspace/scratch/venv314/bin/python -V
+Python 3.14.10
++ /workspace/scratch/venv314/bin/python -m reviews.independent 06
+  已拦截 悄悄覆盖旧文件 ← test_preserve
+  已拦截 把所有批次换成空列表 ← test_transfer
+  已拦截 忽略顶层结构 ← test_failure
+06 参考行为 3 组，演进 3 步，负对照 3 个

@@ -13,7 +13,7 @@
 
 |阶段|已完成 V2 研发复测|待整改或复测|
 |---|---|---|
-|一 Python|01 02 03 04 X01 05|06|
+|一 Python|01 02 03 04 X01 05 06|无|
 |二 模型|无|07 08 09 X02 10 11 12 S01 S02|
 |三 Agent|G01|13 14 15 16 17 18 S03 G02 S04|
 |四 RAG|无|19 X03 20 21 22 23 24 S05 S06|
@@ -39,3 +39,4 @@
 - 上一已核 bf2a5369ca36b1c09cbf224d597c9b8f05d0e534。本次 [04 检查与修订](../reviews/lesson-04.md)、[单课](../reviews/evidence/v2/04.txt)、[全量](../reviews/evidence/v2/ci-04.txt) 已复跑并一起提交。下步 X01 验会话分支和最小字段传递。
 - 上一已核 2845c15cacbc60482f7fadc02995f50cf4620cf0。本次 [X01 检查与修订](../reviews/lesson-X01.md)、[单课](../reviews/evidence/v2/X01.txt)、[全量](../reviews/evidence/v2/ci-X01.txt) 已复跑并一起提交。下步 05 按行定位无效值并保留批次统计。
 - 上一已核 c2a700048e1d46a522c284d4ff4f647bcfc7e871。本次 [05 检查与修订](../reviews/lesson-05.md)、[单课](../reviews/evidence/v2/05.txt)、[全量](../reviews/evidence/v2/ci-05.txt) 已复跑并一起提交。下步 06 接入真实文件与 05 汇总函数。
+- 上一已核 4dcb49845cc4a64a8a9d9c78bc8243e83f34c53e。本次 [06 检查与修订](../reviews/lesson-06.md)、[单课](../reviews/evidence/v2/06.txt)、[全量](../reviews/evidence/v2/ci-06.txt) 已复跑并一起提交。下步 阶段一联调 05 与 06 的实际作答，复跑双版本与失败测试。

@@ -1,5 +1,7 @@
 # 06｜用同一份文件重放交班故障
 
+仅在需要补这个机制时做。**独写入口**　[接收一份文件，交付可重放的班次报告](practice.md)。熟悉本课时先做需求，卡住再看下面的推导。下文原练习保留作分项训练。
+
 同事只说总时长少了两分钟。用合成 JSON 文件保留故障输入，区分整批读不了与只有几行无效。目标是复用 05，不复制它的循环。
 
 **进场短任务**　能从文件读出列表、导入函数并用 Git 看差异就做独立题。不了解入口判断先看 [05 的 entry](../lesson-05/entry.py)。
@@ -69,3 +71,46 @@ True
 [参考与追问](../../../solutions/lesson-06/README.md) · [本课审查](../../../reviews/lesson-06.md)
 
 桥接完成。下一步 07 隔离项目配置，让没有凭据的同事也能安全演示。
+
+## V2 · 文件边界、回调与防覆盖
+
+沿用 05 的 audit 并让调用者决定使用哪套统计规则。先校验文件结构，再让行内错误留在报告，下一阶段照此区分网络、格式和字段错误。
+
+[打开分步程序](independent/steps.py)。每一步都从仓库根单独运行，先预测输出。
+
+### 1　参数为什么可以是另一个函数
+
+`python courses/02-model-api/lesson-06/independent/steps.py passfn`
+
+传入 count 时没有括号，函数本身被交给形参 check。进入 accept 之后才用括号执行，整数 2 先回到 accept 再传给 print。替换统计办法时不必改读文件流程。
+
+```text
+2
+```
+
+### 2　把文本变成可检查的值
+
+`python courses/02-model-api/lesson-06/independent/steps.py json`
+
+同样能解析不代表同样能逐行处理。第二个值是字典，直接遍历会读到键。第三个文本连合法值都没有。JSONDecodeError 属于 ValueError。
+
+```text
+True
+False
+解码失败
+```
+
+### 3　怎样避免第二次交接抹掉第一份证据
+
+`python courses/02-model-api/lesson-06/independent/steps.py create`
+
+TemporaryDirectory 创建独立练习目录，退出时回收。Path 用斜杠拼文件名。x 表示只创建新文件，第二次打开会失败。dump 和 load 接受文件对象，带 s 的 dumps 和 loads 对应字符串。文件存在检查和写入若分成两次，别的进程可能抢先创建文件。
+
+```text
+已有记录
+{'n': 8}
+```
+
+
+
+[回到独立题](practice.md) · [完成后复盘](../../../solutions/lesson-06/README.md#v2)
