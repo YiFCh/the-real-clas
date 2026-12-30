@@ -1,0 +1,16 @@
++ python -V
+Python 3.12.14
++ python -m reviews.independent X01
+  已拦截 只复制最外层 ← test_alias
+  已拦截 转交内部备注 ← test_minimum
+  已拦截 跨会话携带正文 ← test_minimum
+X01 参考行为 2 组，演进 3 步，负对照 3 个
++ python -m reviews.independent X01 solutions/lesson-X01/independent.py
+X01 作答行为检查 2 组通过，独写与现场变更另验。
++ /workspace/scratch/venv314/bin/python -V
+Python 3.14.10
++ /workspace/scratch/venv314/bin/python -m reviews.independent X01
+  已拦截 只复制最外层 ← test_alias
+  已拦截 转交内部备注 ← test_minimum
+  已拦截 跨会话携带正文 ← test_minimum
+X01 参考行为 2 组，演进 3 步，负对照 3 个
