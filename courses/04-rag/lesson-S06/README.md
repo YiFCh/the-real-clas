@@ -38,3 +38,5 @@ A7 运费
 [分题参考与面试追问](../../../solutions/lesson-S06/README.md) · [技术复核](../../../reviews/lesson-S06.md)
 
 25 开始让业务记录能在程序重启后恢复。
+
+[本阶段目录](../README.md) · [验收证据](../../../reviews/stage-04.md)

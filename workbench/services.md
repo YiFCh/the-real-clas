@@ -1,6 +1,6 @@
 # 本地服务实验
 
-只在自己的开发机用合成数据。Docker Desktop 启用 Linux 容器。compose.yaml 定义数据库、缓存和后续 API。服务仅向本机回环地址发布端口。数据库有命名卷，停止容器后保留记录。先运行 `docker compose version`。以下临时变量只适用于此终端。生成工具使用标准库随机数，不在命令中填写真实凭据。
+只在自己的开发机用合成数据。Docker Desktop 启用 Linux 容器。compose.yaml 定义数据库和缓存。[后续 API](deploy.md) 使用单独的编排文件。服务仅向本机回环地址发布端口。数据库有命名卷，停止容器后保留记录。先运行 `docker compose version`。以下临时变量只适用于此终端。生成工具使用标准库随机数，不在命令中填写真实凭据。
 
 ```powershell
 $env:DESK_PASSWORD = python -c "import secrets; print(secrets.token_hex(24))"

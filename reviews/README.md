@@ -1,6 +1,8 @@
 # 课程质量审查与整改对照
 
-当前按阶段连续研发。先查 [阶段一复核](stage-01.md) 与 [阶段二复核](stage-02.md)。下方 01–04 的起点调整与计数保留为上次审查历史。个人路径按[最新进度](../docs/progress.md)，免修已掌握内容。
+本轮增补 43 个实战单元。审查页由课程作者分四个视角检查，只有另有记录的部分进行了额外独立 AI 复核。学员反馈的第 15 课 91 分和第二阶段 90 分保留为外部反馈，未视为达标。
+
+[第三阶段](stage-03.md) · [第四阶段](stage-04.md) · [第五阶段](stage-05.md) · [第六阶段](stage-06.md) · [第七阶段](stage-07.md)。先查 [阶段一复核](stage-01.md) 与 [阶段二复核](stage-02.md)。下方 01–04 的起点调整与计数保留为上次审查历史。个人路径按[最新进度](../docs/progress.md)，免修已掌握内容。
 
 基线是 Git 版本 `fd7f9df`。[原第 15 课自评](lesson-15-baseline.md)保留 92 分。学员转述的第三方审查为 85 分，指出可理解性与衔接问题。未取得第三方评分明细，未把这次修订换算为新分数。
 
@@ -15,7 +17,7 @@
 
 ## 如何复跑
 
-按[模型项目入口](../courses/02-model-api/README.md)安装固定依赖，再从仓库根运行 `python reviews/verify.py`。已接入 `check.py` 和 `stage_check.py`，默认验收参考程序。本轮在 Linux 使用 CPython 3.12.14 和 3.14.10 分别运行。模型阶段需 Pydantic 2.13.4，其他阶段只用标准库，检查仓库相对路径、逐课审查记录、例子和题目参考。外链可用性与试学效果需另外核实。
+按[工作台入口](../workbench/README.md)安装仓库根固定依赖，再从仓库根运行 `python reviews/verify.py`。已接入 `check.py` 和 `stage_check.py`，默认验收参考程序。本轮在 Linux 使用 CPython 3.12.14 和 3.14.10 分别运行。模型阶段需 Pydantic 2.13.4，第三阶段起使用根目录 requirements.txt 中的框架和客户端，检查仓库相对路径、逐课审查记录、例子和题目参考。外链可用性与试学效果需另外核实。
 
 - `python courses/01-python-foundations/check_examples.py` 按讲义的代码与预期输出逐对执行，再核对每课 checks.json。共 25 段和 20 项脚本检查，包括故意失败。它们是同一个测试方法中的子检查。
 - `python courses/01-python-foundations/test_transfer.py -v` 用新输入验证 6 项行为。

@@ -37,3 +37,5 @@ SQLite 的 ? 是值占位符。驱动单独绑定元组。fetchone 取一行，f
 [分题参考与面试追问](../../../solutions/lesson-25/README.md) · [技术复核](../../../reviews/lesson-25.md)
 
 26 并发确认时原子写入工单和审计。
+
+[本阶段目录](../README.md) · [验收证据](../../../reviews/stage-05.md) · [下一课 26](../lesson-26/README.md)

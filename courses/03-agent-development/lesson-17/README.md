@@ -39,3 +39,5 @@ True
 [分题参考与面试追问](../../../solutions/lesson-17/README.md) · [技术复核](../../../reviews/lesson-17.md)
 
 18 将真实模型接入只读路径，确认仍独立。
+
+[本阶段目录](../README.md) · [验收证据](../../../reviews/stage-03.md) · [下一课 18](../lesson-18/README.md)

@@ -38,3 +38,5 @@ yield 产生一项后暂停，next 取下一项。async def 中含 yield 就是�
 [分题参考与面试追问](../../../solutions/lesson-S08/README.md) · [技术复核](../../../reviews/lesson-S08.md)
 
 S09 对昂贵的重复读取做短期缓存。
+
+[本阶段目录](../README.md) · [验收证据](../../../reviews/stage-05.md) · [下一课 S09](../lesson-S09/README.md)

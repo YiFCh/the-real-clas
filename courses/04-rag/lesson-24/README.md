@@ -38,3 +38,5 @@
 [分题参考与面试追问](../../../solutions/lesson-24/README.md) · [技术复核](../../../reviews/lesson-24.md)
 
 S05 用两种信号合并排序。
+
+[本阶段目录](../README.md) · [验收证据](../../../reviews/stage-04.md) · [下一课 S05](../lesson-S05/README.md)

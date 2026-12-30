@@ -39,3 +39,5 @@
 [分题参考与面试追问](../../../solutions/lesson-31/README.md) · [技术复核](../../../reviews/lesson-31.md)
 
 32 用 LangGraph 把相同读取装入身份验证后的服务。
+
+[本阶段目录](../README.md) · [验收证据](../../../reviews/stage-07.md) · [下一课 32](../lesson-32/README.md)

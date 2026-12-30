@@ -38,3 +38,5 @@
 [分题参考与面试追问](../../../solutions/lesson-A04/README.md) · [技术复核](../../../reviews/lesson-A04.md)
 
 A05 把两个独立读取交给分工明确的助手。
+
+[本阶段目录](../README.md) · [验收证据](../../../reviews/stage-06.md) · [下一课 A05](../lesson-A05/README.md)

@@ -9,7 +9,7 @@
 3. 讲师视角 · 知识衔接　G02 分开两个只读分支，练习合并。
 4. 面试官视角 · 就业与面试　如何验证迁移无回归？比较全状态、回执与实际调用数，不能只看最终文本。
 
-- 代码与运行　`python -m reviews.workshop S03` 核对实验输出和 2 组断言。测试覆盖 `parity`、`no_call`。
+- 代码与运行　`python -m reviews.workshop S03` 核对实验输出和 3 组断言。测试覆盖 `parity`、`no_call`。
 - 独立实践　[分离参考](../solutions/lesson-S03/work.py)验证如下任务。实现 run(s,queue)，调用图返回完整 session 字典，不改变输入。
 - 文档完整性　入口含运行路径与可证伪的故障实验。将 START 改为固定执行，空队列会访问不存在的第零项。恢复条件边。
 

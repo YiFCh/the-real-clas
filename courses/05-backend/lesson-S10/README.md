@@ -38,3 +38,5 @@ enqueue 以店铺和版本组成稳定编号，插入后检查内容一致性。
 [分题参考与面试追问](../../../solutions/lesson-S10/README.md) · [技术复核](../../../reviews/lesson-S10.md)
 
 A01 让两个客户端通过同一份工具协议查询。
+
+[本阶段目录](../README.md) · [验收证据](../../../reviews/stage-05.md)

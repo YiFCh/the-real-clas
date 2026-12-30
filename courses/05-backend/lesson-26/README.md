@@ -37,3 +37,5 @@ rollback 撤销本事务未提交的写。x if 条件 else y 表示条件成立�
 [分题参考与面试追问](../../../solutions/lesson-26/README.md) · [技术复核](../../../reviews/lesson-26.md)
 
 X04 对照 ORM 发出的 SQL。
+
+[本阶段目录](../README.md) · [验收证据](../../../reviews/stage-05.md) · [下一课 X04](../lesson-X04/README.md)

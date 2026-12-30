@@ -37,3 +37,5 @@ Counter 按出现次数计数，读取不存在的项得到零。不能只数成
 [分题参考与面试追问](../../../solutions/lesson-35/README.md) · [技术复核](../../../reviews/lesson-35.md)
 
 S12 用确定性回归阻止错误发布。
+
+[本阶段目录](../README.md) · [验收证据](../../../reviews/stage-07.md) · [下一课 S12](../lesson-S12/README.md)

@@ -37,3 +37,5 @@ thread_id 由服务端给每次审批分配唯一值。第一次触发 interrupt
 [分题参考与面试追问](../../../solutions/lesson-S04/README.md) · [技术复核](../../../reviews/lesson-S04.md)
 
 19 开始查退货政策，先找有效且可见的证据。
+
+[本阶段目录](../README.md) · [验收证据](../../../reviews/stage-03.md)

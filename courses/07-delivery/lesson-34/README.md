@@ -37,3 +37,5 @@ True /data desk.db
 [分题参考与面试追问](../../../solutions/lesson-34/README.md) · [技术复核](../../../reviews/lesson-34.md)
 
 S11 比较请求在不同节点停留的时间。
+
+[本阶段目录](../README.md) · [验收证据](../../../reviews/stage-07.md) · [下一课 S11](../lesson-S11/README.md)

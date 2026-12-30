@@ -38,3 +38,5 @@ dict(d,rev=2) 复制外层再替换字段。values() 只遍历字典值。
 [分题参考与面试追问](../../../solutions/lesson-22/README.md) · [技术复核](../../../reviews/lesson-22.md)
 
 23 只让可验证的原句出现在结果中。
+
+[本阶段目录](../README.md) · [验收证据](../../../reviews/stage-04.md) · [下一课 23](../lesson-23/README.md)

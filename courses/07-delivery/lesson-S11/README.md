@@ -37,3 +37,5 @@ P95 指按耗时升序排列后覆盖至少 95% 样本的值。这里使用向�
 [分题参考与面试追问](../../../solutions/lesson-S11/README.md) · [技术复核](../../../reviews/lesson-S11.md)
 
 35 用固定题集量化一次只改一个变量的效果。
+
+[本阶段目录](../README.md) · [验收证据](../../../reviews/stage-07.md) · [下一课 35](../lesson-35/README.md)

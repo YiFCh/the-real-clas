@@ -37,3 +37,5 @@
 [分题参考与面试追问](../../../solutions/lesson-A03/README.md) · [技术复核](../../../reviews/lesson-A03.md)
 
 A04 拆分同时查单、核政策和起草的请求。
+
+[本阶段目录](../README.md) · [验收证据](../../../reviews/stage-06.md) · [下一课 A04](../lesson-A04/README.md)

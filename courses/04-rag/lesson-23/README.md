@@ -38,3 +38,5 @@ True
 [分题参考与面试追问](../../../solutions/lesson-23/README.md) · [技术复核](../../../reviews/lesson-23.md)
 
 24 冻结证据定位检索错和生成错。
+
+[本阶段目录](../README.md) · [验收证据](../../../reviews/stage-04.md) · [下一课 24](../lesson-24/README.md)

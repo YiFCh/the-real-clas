@@ -37,3 +37,5 @@ Engine 管理数据库连接。with 控制归还。text 标记手写 SQL，scala
 [分题参考与面试追问](../../../solutions/lesson-X04/README.md) · [技术复核](../../../reviews/lesson-X04.md)
 
 S07 将政策向量交给 PostgreSQL。
+
+[本阶段目录](../README.md) · [验收证据](../../../reviews/stage-05.md) · [下一课 S07](../lesson-S07/README.md)

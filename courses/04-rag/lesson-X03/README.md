@@ -38,3 +38,5 @@ A7
 [分题参考与面试追问](../../../solutions/lesson-X03/README.md) · [技术复核](../../../reviews/lesson-X03.md)
 
 20 比较两种切分方式。
+
+[本阶段目录](../README.md) · [验收证据](../../../reviews/stage-04.md) · [下一课 20](../lesson-20/README.md)

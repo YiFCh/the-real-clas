@@ -39,3 +39,5 @@ zip 逐对取值，较短的列表用完就停，所以先验维数。sqrt 开�
 [分题参考与面试追问](../../../solutions/lesson-21/README.md) · [技术复核](../../../reviews/lesson-21.md)
 
 22 保存来源并验证换版。
+
+[本阶段目录](../README.md) · [验收证据](../../../reviews/stage-04.md) · [下一课 22](../lesson-22/README.md)

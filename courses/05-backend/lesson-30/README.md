@@ -38,3 +38,5 @@ uuid4 创建随机标识，hex 返回 32 位文本。closing 保证退出后调�
 [分题参考与面试追问](../../../solutions/lesson-30/README.md) · [技术复核](../../../reviews/lesson-30.md)
 
 S08 让坐席在长任务期间看到分段进度。
+
+[本阶段目录](../README.md) · [验收证据](../../../reviews/stage-05.md) · [下一课 S08](../lesson-S08/README.md)

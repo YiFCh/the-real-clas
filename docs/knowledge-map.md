@@ -39,7 +39,7 @@ flowchart TD
   J --> K["31–36、S11–12 部署、评测与求职"]
 ```
 
-|知识|需要先会|计划首课|证据|
+|知识|需要先会|首次教学|个人证据|
 |---|---|---|---|
 |可变对象与复制|03、04|X01|待测|
 |JSON 编解码、配置、HTTP|04、05|06、07、08|待测|
@@ -51,3 +51,10 @@ flowchart TD
 |缓存与后台任务|26、28、30|S09、S10|待测|
 |MCP、记忆与协作|S04、30|A01、A03、A05|待测|
 |容器、追踪与持续集成|29、30|34、S11、S12|待测|
+
+## 项目断点回查
+
+- K6 不确定建议如何变成一次授权调用，用 [14](../courses/03-agent-development/lesson-14/README.md) 读请求，[16](../courses/03-agent-development/lesson-16/README.md) 核额度，[18](../courses/03-agent-development/lesson-18/README.md) 核工具与字段。
+- K10 先用 [G01](../courses/03-agent-development/lesson-G01/README.md) 看状态合并，再用 [S03](../courses/03-agent-development/lesson-S03/README.md) 看条件边和模型回读，[32](../courses/07-delivery/lesson-32/README.md) 看跨请求恢复。
+- K7 从 [政策检索](../courses/04-rag/README.md) 跟一条引用，回到 [35](../courses/07-delivery/lesson-35/README.md) 区分召回、原文支持、字段和越权。
+- [存储与服务](../courses/05-backend/README.md) → [跨进程与多助手](../courses/06-advanced/README.md) → [交付实操](../courses/07-delivery/README.md)。先做新需求，不熟悉的机制才回看实验。

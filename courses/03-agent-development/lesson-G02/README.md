@@ -37,3 +37,5 @@ reserve 在分叉之前更新 left。状态节点写 status，子图只接触 Sh
 [分题参考与面试追问](../../../solutions/lesson-G02/README.md) · [技术复核](../../../reviews/lesson-G02.md)
 
 S04 处理需要跨进程等待的工单审批。
+
+[本阶段目录](../README.md) · [验收证据](../../../reviews/stage-03.md) · [下一课 S04](../lesson-S04/README.md)

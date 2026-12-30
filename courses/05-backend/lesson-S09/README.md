@@ -38,3 +38,5 @@ north
 [分题参考与面试追问](../../../solutions/lesson-S09/README.md) · [技术复核](../../../reviews/lesson-S09.md)
 
 S10 将文档处理从请求中拆出来。
+
+[本阶段目录](../README.md) · [验收证据](../../../reviews/stage-05.md) · [下一课 S10](../lesson-S10/README.md)

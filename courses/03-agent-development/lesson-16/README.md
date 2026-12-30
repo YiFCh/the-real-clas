@@ -39,3 +39,5 @@ while 每轮重查条件。初值 2 进入两次，变 0 后退出。下标 -1 �
 [分题参考与面试追问](../../../solutions/lesson-16/README.md) · [技术复核](../../../reviews/lesson-16.md)
 
 17 给写操作另建确认流程，模型建议不能直接改业务数据。
+
+[本阶段目录](../README.md) · [验收证据](../../../reviews/stage-03.md) · [下一课 17](../lesson-17/README.md)

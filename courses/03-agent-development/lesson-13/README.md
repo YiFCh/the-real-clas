@@ -39,3 +39,5 @@ None
 [分题参考与面试追问](../../../solutions/lesson-13/README.md) · [技术复核](../../../reviews/lesson-13.md)
 
 14 把普通函数描述给模型，观察它提出的建议。
+
+[本阶段目录](../README.md) · [验收证据](../../../reviews/stage-03.md) · [下一课 14](../lesson-14/README.md)

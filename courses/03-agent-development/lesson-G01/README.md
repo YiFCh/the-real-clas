@@ -38,3 +38,5 @@ human
 [分题参考与面试追问](../../../solutions/lesson-G01/README.md) · [技术复核](../../../reviews/lesson-G01.md)
 
 S03 把固定边改成条件路由。
+
+[本阶段目录](../README.md) · [验收证据](../../../reviews/stage-03.md) · [下一课 S03](../lesson-S03/README.md)

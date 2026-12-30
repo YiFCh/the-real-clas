@@ -37,3 +37,5 @@ stdio 指标准输入和输出。sys.executable 是当前解释器的路径，�
 [分题参考与面试追问](../../../solutions/lesson-A02/README.md) · [技术复核](../../../reviews/lesson-A02.md)
 
 A03 换会话后，哪些信息允许保留？
+
+[本阶段目录](../README.md) · [验收证据](../../../reviews/stage-06.md) · [下一课 A03](../lesson-A03/README.md)

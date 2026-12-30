@@ -39,3 +39,5 @@
 [分题参考与面试追问](../../../solutions/lesson-20/README.md) · [技术复核](../../../reviews/lesson-20.md)
 
 21 观察文字相近与语义等价的距离。
+
+[本阶段目录](../README.md) · [验收证据](../../../reviews/stage-04.md) · [下一课 21](../lesson-21/README.md)

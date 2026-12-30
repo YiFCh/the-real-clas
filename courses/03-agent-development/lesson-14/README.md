@@ -39,3 +39,5 @@ None
 [分题参考与面试追问](../../../solutions/lesson-14/README.md) · [技术复核](../../../reviews/lesson-14.md)
 
 接[第 15 课](../lesson-15/README.md)跑通一次执行和回执，再给调用加上限。
+
+[本阶段目录](../README.md) · [验收证据](../../../reviews/stage-03.md) · [下一课 15](../lesson-15/README.md)

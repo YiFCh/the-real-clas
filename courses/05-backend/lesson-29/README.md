@@ -38,3 +38,5 @@ pytest 按参数名找到 fixture，每个例子获得新替身。parametrize �
 [分题参考与面试追问](../../../solutions/lesson-29/README.md) · [技术复核](../../../reviews/lesson-29.md)
 
 30 组合查单、政策与人工确认，端到端检查一次。
+
+[本阶段目录](../README.md) · [验收证据](../../../reviews/stage-05.md) · [下一课 30](../lesson-30/README.md)

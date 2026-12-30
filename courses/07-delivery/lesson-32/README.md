@@ -37,3 +37,5 @@ RLock 是可重入锁。同一进程的线程共享一把锁，进入 with 时�
 [分题参考与面试追问](../../../solutions/lesson-32/README.md) · [技术复核](../../../reviews/lesson-32.md)
 
 33 注入网络、文档和重复提交故障。
+
+[本阶段目录](../README.md) · [验收证据](../../../reviews/stage-07.md) · [下一课 33](../lesson-33/README.md)

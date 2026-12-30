@@ -37,3 +37,5 @@ MCP 指模型上下文协议。@server.tool() 通过函数名、参数类型和�
 [分题参考与面试追问](../../../solutions/lesson-A01/README.md) · [技术复核](../../../reviews/lesson-A01.md)
 
 A02 在独立进程复用这两个函数。
+
+[本阶段目录](../README.md) · [验收证据](../../../reviews/stage-06.md) · [下一课 A02](../lesson-A02/README.md)

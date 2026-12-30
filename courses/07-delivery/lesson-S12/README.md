@@ -37,3 +37,5 @@
 [分题参考与面试追问](../../../solutions/lesson-S12/README.md) · [技术复核](../../../reviews/lesson-S12.md)
 
 36 现场修改角色权限并给面试官展示证据。
+
+[本阶段目录](../README.md) · [验收证据](../../../reviews/stage-07.md) · [下一课 36](../lesson-36/README.md)

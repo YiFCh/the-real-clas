@@ -38,3 +38,5 @@ Vector 包装数值列表，dimensions 给出维度。数据库列 vector(2) 也
 [分题参考与面试追问](../../../solutions/lesson-S07/README.md) · [技术复核](../../../reviews/lesson-S07.md)
 
 27 将查询交给有输入约束的 HTTP 接口。
+
+[本阶段目录](../README.md) · [验收证据](../../../reviews/stage-05.md) · [下一课 27](../lesson-27/README.md)

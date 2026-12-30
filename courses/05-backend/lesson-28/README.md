@@ -38,3 +38,5 @@ Header 取 Authorization。课堂签发器用 PyJWT 生成合成身份，sub 表
 [分题参考与面试追问](../../../solutions/lesson-28/README.md) · [技术复核](../../../reviews/lesson-28.md)
 
 29 把上述行为迁到可重复的 pytest 测试。
+
+[本阶段目录](../README.md) · [验收证据](../../../reviews/stage-05.md) · [下一课 29](../lesson-29/README.md)

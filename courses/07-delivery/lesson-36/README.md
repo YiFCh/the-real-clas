@@ -37,3 +37,5 @@ MappingProxyType 创建字典只读视图，底层字典变化仍可见。比复
 [分题参考与面试追问](../../../solutions/lesson-36/README.md) · [技术复核](../../../reviews/lesson-36.md)
 
 结课复测换成跨班次交接，单独保留独写记录。
+
+[本阶段目录](../README.md) · [验收证据](../../../reviews/stage-07.md)

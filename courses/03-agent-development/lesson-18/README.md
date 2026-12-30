@@ -20,7 +20,7 @@ False
 
 ## 从业务要求推到程序
 
-按 [SDK 网关](../../../workbench/sdk.py) → [两轮执行](../../../workbench/agent.py) → [评分](../../../workbench/measure.py) 依次读。第一轮给两个工具，step 返回 c17 与未发货。第二轮不再提供工具，模型收到四条消息。先比工具名，再比单号，再比答复与工具，最后用独立标准事实复核。四项都真才通过。字段题先查键、再查类型、最后比较值。and 遇到假即停止，避免取缺键。
+按 [SDK 网关](../../../workbench/sdk.py) → [两轮执行](../../../workbench/agent.py) → [评分](../../../workbench/measure.py) 依次读。第一轮给两个工具，固定重放中 step 把 c17 与未发货写入消息，函数本身不返回回执。第二轮不再提供工具，模型收到四条消息。先比工具名，再比单号，再比答复与工具，最后用独立标准事实复核。四项都真才通过。字段题先查键、再查类型、最后比较值。and 遇到假即停止，避免取缺键。
 
 [本课实现](../../../workbench/replay.py)　`python -m workbench.replay`
 
@@ -41,3 +41,5 @@ False
 [分题参考与面试追问](../../../solutions/lesson-18/README.md) · [技术复核](../../../reviews/lesson-18.md)
 
 G01 将成功回执变成 LangChain 消息和图状态。
+
+[本阶段目录](../README.md) · [验收证据](../../../reviews/stage-03.md) · [下一课 G01](../lesson-G01/README.md)

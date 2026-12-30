@@ -37,3 +37,5 @@
 [分题参考与面试追问](../../../solutions/lesson-A05/README.md) · [技术复核](../../../reviews/lesson-A05.md)
 
 A06 用相同问题判断协作是否值得。
+
+[本阶段目录](../README.md) · [验收证据](../../../reviews/stage-06.md) · [下一课 A06](../lesson-A06/README.md)

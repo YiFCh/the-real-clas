@@ -37,3 +37,5 @@
 [分题参考与面试追问](../../../solutions/lesson-27/README.md) · [技术复核](../../../reviews/lesson-27.md)
 
 28 从受信任凭据解析真实调用者。
+
+[本阶段目录](../README.md) · [验收证据](../../../reviews/stage-05.md) · [下一课 28](../lesson-28/README.md)
