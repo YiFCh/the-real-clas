@@ -7,6 +7,6 @@ RUN --mount=type=bind,target=/context \
       pip install --no-cache-dir --no-index --find-links=/context/wheelhouse -r requirements.txt; \
     else pip install --no-cache-dir -r requirements.txt; fi && pip check
 RUN mkdir /data && chown 10001:10001 /data
-COPY workbench/*.py ./workbench/
+COPY --chmod=644 workbench/*.py ./workbench/
 USER 10001:10001
 CMD ["uvicorn","workbench.launch:application","--factory","--host","0.0.0.0","--port","8000","--no-access-log"]
