@@ -1,0 +1,18 @@
++ python -V
+Python 3.12.14
++ python -m reviews.independent 09
+  已拦截 丢失实际模型版本 ← test_request
+  已拦截 缺用量补零 ← test_request
+  已拦截 把布尔值计入成本 ← test_broken
+  已拦截 接受截断 ← test_broken
+09 参考行为 3 组，演进 3 步，负对照 4 个
++ python -m reviews.independent 09 solutions/lesson-09/independent.py
+09 作答行为检查 3 组通过，独写与现场变更另验。
++ /workspace/scratch/venv314/bin/python -V
+Python 3.14.10
++ /workspace/scratch/venv314/bin/python -m reviews.independent 09
+  已拦截 丢失实际模型版本 ← test_request
+  已拦截 缺用量补零 ← test_request
+  已拦截 把布尔值计入成本 ← test_broken
+  已拦截 接受截断 ← test_broken
+09 参考行为 3 组，演进 3 步，负对照 4 个

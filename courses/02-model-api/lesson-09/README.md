@@ -1,5 +1,7 @@
 # 09｜从客服原话到第一次模型调用
 
+**独写入口**　[封装一次可核对成本的消息请求](practice.md)。熟悉本课时先做需求，卡住再看下面的推导。下文原练习保留作分项训练。
+
 坐席粘贴“A7 发货了吗？请回电”。先取到模型返回的候选文本、版本、用量与耗时，后续才允许解析为工单。首次体验只跑离线命令 `python -m support.gateway`，然后从输入追到输出。
 
 **进场短任务**　手写一行，从 choices 列表第一项取出 message 里的 content。若把正文当字典，回看 [08](../lesson-08/README.md)。部署配置见 [07](../lesson-07/README.md)。
@@ -96,3 +98,47 @@ try {
 [参考与追问](../../../solutions/lesson-09/README.md) · [本课审查](../../../reviews/lesson-09.md)
 
 X02 解释同一条消息为什么可能得到不同答案，再用 10 对照提示与上下文。
+
+## V2 · 从发送次数推导可核对的返回契约
+
+由 07 选择目标、08 处理连接。本层只构造协议并核对返回。X02 看同样请求为何可能得到不同文本，11 再核查文本中的业务字段。
+
+[打开分步程序](independent/steps.py)。每一步都从仓库根单独运行，先预测输出。
+
+### 1　外层如何决定调用时刻
+
+`python courses/02-model-api/lesson-09/independent/steps.py sequence`
+
+这里用事件数当模拟时钟，差值 2 并非实测延迟。send 接收的是动作参数，传给它的函数只应出现一次，否则同一问题会发出两遍。
+
+```text
+['取时', '发送', '取时']
+ok 2
+```
+
+### 2　为什么要先核对停止原因
+
+`python courses/02-model-api/lesson-09/independent/steps.py first`
+
+第一候选有文本却被截断。第二条看起来完整也不能偷换本轮约定。业务层应知道本轮回答不可用。
+
+```text
+已发
+False
+```
+
+### 3　未知和零用量必须分开
+
+`python courses/02-model-api/lesson-09/independent/steps.py usage`
+
+缺失用量应单列，补零会压低成本估计。bool 在整数运算中可作 1，直接比较大小会把 True 误记成一个 token。
+
+```text
+None False
+0 True
+True False
+```
+
+
+
+[回到独立题](practice.md) · [完成后复盘](../../../solutions/lesson-09/README.md#v2)

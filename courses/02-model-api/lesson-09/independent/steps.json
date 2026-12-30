@@ -1,0 +1,5 @@
+{
+  "sequence": "['取时', '发送', '取时']\nok 2",
+  "first": "已发\nFalse",
+  "usage": "None False\n0 True\nTrue False"
+}
