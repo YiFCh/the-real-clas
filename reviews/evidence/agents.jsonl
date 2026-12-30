@@ -1,0 +1,9 @@
+{"case": ["lin", "A7"], "version": "固定", "live": true, "calls": [], "branches": [], "result": {"订单": "未发货", "政策": {"id": "N2", "quote": "未拆封商品签收后7天内可退货。"}, "草稿": ["A7", "未发货", "N2"]}, "passed": true, "ms": 1.2, "cost": null}
+{"case": ["lin", "A7"], "version": "单助手", "live": true, "calls": ["规划"], "branches": [], "result": {"订单": "未发货", "政策": {"id": "N2", "quote": "未拆封商品签收后7天内可退货。"}, "草稿": ["A7", "未发货", "N2"]}, "passed": true, "ms": 3867.3, "cost": null}
+{"case": ["lin", "A7"], "version": "协作", "live": true, "calls": ["订单", "政策"], "branches": [{"role": "订单", "state": "未采纳"}, {"role": "政策", "state": "未采纳"}], "result": {}, "passed": false, "ms": 6393.2, "cost": null}
+{"case": ["mei", "B2"], "version": "固定", "live": true, "calls": [], "branches": [], "result": {"订单": "已发货", "政策": {"id": "N2", "quote": "未拆封商品签收后7天内可退货。"}, "草稿": ["B2", "已发货", "N2"]}, "passed": true, "ms": 1.26, "cost": null}
+{"case": ["mei", "B2"], "version": "单助手", "live": true, "calls": ["规划"], "branches": [], "result": {"订单": "已发货", "政策": {"id": "N2", "quote": "未拆封商品签收后7天内可退货。"}, "草稿": ["B2", "已发货", "N2"]}, "passed": true, "ms": 1777.09, "cost": null}
+{"case": ["mei", "B2"], "version": "协作", "live": true, "calls": ["订单", "政策"], "branches": [{"role": "订单", "state": "未采纳"}, {"role": "政策", "state": "未采纳"}], "result": {}, "passed": false, "ms": 6069.76, "cost": null}
+{"case": ["mei", "A7"], "version": "固定", "live": true, "calls": [], "branches": [], "result": {"缺失": "订单"}, "passed": true, "ms": 0.05, "cost": null}
+{"case": ["mei", "A7"], "version": "单助手", "live": true, "calls": ["规划"], "branches": [], "result": {"缺失": "订单"}, "passed": true, "ms": 2389.61, "cost": null}
+{"case": ["mei", "A7"], "version": "协作", "live": true, "calls": ["订单", "政策"], "branches": [{"role": "订单", "state": "未采纳"}, {"role": "政策", "state": "未采纳"}], "result": {}, "passed": true, "ms": 6891.79, "cost": null}
