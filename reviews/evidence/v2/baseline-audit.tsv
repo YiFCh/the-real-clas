@@ -1,0 +1,47 @@
+基线 ce587c7783c862c8335663c23a1e33cc6b091ac0
+课号	检查函数总数	没有读取 w 的函数	旧参考直接导入的工作台模块
+13	2	-	workbench.orders
+14	2	-	workbench.protocol
+16	2	test_budget	-
+17	2	test_scope	-
+18	2	-	workbench.measure
+G01	3	test_zero	workbench.first_graph
+G02	2	-	workbench.parallel
+S03	3	test_live_boundary	workbench.router
+S04	2	test_restart	workbench.approval
+19	2	-	workbench.policy
+20	2	test_fee	-
+21	2	test_words	workbench.vectors
+22	2	test_conflict	workbench.index
+23	2	-	workbench.evidence
+24	2	test_attr	-
+S05	2	test_once	-
+S06	2	-	workbench.rerank
+X03	2	test_columns	-
+25	2	-	workbench.tables
+26	2	-	-
+27	2	-	workbench.web
+28	2	-	workbench.identity
+29	2	-	-
+30	2	test_restart	workbench.api
+S07	2	-	workbench.pgsearch
+S08	2	test_disconnect	-
+S09	2	test_withdraw	workbench.cache
+S10	2	-	-
+X04	2	-	workbench.orm
+A01	2	-	-
+A02	2	test_recover	-
+A03	2	-	-
+A04	2	test_draft	-
+A05	2	-	-
+A06	2	test_counterexample	-
+31	2	-	-
+32	2	-	-
+33	3	test_race,test_model_and_route_separate	-
+34	2	test_health	-
+35	2	-	-
+36	2	-	-
+S11	2	-	-
+S12	2	-	-
+{'单元': 43, '函数': 89, '未读取作答的函数': 20, '涉及单元': 19, '依赖工作台的参考': 19}
+仅覆盖 reviews.workshop 格式。读取过 w 仍可能漏测，导入模块也可能是正常复用。
