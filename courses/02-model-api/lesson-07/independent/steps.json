@@ -1,0 +1,5 @@
+{
+  "default": "False [offline]\nTrue []\nFalse [demo]",
+  "construct": "None\n创建 校验机\n{'name': '校验机'}",
+  "redact": "名称为空"
+}

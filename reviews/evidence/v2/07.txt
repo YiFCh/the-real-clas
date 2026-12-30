@@ -1,0 +1,16 @@
++ python -V
+Python 3.12.14
++ python -m reviews.independent 07
+  已拦截 离线提前取凭据 ← test_offline
+  已拦截 错误放行零秒 ← test_reject
+  已拦截 写死等待时限 ← test_construct
+07 参考行为 3 组，演进 3 步，负对照 3 个
++ python -m reviews.independent 07 solutions/lesson-07/independent.py
+07 作答行为检查 3 组通过，独写与现场变更另验。
++ /workspace/scratch/venv314/bin/python -V
+Python 3.14.10
++ /workspace/scratch/venv314/bin/python -m reviews.independent 07
+  已拦截 离线提前取凭据 ← test_offline
+  已拦截 错误放行零秒 ← test_reject
+  已拦截 写死等待时限 ← test_construct
+07 参考行为 3 组，演进 3 步，负对照 3 个

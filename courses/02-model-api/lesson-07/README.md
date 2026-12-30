@@ -1,5 +1,7 @@
 # 07｜让没有密钥的同事也能跑项目
 
+**独写入口**　[验证配置后再创建模型客户端](practice.md)。熟悉本课时先做需求，卡住再看下面的推导。下文原练习保留作分项训练。
+
 客服工作台有两种环境。演示使用固定样本，联网必须显式开启并提供凭据。交付标准是换一台电脑能装出相同依赖，缺配置时在发请求之前停止。
 
 **进场短任务**　用实际命令确认当前 python 是否属于独立环境。能在缺配置时给出明确错误且不输出密钥，就直接改独立题。模块导入可查 [06](../lesson-06/README.md)。
@@ -64,3 +66,47 @@ qwen-plus-latest
 [参考与追问](../../../solutions/lesson-07/README.md) · [本课审查](../../../reviews/lesson-07.md)
 
 08 把一条消息编码成 HTTP 请求，再把服务响应拆回数据。
+
+## V2 · 把启动模式和连接副作用拆开
+
+06 已把统计函数当参数传入，这里同样由外层提供创建客户端的函数。08 只关心已经交到手里的连接。
+
+[打开分步程序](independent/steps.py)。每一步都从仓库根单独运行，先预测输出。
+
+### 1　缺失与显式空白能否相同
+
+`python courses/02-model-api/lesson-07/independent/steps.py default`
+
+get 的默认值只对没有键生效。中间那份字典明确给出空白，清理后不能擅自换成另一个目标。
+
+```text
+False [offline]
+True []
+False [demo]
+```
+
+### 2　只在需要时创建对象
+
+`python courses/02-model-api/lesson-07/independent/steps.py construct`
+
+工厂函数就是按参数创建对象的函数。第一次调用提前返回，未打印创建。第二次才向 make 交付名称。外层调用者拿到构造结果，不必知道对象如何生成。
+
+```text
+None
+创建 校验机
+{'name': '校验机'}
+```
+
+### 3　定位字段，不回显内容
+
+`python courses/02-model-api/lesson-07/independent/steps.py redact`
+
+先判断类型，确认支持 strip 再调用。消息只标出哪个字段错，不能拼入完整配置。不要把 Python 转整数时报错的信息直接交给用户。
+
+```text
+名称为空
+```
+
+
+
+[回到独立题](practice.md) · [完成后复盘](../../../solutions/lesson-07/README.md#v2)
