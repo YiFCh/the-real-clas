@@ -1,112 +1,110 @@
-# 第 15 课｜模型说要查订单，谁真正执行？
+# 第 15 课：自己实现 Agent 的工具调用
 
-**独写入口**　[把授权、执行和配对回执连起来](practice.md)。熟悉本课时先做需求，卡住再看下面的推导。下文原练习保留作分项训练。
+**你要学会的事：** 不用 LangGraph，自己用 Python 执行大模型建议的工具，并把查询结果交回模型。
 
-> **01–04 已会直接跳过。** 用 15 分钟试改一个工具名。 只做下面的小实验和一次改动即可。完整单元约 6 小时，可分三次完成。所有订单均为虚构数据。默认离线，零依赖、零费用。
+## 先看你要实现的业务
 
-客服收到一句“A7 发货了吗？”屏幕已经显示 `query_order`。现在能告诉客户“未发货”吗？如果订单系统根本没被调用，这句话就没有查询依据。本节我们亲手找到执行查询的那一行，再让程序留下可以核对的证据。
-
-## 第一次准备
-
-在 Windows 11 的 IDEA 打开含 courses 和 docs 的仓库根目录。没有本地仓库时可从 GitHub 的 Code → Download ZIP 下载并解压。打开底部 Terminal，新开一个 PowerShell 窗口，依次运行前两行。第一次才需要第三行建目录，已有 answers 就保留。
-
-```powershell
-python --version
-cd courses/03-agent-development/lesson-15
-mkdir answers
-```
-
-推荐 Python 3.14，亦在 3.12 验证过离线代码。找不到 python 时试 `py -3.14 --version`，其余命令同样以 `py -3.14` 替换 python。两者都没有时从 [Python 官网](https://www.python.org/downloads/windows/) 安装 Python 3.14，重开终端。出现找不到文件先运行 `dir`，应能看见 examples、practice 和 tests。Windows 中文显示异常试 `python -X utf8 examples/step02.py`。IDEA 不需要先配插件。
-
-## 先动手，不用读完所有文件
-
-1. 从本课目录做[微实验 A](syntax.md)和[进门小测](00-before.md)，再打开 [step02.py](examples/step02.py)。先别运行。找出哪些地方只是写出了工具名，哪一行真正调用了它。预测“收到建议”和“进入查询函数”谁先打印。
-2. 在本课目录运行下面三行。若已有作答请给副本换个名字。只在副本里把建议字典的工具名改成 cancel_order，保留函数定义。保存后再跑最后一句。
-3. 记录哪一行消失、为什么。**试学先到这里就可以**，把预测、两次输出和最早卡住的一行发回聊天。
-
-```powershell
-python examples/step02.py
-Copy-Item examples/step02.py answers/try02.py
-python answers/try02.py
-```
-
-<details>
-<summary>预测后展开，核对原版的三行输出</summary>
+用户问：「A7 订单发货了吗？」大模型没有订单数据。它只能提出查单请求，你的程序去查询，再把结果交给模型回答。
 
 ```text
-收到建议 query_order
-进入查询函数 A7
-查询结果 未发货
+用户提问 → 模型提出请求 → Python 检查并执行 → 返回结果 → 模型回答
+                         └──── 本课要实现 ────┘
 ```
 
-第一行来自调用前；第二行在函数体内，说明已经进入查询；第三行打印拿到的返回值。进入函数后也可能报错，所以看到第二行还不能断言成功。
+本课只讲一次工具调用，不需要构建完整 Agent，也不需要连接真实大模型。直接使用你已经配置好的 PyCharm 和 Python 3.14 环境。以下示例只用标准库，不用安装新依赖。[环境有问题再看这里](../../../workbench/README.md)。
+
+## 1. 模型说要查单，程序是怎样执行的？
+
+打开 [step02.py](examples/step02.py)，阅读并点击运行。核心代码如下：
+
+```python
+def query_order(order_id):
+    orders = {"A7": "未发货", "B2": "已发货"}
+    return orders[order_id]
+
+# 模拟模型返回的请求，不是执行结果
+suggestion = {"name": "query_order", "order_id": "A7"}
+
+if suggestion["name"] == "query_order":
+    result = query_order(suggestion["order_id"])
+    print(result)
+```
+
+模型只给出了建议字典。执行到 `query_order(...)` 那一行，才真正调用查单函数。示例用本地字典模拟订单系统。
+
+**你来做：** 把订单号改成 B2，预测结果再运行；把工具名改成不存在的名称再运行。观察第二次有没有进入查询函数（实验文件已有打印提示）。建议修改副本，不提交原始示例。
+
+懂了就继续，不用补基础课。
+
+## 2. 读取模型请求的参数
+
+模型接口实际返回的结构可能是这样：
+
+```python
+call = {
+    "id": "c17",               # 这一次调用的编号
+    "type": "function",
+    "function": {
+        "name": "query_order", # 选哪个工具
+        "arguments": '{"order_id":"A7"}', # JSON 文本
+    },
+}
+```
+
+这里 `arguments` 是字符串，用 `json.loads` 才能转换成 Python 字典；然后就可以取出订单号。
+
+**你来做：** 打开 [step03.py](examples/step03.py)，运行，观察解码前后的类型。修改订单号，验证结果变化。仍不懂数据怎么传递时，只看[这一步的逐行讲解](01-walkthrough.md)。
+
+## 3. 让程序根据工具名选择函数
+
+如果工具有两个，不能每次都固定调用查单函数。Agent 可以用字典保存已经开放的工具：
+
+```python
+tools = {"query_order": query_order, "query_eta": query_eta}
+selected = tools[name]    # 取出函数对象，还没有执行
+result = selected("A7")   # 现在才执行
+```
+
+这叫工具分发（dispatch）。程序根据名字选择函数，同时只允许已登记的工具。
+
+**你来做：** 打开并运行 [step04.py](examples/step04.py)。将 name 从 `query_eta` 改为 `query_order`，不修改调用那一行，看结果是否变成发货状态。这个例子暂时假设参数可信。
+
+## 4. 加上权限检查与结果回传
+
+实际业务中，即使模型建议查询 B2，如果服务端只允许查 A7，程序也不能执行。成功或拒绝之后，都需要告诉模型是哪一次请求的结果。
+
+打开并运行 [step05.py](examples/step05.py)，先不用研究它导入的文件。输出中的回执是：
+
+```python
+{"role": "tool", "tool_call_id": "c17", "content": "未发货"}
+```
+
+它的执行顺序：读取请求 → 校验工具、参数、授权 → 执行查询 → 生成带原调用编号的回执。
+
+**你来做：** 在示例副本中将模型请求的订单号改为 B2，保持授权订单号 A7 不变。看看是否没有出现「执行工具」的打印，并得到拒绝回执。真实读取层还会检查身份与资源归属。
+
+为什么用 c17 而不是 A7？因为同一订单可以查询多次，编号是为了将结果对应到本次请求。这里是 Chat Completions 的消息形式，Responses API 的字段不同。需要深入每个校验函数时再看[分步讲解](02-dispatch.md)和[排错示范](03-debugging.md)。
+
+## 5. 现在关掉讲义，自己实现
+
+本课的正式作业只有一个：打开 [practice.md](practice.md)，从空白文件写出工具分发函数。
+
+你需要做到合法查询才执行、未授权则拒绝、故障能正确返回、回执与原请求编号一致。不需要重写模型接口或数据库。题面会告诉你接收哪些参数、应该输出什么、怎么验证。
+
+如果你已经能完成作业，可以直接做第 5 步，前四步按需跳过。不要因为旧版示例太多而从头全部复习。
+
+<details>
+<summary>卡住再看：补课、工程深入与完整验收材料</summary>
+
+- [基础补课](00-before.md) · [最小语法实验](syntax.md) · [第 14 课：参数解码](../lesson-14/README.md)
+- 不理解作业中的函数参数？从仓库根目录运行 `python courses/03-agent-development/lesson-15/independent/steps.py dependency`；同一文件的 `scope` 和 `receipt` 分别验证先授权、后调用及公开回执。[实验代码](independent/steps.py)
+- [同名 JSON 键处理](bridge.py) · [项目分发器](../../../workbench/dispatch.py) · [数据库权限](../../../projects/desk/store.py)。教学例子只走单次调用，不能直接当生产实现。
+- [原五层练习](04-exercises.md) · [模型失败评估](evaluation.md) · [面试与完整验收](05-checklist.md)。原材料仍用于能力复核；不作为首次阅读任务。
+- [真实接口实验](06-live.md)需预先确认权限和费用，默认不联网。
+- 完成独立题后阅读[参考](../../../solutions/lesson-15/README.md#v2)及[技术证据](../../../reviews/lesson-15.md)。自动检查不能替代独立实做与试学验收。
 
 </details>
 
-## 完整路线
+学完后进入 [第 16 课：手写 Agent 循环](../lesson-16/README.md)，学习多次工具调用如何停止。
 
-|学习段|材料与任务|建议用时|
-|---|---|---|
-|第一段|[补课与自测](00-before.md) → [从直接调用到读取参数](01-walkthrough.md) · 预测、运行、改订单号|75 分钟|
-|第二段|[分发、校验与回传](02-dispatch.md) → [两次排错和拒绝实验](03-debugging.md) · [两种模型失败](evaluation.md) · 手画调用顺序并评估|105 分钟|
-|第三段|[五层练习](04-exercises.md) → [面试与验收](05-checklist.md) · 脱离示例、独立测试、回讲|180 分钟|
-
-[可选真实接口实验](06-live.md) 需要另行确认模型权限、网络和预算。第 1–5 步没有调用大模型；第 5 步只构造下一次请求所需的数据。真实接口未完成在线验收。
-
-## 过关时你应能做到
-
-- 给出一条没见过的工具请求，逐层取出工具名、参数和调用编号，写出解码前后的数据类型。
-- 从空白文件接入两个只读函数。缺字段、额外字段、未知工具和越权订单均不得进入工具函数。
-- 在不改变原请求的前提下构造对应结果，能解释同一订单为什么会有两个不同的调用编号。
-- 用报错和打印定位故障，再用新数据证明修复有效。最终能分开记录工具选择和回答一致性，指出这个单次演示离完整智能体还缺什么。
-
-[课程总览](../../../docs/curriculum.md) · [研发与验证记录](../../../reviews/lesson-15.md)
-
-## 接回工作台
-
-独立审查反馈为旧版 91 分，继续补齐同名键漏洞。跑完 05a–e 后从仓库根运行 `python courses/03-agent-development/lesson-15/bridge.py`。先看 [bridge](bridge.py)。object_pairs_hook 接收尚未合成字典的键值对列表。for 后两个名字依次接住每对里的键和值，先显示 x 1、再显示 x 2。返回的空字典是本次解码结果。list(字典) 得到键列表。
-
-[项目版分发器](../../../workbench/dispatch.py)复用 14 的 read。unique 保留首个键，再遇到相同键立刻拒绝。先检查容器为字典，之后才比较唯一键。parse_call 只产出已验证的请求。16 检查授权范围和预算后才调用 execute，后者复用 13 对店铺和身份的检查，再生成工具回执。用两个 order_id 都为 A7 的文本也应拒绝。
-
-## V2 · 不用固定两行表也能证明执行顺序
-
-14 保证编号和参数结构可用，13 负责真实归属和输出字段。这里用可替换的函数把两端接起来。16 再限制重复执行与总次数。
-
-[打开分步程序](independent/steps.py)。每一步都从仓库根单独运行，先预测输出。
-
-### 1　把函数名传进去时查询发生了吗
-
-`python courses/03-agent-development/lesson-15/independent/steps.py dependency`
-
-use 的 fn 接住 get 函数本身。直到 fn(code) 才把 K5 传进去，返回的待打包经两次 return 到最外层。改成传 get('K5') 会抢先查询，之后拿到的是无法调用的文本。
-
-```text
-[]
-待打包 ['K5']
-```
-
-### 2　权限在查询前还是查询后判断
-
-`python courses/03-agent-development/lesson-15/independent/steps.py scope`
-
-chosen 来自服务端会话，code 来自解码器。先处理没有范围，再做完整相等判断。K 是 K5 的前缀，不拥有查看 K5 的权限。
-
-```text
-拒绝 0
-拒绝 0
-已调用 1
-```
-
-### 3　为什么不能把整个结果发送给模型
-
-`python courses/03-agent-development/lesson-15/independent/steps.py receipt`
-
-服务内部要按故障统计，顾客只需要下一步。回执新建且只放公开字段，m4 来自请求编号。请再试把 debug 放入新字典，观察哪一项泄露。
-
-```text
-故障 {'tool_call_id': 'm4', 'content': '稍后再试'}
-```
-
-本节命令先回到仓库根。如果正处在 lesson-15 目录，可运行 `cd ../../..`。项目的实际数据库读取见 [Store](../../../projects/desk/store.py)，学习这一课只需理解函数边界。
-
-[回到独立题](practice.md) · [完成后复盘](../../../solutions/lesson-15/README.md#v2)
+教学结构参考 [Hugging Face Agents Course：Tools](https://huggingface.co/learn/agents-course/en/unit1/tools)，技术流程参考 [OpenAI Function calling](https://developers.openai.com/api/docs/guides/function-calling)。
