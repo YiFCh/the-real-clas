@@ -36,4 +36,4 @@ RRF 即倒数排名融合。每路第一名得 1/61，第二名 1/62，两路都
 
 [分题参考与面试追问](../../../solutions/lesson-S05/README.md) · [技术复核](../../../reviews/lesson-S05.md)
 
-undefined
+S06 检查先召回再重排能否修复低排名。
