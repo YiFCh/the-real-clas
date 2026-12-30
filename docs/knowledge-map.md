@@ -19,7 +19,7 @@
 
 ## 本轮可复测的入口
 
-K1–K4 已自述掌握，直接跳过，以下只作卡点索引。[运行与赋值](../courses/01-python-foundations/lesson-01/README.md)、[拆分条件](../courses/01-python-foundations/lesson-02/README.md)、[容器与循环](../courses/01-python-foundations/lesson-03/README.md)、[调用与返回](../courses/01-python-foundations/lesson-04/README.md)。K5 在 02–04 先观察失败，在 05 系统处理。提前体验 K6 时先做[第 15 课的微实验](../courses/03-agent-development/lesson-15/syntax.md)。正式阶段仍包含 X01 和中间各课。
+K1–K4 已自述掌握，直接跳过，以下只作卡点索引。[运行与赋值](../courses/01-python-foundations/lesson-01/README.md)、[拆分条件](../courses/01-python-foundations/lesson-02/README.md)、[容器与循环](../courses/01-python-foundations/lesson-03/README.md)、[调用与返回](../courses/01-python-foundations/lesson-04/README.md)。[模型项目](../courses/02-model-api/README.md)已覆盖 X01、05–12、X02、S01、S02，K5、K8、K9 有可执行验证，个人表现待观察。K5 在 02–04 先观察失败，在 05 系统处理。提前体验 K6 时先做[第 15 课的微实验](../courses/03-agent-development/lesson-15/syntax.md)。正式阶段仍包含 X01 和中间各课。
 
 ## 主要依赖
 

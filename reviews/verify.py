@@ -7,6 +7,7 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 FOUNDATION = ROOT / "courses/01-python-foundations"
+MODEL = ROOT / "courses/02-model-api"
 AGENT = ROOT / "courses/03-agent-development/lesson-15"
 REVIEWS = ROOT / "reviews"
 CRITERIA = ["可理解性", "技术正确性", "代码与运行", "知识衔接", "独立实践", "就业与面试", "文档完整性"]
@@ -59,9 +60,17 @@ def main():
     args = parser.parse_args()
     check_links()
     check_reviews(args.release)
+    try:
+        import pydantic
+    except ImportError:
+        raise SystemExit("请先按 courses/02-model-api/README.md 安装 requirements.txt")
+    if pydantic.__version__ != "2.13.4":
+        raise SystemExit("请切换到按课程 requirements.txt 安装的虚拟环境")
     for directory, command in (
         (FOUNDATION, ["check_examples.py"]),
         (FOUNDATION, ["test_transfer.py"]),
+        (MODEL, ["check.py"]),
+        (MODEL, ["stage_check.py"]),
         (AGENT, ["-m", "unittest", "discover", "-s", "tests", "-b"]),
         (AGENT, ["practice/check.py", "../../../solutions/lesson-15/reference.py"]),
     ):
