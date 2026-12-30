@@ -40,3 +40,4 @@
 - 上一已核 2845c15cacbc60482f7fadc02995f50cf4620cf0。本次 [X01 检查与修订](../reviews/lesson-X01.md)、[单课](../reviews/evidence/v2/X01.txt)、[全量](../reviews/evidence/v2/ci-X01.txt) 已复跑并一起提交。下步 05 按行定位无效值并保留批次统计。
 - 上一已核 c2a700048e1d46a522c284d4ff4f647bcfc7e871。本次 [05 检查与修订](../reviews/lesson-05.md)、[单课](../reviews/evidence/v2/05.txt)、[全量](../reviews/evidence/v2/ci-05.txt) 已复跑并一起提交。下步 06 接入真实文件与 05 汇总函数。
 - 上一已核 4dcb49845cc4a64a8a9d9c78bc8243e83f34c53e。本次 [06 检查与修订](../reviews/lesson-06.md)、[单课](../reviews/evidence/v2/06.txt)、[全量](../reviews/evidence/v2/ci-06.txt) 已复跑并一起提交。下步 阶段一联调 05 与 06 的实际作答，复跑双版本与失败测试。
+- 上一已核 cdef580f9c7cb97e89d46e8b637a50f63440ca2e。先独立冻结[坐席 24 题和企业文档 20 题](../assessments/v2/README.md)，JSON 解析、题号和问句各自去重、sha256sum --check assessments/v2/SHA256SUMS 通过。作者可见，未运行，禁止作训练样例。阶段一两份程序的联调与双版本 CI 正在收证，未提交。模型端点已在回环地址 18283、18284 启动，正在复跑 workbench 首版实测。
