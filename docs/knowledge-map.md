@@ -2,7 +2,7 @@
 
 编号表示依赖，不是已定课程顺序。下表列出计划首次教学位置，完整实验与验收见[大纲](curriculum.md)。入学题仅收集证据，正式课与试学分开记录。
 
-|编号与知识|必要基础|诊断入口|首次教学|当前证据|
+|编号与知识|必要基础|诊断入口|首次教学|初诊证据（历史）|
 |---|---|---|---|---|
 |K1 运行文件、解释器与终端|文件和目录|A、D|01|终端自述可用，待实测|
 |K2 变量、文本与整数、比较、缩进|K1|A、D|01–02|能辨认条件和提前返回；提示后能辨认整数加法和整数加文本报错，拼接顺序需复测|
@@ -19,7 +19,7 @@
 
 ## 本轮可复测的入口
 
-K1–K4 依次进入[运行与赋值](../courses/01-python-foundations/lesson-01/README.md)、[拆分条件](../courses/01-python-foundations/lesson-02/README.md)、[容器与循环](../courses/01-python-foundations/lesson-03/README.md)、[调用与返回](../courses/01-python-foundations/lesson-04/README.md)。K5 在 02–04 先观察失败，在 05 系统处理。提前体验 K6 时先做[第 15 课的微实验](../courses/03-agent-development/lesson-15/syntax.md)。正式阶段仍包含 X01 和中间各课。
+K1–K4 已自述掌握，直接跳过，以下只作卡点索引。[运行与赋值](../courses/01-python-foundations/lesson-01/README.md)、[拆分条件](../courses/01-python-foundations/lesson-02/README.md)、[容器与循环](../courses/01-python-foundations/lesson-03/README.md)、[调用与返回](../courses/01-python-foundations/lesson-04/README.md)。K5 在 02–04 先观察失败，在 05 系统处理。提前体验 K6 时先做[第 15 课的微实验](../courses/03-agent-development/lesson-15/syntax.md)。正式阶段仍包含 X01 和中间各课。
 
 ## 主要依赖
 

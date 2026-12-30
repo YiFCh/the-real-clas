@@ -1,6 +1,6 @@
 # 随用随学的微实验
 
-按讲义提示分段来做。先完成 [01–04](../../01-python-foundations/README.md) 的赋值、分支、容器、函数实验。特别是 03 的字典取值和 04 的返回值。每个框都是独立程序，在 lesson-15 下把一个框写入 answers/lab.py，先遮住输出，再运行 `python answers/lab.py`。每次只改一个值。测试器是教师工具，无需先学它的写法。
+按讲义提示分段来做。[01–04](../../01-python-foundations/README.md) 只在遇到具体断点时查阅。每个框都是独立程序，在 lesson-15 下把一个框写入 answers/lab.py，先遮住输出，再运行 `python answers/lab.py`。每次只改一个值。测试器是教师工具，无需先学它的写法。
 
 ## A　进门前，先练从里向外读
 
