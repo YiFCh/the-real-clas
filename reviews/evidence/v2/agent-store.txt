@@ -1,0 +1,10 @@
++ python -V
+Python 3.12.14
++ python -m pytest -q projects/desk/tests
+...................                                                      [100%]
+19 passed in 1.67s
++ /workspace/scratch/venv314/bin/python -V
+Python 3.14.10
++ /workspace/scratch/venv314/bin/python -m pytest -q projects/desk/tests
+...................                                                      [100%]
+19 passed in 0.89s

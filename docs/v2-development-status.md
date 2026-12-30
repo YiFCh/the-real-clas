@@ -55,3 +55,4 @@
 - 上一已核 c04555334445d456fa086160c0c6783f88fdf94b。[坐席模型提议接口](../projects/desk/README.md)与[开发样本原始失败](../reviews/evidence/v2/agent-dev-1.txt)随本次提交。python -m pytest -q projects/desk/tests/test_model.py 两版 [15 项通过](../reviews/evidence/v2/agent-protocol.txt)。下一步 13–18，从模型提议到只读工具和授权，项目落库并对订单号、重复工具与回执语义做强校验，禁用伪造事实。首轮留出题未跑。
 - 上一已核 e1298c130bcc7e1c0c8708ef2af3ff8c2c00d957。本次 [13 检查与修订](../reviews/lesson-13.md)、[单课](../reviews/evidence/v2/13.txt)、[全量](../reviews/evidence/v2/ci-13.txt) 已复跑并一起提交。下步 14 核对模型工具协议、唯一编号和参数约束。
 - 上一已核 feb7dd3ec3c2f46fb66f2b62ceef75af847616a2。本次 [14 检查与修订](../reviews/lesson-14.md)、[单课](../reviews/evidence/v2/14.txt)、[全量](../reviews/evidence/v2/ci-14.txt) 已复跑并一起提交。下步 15 串接解码器、授权查询和配对回执。
+- 上一已核 76897640a033a08c4ec8958bb72e59117a63edba。新增[数据库授权和审批事务](../projects/desk/store.py)，模拟账号和南店同号数据见项目 README。两版 [19 项](../reviews/evidence/v2/agent-store.txt)通过，含并发确认与审计失败回滚。下步 15、16 让学员组合解码、调用与额度。项目待接真实模型和图。
